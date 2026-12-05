@@ -1,0 +1,56 @@
+<?php
+/**
+ * order-config.php — Online ordering settings (hardcoded).
+ * Which dishes can be ordered: every dish in menu-data.php, unless its id is listed in ORDER_HIDDEN_ITEMS.
+ * Ordering is only possible during the opening hours in site.php (HOURS).
+ */
+const ORDER = [
+    // OFF at launch: EU rules need allergen info before online sales. Set to true once the chef has
+    // checked every dish in Admin → Menu ("nagekeken").
+    'enabled'        => false,                      // false = Order Online page shows the closed message, nav link hidden
+    'closed_message' => 'Online ordering is paused for now. Call us on +32 3 345 00 45 and we’ll take your order.',
+    'intro_title'    => 'Order online',
+    'intro_text'     => 'Pick your dishes, check out in a minute, collect at Gentplaats or eat in.',
+    'ready_minutes'  => 30,
+    'last_order_minutes' => 30,                  // no online orders in the last 30 min before closing (kitchen closes)                        // "ready by" = order time + this
+
+    // true = orders are saved and shown on the kitchen screen (/staff → Keuken). The order is then accepted
+    // even when the e-mail fails. Set to false to go back to e-mail only.
+    'kitchen_screen' => true,
+
+    // Order types shown at checkout (remove a line to disable it)
+    // Delivery is off until NANI's own delivery starts (planned March 2027). To switch it back on, add
+    // 'delivery' => 'Delivery' again and set delivery_rates for the Zuid postcodes first.
+    'order_types'    => ['takeaway' => 'Takeaway', 'eatin' => 'Eat in'],
+    // Spicy level choice at checkout ([] = don't ask)
+    'spicy_levels'   => ['none' => 'Not spicy', 'medium' => 'Medium', 'hot' => 'Hot'],
+
+    // Delivery charge: default for any postcode ('' = free) + specific postcodes
+    'delivery_default' => '',
+    'delivery_rates'   => [ /* '2000' => 2.50, '2018' => 3.50, */ ],
+
+    // Discount codes (checked on the server — never visible in the page source)
+    'discount_enabled' => true,
+    'coupons' => [
+        // ['code' => 'WELCOME10', 'type' => 'percent', 'value' => 10, 'start' => '', 'end' => ''],   // type: percent | fixed
+    ],
+
+    // Customer confirmation e-mail — tokens: {name} {ready_time} {restaurant} {order_id}
+    'email_subject'  => 'Your order at {restaurant}',
+    'email_body'     => "Hi {name},\n\nThanks, the kitchen has your order. It will be ready around {ready_time}.\n\nSee you on Gentplaats.\nNANI",
+    'notify_subject' => 'New online order received',
+
+    // Extra blocks in the customer e-mail
+    'email_review_buttons' => true,               // Google / TripAdvisor buttons (only shown when SOCIAL has that URL)
+    'email_social_icons'   => true,               // only shown when SOCIAL has URLs
+    'email_cooking_lunch'  => true,               // "Powered by Cooking Lunch" footer
+
+    'thankyou_title' => 'Thanks. Your order is in.',             // translated in translations.php ('thanks_title')
+    'thankyou_text'  => 'A confirmation is on its way to your inbox.',   // translated ('thanks_text')
+
+    // Anti-spam: max orders per visitor IP per 10 minutes
+    'rate_limit'     => 8,
+];
+
+// Dish ids (from menu-data.php) that are NOT orderable online.
+const ORDER_HIDDEN_ITEMS = [];
