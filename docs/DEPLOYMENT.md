@@ -93,3 +93,23 @@ Git: every release is a commit on `main` in https://github.com/Nishifromthewest/
 4. After the transfer: send a test mail to and from the restaurant mailbox, place a test order.
 
 Not legal or tax advice. Hosting contracts and the domain transfer are purchases: Nish's call.
+
+## 7. TableFlow kitchen screen link (optional)
+
+Agreed with the TableFlow team on 5 Dec 2026. TableFlow runs on the kitchen PC behind the restaurant
+router, so it **pulls** web orders and **pushes** status back; nothing at the restaurant needs an open port.
+
+1. Copy `site/staff/includes/tableflow-config.example.php` to `tableflow-config.php` on the server and set
+   `pull_key` to 40+ random characters. Give the same key to TableFlow (as its integration secret).
+2. TableFlow calls, with header `Authorization: Bearer <pull_key>`:
+   - `GET /staff/api/tableflow-orders.php?since=<cursor>` → `{orders:[…], cursor}` (oldest first, max 50).
+     Each order: `{source:'web', externalId, createdAt, type, customer:{name (first name only)}, readyAt,
+     note, lines:[{itemId, name, qty, unitPrice (cents)}], total (cents), status}`.
+   - `POST /staff/api/tableflow-status.php` `{externalId, status: accepted|ready|done|cancelled}` (idempotent;
+     "done" sends the review mail once, like the website kitchen screen).
+3. Menu for TableFlow: `GET /staff/menu-export.php?key=<cron_key>`.
+4. Check: `curl -H "Authorization: Bearer <pull_key>" https://naniantwerp.be/staff/api/tableflow-orders.php`
+   returns JSON; without the header → 401; with `pull_key` empty → 404.
+
+The website kitchen screen keeps working next to TableFlow as the fallback. Phone, e-mail and address
+never leave the website (data minimisation).
