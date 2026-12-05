@@ -14,13 +14,21 @@ function kitchen_handle($act, $isAdmin)
     $exists = false; foreach (orders_all() as $o) if ($o['id'] === $id) $exists = $o;
     if (!$exists || !in_array($st, $allowed, true)) { flash('Dat kan niet.', 'err'); return true; }
     if ($exists['status'] === $st) return true;
-    orders_set_status($id, $st, current_user()['id']);
-    // After pickup/delivery: thank-you mail with the Google review ask (once, only when a review link is set)
-    if ($st === 'done' && in_array($exists['order_type'], ['takeaway', 'delivery'], true) && review_link() !== '' && empty($exists['review_sent'])) {
-        [$sub, $txt, $html] = order_thanks_email($exists);
-        if (postmark_send($exists['email'], $sub, $txt, $html)) orders_append(['kind' => 'review', 'id' => $id, 'at' => date('c')]);
-    }
+    kitchen_apply_status($exists, $st, current_user()['id']);
     flash($id . ': ' . strtolower(ORDER_STATUSES[$st]) . '.');
+    return true;
+}
+
+/** Set an order's status (website kitchen screen or TableFlow). Returns false when nothing changed. */
+function kitchen_apply_status(array $o, $st, $by)
+{
+    if (($o['status'] ?? '') === $st) return false;
+    orders_set_status($o['id'], $st, $by);
+    // After pickup/delivery: thank-you mail with the Google review ask (once, only when a review link is set)
+    if ($st === 'done' && in_array($o['order_type'], ['takeaway', 'delivery'], true) && review_link() !== '' && empty($o['review_sent'])) {
+        [$sub, $txt, $html] = order_thanks_email($o);
+        if (postmark_send($o['email'], $sub, $txt, $html)) orders_append(['kind' => 'review', 'id' => $o['id'], 'at' => date('c')]);
+    }
     return true;
 }
 
