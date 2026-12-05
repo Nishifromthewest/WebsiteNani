@@ -153,12 +153,12 @@ function haccp_admin_page()
     if (($_GET['export'] ?? '') === '1') {
         header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename="nani-haccp-' . $from . '-tot-' . $to . '.csv"');
         $o = fopen('php://output', 'w'); fwrite($o, "\xEF\xBB\xBF");
-        fputcsv($o, ['Datum', 'Uur', 'Wie', 'Soort', 'Wat', 'Waarde', 'In orde', 'Opmerking / actie', 'Doorgestreept'], ';');
+        csv_row($o, ['Datum', 'Uur', 'Wie', 'Soort', 'Wat', 'Waarde', 'In orde', 'Opmerking / actie', 'Doorgestreept']);
         foreach ($all as $r) { $d = substr($r['at'], 0, 10); if ($d < $from || $d > $to) continue;
             $what = $r['kind'] === 'checklist' ? $r['name'] : ($r['kind'] === 'temp' ? $r['point'] : $r['product'] . ' (' . $r['supplier'] . ')');
             $val = $r['kind'] === 'temp' ? $r['value'] . ' °C' : ($r['kind'] === 'goods' ? ($r['temp'] !== null ? $r['temp'] . ' °C' : '') : count(array_filter($r['items'], fn($x) => $x['ok'])) . '/' . count($r['items']));
             $ok = $r['kind'] === 'checklist' ? (count(array_filter($r['items'], fn($x) => !$x['ok'])) ? 'nee' : 'ja') : ($r['ok'] ? 'ja' : 'nee');
-            fputcsv($o, [$d, hhmm($r['at']), user_name($r['by']), ['checklist' => 'Checklist', 'temp' => 'Temperatuur', 'goods' => 'Ontvangst'][$r['kind']], $what, $val, $ok, $r['note'] ?? $r['action'] ?? '', $r['void'] ? $r['void']['reason'] : ''], ';'); }
+            csv_row($o, [$d, hhmm($r['at']), user_name($r['by']), ['checklist' => 'Checklist', 'temp' => 'Temperatuur', 'goods' => 'Ontvangst'][$r['kind']], $what, $val, $ok, $r['note'] ?? $r['action'] ?? '', $r['void'] ? $r['void']['reason'] : '']); }
         fclose($o); exit;
     }
     echo '<h1 class="h">HACCP</h1><form method="get" class="filters" action="' . e(self_url('admin.php')) . '"><input type="hidden" name="p" value="haccp"><label><span class="lbl">Van</span><input class="in" type="date" name="from" value="' . e($from) . '"></label><label><span class="lbl">Tot en met</span><input class="in" type="date" name="to" value="' . e($to) . '"></label><button class="btn btn-line btn-sm">Toon</button><a class="btn btn-brass btn-sm" href="' . e(self_url('admin.php', 'haccp', ['from' => $from, 'to' => $to, 'export' => 1])) . '">Download CSV voor de FAVV</a></form>';

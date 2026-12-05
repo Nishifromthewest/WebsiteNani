@@ -11,8 +11,7 @@ Status 5 Dec 2026. Tick items off as you go (`[x]`).
   - [ ] Test: place a takeaway order, check http://localhost:8000/__maildiag and both inboxes.
 - [ ] Decide on the agency credits: "Site by Cooking Lunch" in `site/includes/footer.php` and the
       "Powered by Cooking Lunch" mail footer (`'email_cooking_lunch'` in `site/includes/order-config.php`).
-- [ ] Choose the web host and upload the contents of `site/` (not `start-local.bat`, `dev-router.php`,
-      `keukenscherm.bat`).
+- [ ] Upload to Hostinger following `docs/DEPLOYMENT.md` (make `nani-data/` next to `public_html` first).
 - [x] Change the staff setup code and cron key in `site/staff/includes/config.php` to new random values. (5 Dec, launch package)
 - [ ] Open `/staff/admin.php` on the live site and create the admin password with the setup code.
 - [x] `site/robots.txt`: put the real domain on the `Sitemap:` line. (5 Dec)
@@ -21,7 +20,9 @@ Status 5 Dec 2026. Tick items off as you go (`[x]`).
 - [x] Privacy page `/privacy` (EN/NL/FR, draft: have it checked) linked in footer and checkout. (5 Dec)
 - [x] Delivery off until own delivery (March 2027); online ordering off until allergens are checked. (5 Dec)
 - [x] ISSHIN hours/handle hidden until filled in (ISSHIN page shows "soon"). (5 Dec)
-- [ ] Later: self-host the Google Fonts (privacy) instead of loading them from Google.
+- [x] Google Fonts self-hosted (no visitor IP to Google). (5 Dec)
+- [x] Data folder outside the web root (`nani-data/`), data retention, privacy page v2. (5 Dec)
+- [x] Order-form limits against mail abuse; CSV export fix. (5 Dec)
 
 ## 2. Set up in the admin (owner)
 - [ ] Personeel: password and PIN (4–6 digits) for Olivier, Nicole, Hajar and Mie.
@@ -38,7 +39,8 @@ Status 5 Dec 2026. Tick items off as you go (`[x]`).
       switch on "Automatisch afdrukken" on the kitchen screen.
 
 ## 4. Content (from the kitchen and the owner)
-- [ ] **Allergens** for every dish: Admin → Menu, tick the allergens and "nagekeken". None are filled in yet.
+- [ ] **Allergens** for every dish: Admin → Menu. A draft from Operations is filled in (5 Dec) with notes on
+      what to check; the chef checks each dish and ticks "nagekeken". Only then do they show on the site.
 - [ ] Check prices against the brandbook menu; nothing marked [€] may go live unconfirmed.
 - [ ] HACCP lists and temperature limits: check against your own HACCP plan / autocontrolegids.
 - [ ] Suppliers for the stock list (names + WhatsApp numbers).

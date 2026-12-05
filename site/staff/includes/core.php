@@ -12,7 +12,8 @@
 require_once dirname(__DIR__, 2) . '/includes/site.php';   // timezone, e(), BRAND, mon(), icon()
 require_once __DIR__ . '/config.php';
 
-const STAFF_DATA = __DIR__ . '/../data';
+require_once dirname(__DIR__, 2) . '/includes/paths.php';
+const STAFF_DATA = NANI_STAFF_DATA;
 
 /* ------------------------------------------------------------------ storage */
 
@@ -343,6 +344,9 @@ function nl_date($ymd, $withDay = true)
     return ($withDay ? NL_DAYS[(int)date('N', $t) - 1] . ' ' : '') . (int)date('j', $t) . ' ' . NL_MONTHS[(int)date('n', $t) - 1];
 }
 function nl_short($ymd) { $t = strtotime($ymd); return NL_DAYS_SHORT[(int)date('N', $t) - 1] . ' ' . date('j/n', $t); }
+/** CSV cell that Excel won't run as a formula (text starting with = + - @ gets a leading '). */
+function csv_safe($v) { $v = (string)$v; return ($v !== '' && !is_numeric($v) && strpbrk($v[0], "=+-@\t\r") !== false) ? "'" . $v : $v; }
+function csv_row($fh, array $row) { return fputcsv($fh, array_map('csv_safe', $row), ';'); }
 function hhmm($iso) { return date('H:i', strtotime($iso)); }
 function week_start($ymd = null) { $t = strtotime($ymd ?? date('Y-m-d')); return date('Y-m-d', strtotime('-' . ((int)date('N', $t) - 1) . ' days', $t)); }
 function valid_date($s) { $d = DateTime::createFromFormat('Y-m-d', (string)$s); return $d && $d->format('Y-m-d') === $s; }
@@ -369,8 +373,7 @@ function page_open($title, $role, $tabs = [], $active = '')
        . '<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#141210">'
        . '<title>' . e($title) . ' · NANI personeel</title>'
        . '<link rel="icon" href="' . BASE . '/assets/brand/favicon.svg" type="image/svg+xml">'
-       . '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-       . '<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Shippori+Mincho+B1:wght@600&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">'
+       . '<link rel="stylesheet" href="' . BASE . '/assets/fonts/fonts.css">'
        . '<link rel="stylesheet" href="' . e($css) . '">' . (function_exists('app_head') ? app_head() : '') . '</head><body class="role-' . e($role) . '">';
     echo '<header class="bar"><div class="wrap bar-in">'
        . '<a class="brand" href="' . e(self_url($role === 'admin' ? 'admin.php' : 'index.php')) . '">' . mon(30, BRAND['brass'], BRAND['black'], '')

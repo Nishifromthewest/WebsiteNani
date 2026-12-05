@@ -11,7 +11,8 @@
  *       tags[house,new], allergens[], allergens_checked, sold_out, online
  */
 
-const MENU_STORE = __DIR__ . '/../data/menu.json';
+require_once __DIR__ . '/paths.php';
+const MENU_STORE = NANI_DATA . '/menu.json';
 const MENU_SEED  = __DIR__ . '/menu-seed.json';
 
 // The 14 allergens that must be declared in the EU / Belgium.

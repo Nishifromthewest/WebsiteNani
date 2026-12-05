@@ -5,7 +5,8 @@
  *   data/orders.jsonl   {"kind":"order", ...order}   then   {"kind":"status","id":..,"status":..,"by":..,"at":..}
  * Statuses: new → accepted → ready → done   (or cancelled)
  */
-const ORDERS_FILE = __DIR__ . '/../data/orders.jsonl';
+require_once __DIR__ . '/paths.php';
+const ORDERS_FILE = NANI_DATA . '/orders.jsonl';
 const ORDER_STATUSES = ['new' => 'Nieuw', 'accepted' => 'Aanvaard', 'ready' => 'Klaar', 'done' => 'Afgehaald', 'cancelled' => 'Geannuleerd'];
 
 function orders_append(array $row)
@@ -14,7 +15,10 @@ function orders_append(array $row)
     if (!is_dir($dir)) mkdir($dir, 0750, true);
     if (!is_file($dir . '/.htaccess')) file_put_contents($dir . '/.htaccess', "Require all denied\nDeny from all\n");
     $row['logged'] = date('c');
-    return file_put_contents(ORDERS_FILE, json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX) !== false;
+    $lk = nani_lock(ORDERS_FILE);
+    $ok = file_put_contents(ORDERS_FILE, json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX) !== false;
+    nani_unlock($lk);
+    return $ok;
 }
 function orders_mark_printed($id, $by) { return orders_append(['kind' => 'print', 'id' => $id, 'by' => $by, 'at' => date('c')]); }
 function orders_save_new(array $o) { return orders_append(['kind' => 'order'] + $o); }

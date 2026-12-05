@@ -3,7 +3,8 @@
  * events-store.php — group & event requests from the website (events.php), handled in Admin → Events.
  * Stored in data/events.json (blocked from the web).
  */
-const EVENTS_FILE = __DIR__ . '/../data/events.json';
+require_once __DIR__ . '/paths.php';
+const EVENTS_FILE = NANI_DATA . '/events.json';
 const EVENT_TYPES = ['group' => ['en' => 'Group dinner', 'nl' => 'Groepsdiner', 'fr' => 'Dîner de groupe'],
                      'private' => ['en' => 'Private evening', 'nl' => 'Privé-avond', 'fr' => 'Soirée privée'],
                      'catering' => ['en' => 'Catering & sushi boats', 'nl' => 'Catering & sushiboten', 'fr' => 'Traiteur & bateaux de sushis'],

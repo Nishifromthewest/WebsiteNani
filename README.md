@@ -22,16 +22,21 @@ are ignored too.
 
 ## Requirements
 PHP 8.1+ on Apache with mod_rewrite, and the PHP extensions curl, openssl and mbstring. No database:
-everything is stored in JSON files in `site/data/` and `site/staff/data/` (both blocked from the web).
+everything is stored in JSON files. On the host they live in a `nani-data/` folder **next to** the web root
+(created by hand, used automatically); without it the site falls back to `site/data/` and `site/staff/data/`
+(blocked by `.htaccess`) and the admin shows a warning.
+
+## Docs
+- `docs/DEPLOYMENT.md`: Hostinger upload, environment, post-upload checks, rollback, domain transfer.
+- `docs/QA_CHECKLIST.md`: what to test after each upload, with the 5 Dec staging results.
+- `docs/KNOWN_ISSUES.md`: open issues with owner and next step.
 
 ## Run it locally (Windows)
 Double-click `site/start-local.bat` → http://localhost:8000. Mail check: http://localhost:8000/__maildiag.
 `start-local.bat`, `dev-router.php` and `keukenscherm.bat` are for local use only: don't upload them.
 
 ## Put it online
-Upload the **contents** of `site/` to the web root. Then: fill in the mail settings, open `/staff/admin.php`
-and create the admin password with the setup code from `site/staff/includes/config.php`, and add a cron job
-for the weekly report (see TODO.md).
+Follow `docs/DEPLOYMENT.md`.
 
 ## Where to change what
 | What | File |
@@ -57,6 +62,8 @@ no exclamation marks or "best sushi" claims; the old serif "Nani" logo is retire
   if mail fails; the kitchen screen shows it either way.
 - Clock, HACCP and order logs are append-only; only the admin can void or correct, with a reason.
 - Every e-mail attempt is logged in `site/data/mail-log.jsonl`.
-- **Back up** `site/data/` and `site/staff/data/`: they hold the menu, orders, clock and HACCP records.
+- **Back up** the `nani-data/` folder: it holds the menu, orders, clock and HACCP records.
+- Data retention runs by itself (daily, on admin visits and the cron): order contact details are wiped after
+  6 months, unbooked event enquiries deleted after 12 months, mail log lines after 6 months.
 - The secrets in this folder are blank on purpose (mail keys). Your filled-in copies stay in your local
   `nani-site-renewed2.0` folder, together with your test data (users, clock entries, test orders).

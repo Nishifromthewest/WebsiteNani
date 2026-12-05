@@ -104,7 +104,7 @@ function menu_page()
     foreach (menu_items() as $it) { $total++; if (!empty($it['sold_out'])) $out++; if (empty($it['allergens_checked'])) $noAl++; }
     echo '<h1 class="h">Menu</h1><p class="quiet">Wat je hier wijzigt, staat meteen op de website, de afhaalpagina en online bestellen. Prijzen zonder €-teken, met een punt: 12.50.</p>';
     echo '<div class="stats"><div><span class="lbl">Gerechten</span><strong>' . $total . '</strong></div><div><span class="lbl">Uitverkocht</span><strong>' . $out . '</strong></div><div><span class="lbl">Allergenen nog na te kijken</span><strong>' . $noAl . '</strong></div></div>';
-    if ($noAl) echo '<p class="flash flash-warn">Allergenen zijn wettelijk verplicht. Ik heb ze niet ingevuld omdat alleen de keuken weet wat er in elk gerecht zit: open elk gerecht, vink de allergenen aan en vink “nagekeken” aan. Pas dan verschijnen ze op de website.</p>';
+    if ($noAl) echo '<p class="flash flash-warn">Allergenen zijn wettelijk verplicht. Operations heeft per gerecht een voorstel ingevuld (op basis van beschrijving en standaardrecept), maar alleen de keuken weet wat er echt in zit: open elk gerecht, kijk de aangevinkte allergenen en de lijst “na te kijken” na op etiket en recept, en vink dan “nagekeken” aan. Pas dan verschijnen ze op de website.</p>';
     echo '<form method="get" class="filters" action="' . e(self_url('admin.php')) . '"><input type="hidden" name="p" value="menu"><label><span class="lbl">Zoek gerecht</span><input class="in" name="q" value="' . e($q) . '" placeholder="bv. zalm"></label><button class="btn btn-line btn-sm">Zoek</button>' . ($q !== '' ? '<a class="btn-text" href="' . e($url()) . '">Alles tonen</a>' : '') . '</form>';
 
     foreach ($m['categories'] as $ci => $c) {
@@ -160,7 +160,12 @@ function menu_edit_form($it, $action)
        . '</div></fieldset></div>'
        . '<fieldset><legend class="lbl">Allergenen (de 14 verplichte)</legend><div class="chips">';
     foreach (ALLERGENS as $k => $n) $h .= '<label class="chip"><input type="checkbox" name="allergens[]" value="' . e($k) . '"' . $chk(in_array($k, $it['allergens'] ?? [], true)) . '><span>' . e($n['nl']) . '</span></label>';
-    $h .= '</div></fieldset><label class="chip chip-wide"><input type="checkbox" name="allergens_checked" value="1"' . $chk(!empty($it['allergens_checked'])) . '><span>Allergenen nagekeken door de keuken (toon ze op de website)</span></label>'
+    $h .= '</div>';
+    $dr = $it['allergens_draft'] ?? null;
+    if ($dr && empty($it['allergens_checked']) && !empty($dr['check']))
+        $h .= '<div class="al-draft"><p class="lbl">Voorstel van Operations, nog na te kijken op het etiket of recept:</p><ul>'
+            . implode('', array_map(fn($c) => '<li>' . e($c) . '</li>', (array)$dr['check'])) . '</ul></div>';
+    $h .= '</fieldset><label class="chip chip-wide"><input type="checkbox" name="allergens_checked" value="1"' . $chk(!empty($it['allergens_checked'])) . '><span>Allergenen nagekeken door de keuken (toon ze op de website)</span></label>'
        . '<div class="row-actions"><button class="btn btn-brass">Opslaan</button><a class="btn btn-line" href="' . e($action) . '">Annuleer</a></div></form>'
        . '<form method="post" action="' . e($action) . '" data-confirm="Dit gerecht definitief van de kaart halen?">' . csrf_field() . '<input type="hidden" name="act" value="menu_del"><input type="hidden" name="item" value="' . e($it['id']) . '"><button class="link danger">Gerecht verwijderen</button></form>'
        . '<div class="row-actions"><form method="post" action="' . e($action) . '">' . csrf_field() . '<input type="hidden" name="act" value="menu_move"><input type="hidden" name="dir" value="up"><input type="hidden" name="item" value="' . e($it['id']) . '"><button class="btn btn-sm btn-line">↑ Hoger</button></form>'

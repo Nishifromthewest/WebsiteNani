@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/paths.php';
 /**
  * order-lib.php — the only server-side logic of the site: online ordering.
  * Orders are stored in data/orders.jsonl (kitchen screen + history) and e-mailed (via Postmark)
@@ -82,6 +83,28 @@ function order_rate_ok($record = false)
     return count($list) < ORDER['rate_limit'];
 }
 
+/**
+ * Simple counters against abuse of the order form as a mail cannon (QA WEB-04).
+ * $key: 'ip', 'email:<address>' or 'all'. Windows and limits come from ORDER (with safe defaults).
+ */
+function order_cap_ok($key, $limit, $window, $record = false)
+{
+    $f = rtrim(sys_get_temp_dir(), '/') . '/nani_order_cap_' . sha1(strtolower($key) . '|nani');
+    $now = time();
+    $list = is_file($f) ? array_filter((array)json_decode((string)@file_get_contents($f), true), fn($t) => $t > $now - $window) : [];
+    if ($record) { $list[] = $now; @file_put_contents($f, json_encode(array_values($list)), LOCK_EX); }
+    return count($list) < $limit;
+}
+
+/** One line in the mail log, under the same lock the retention clean-up uses. */
+function mail_log_append($json)
+{
+    $f = NANI_DATA . '/mail-log.jsonl';
+    $lk = nani_lock($f);
+    @file_put_contents($f, $json . "\n", FILE_APPEND | LOCK_EX);
+    nani_unlock($lk);
+}
+
 /** Send one e-mail through Postmark. Returns true on success. */
 function postmark_send($to, $subject, $text, $html, $replyTo = null)
 {
@@ -90,15 +113,14 @@ function postmark_send($to, $subject, $text, $html, $replyTo = null)
     $fail = function ($why) use ($to) {
         $GLOBALS['postmark_error'] = $why; error_log("Postmark send to $to failed: $why");
         // Keep the last failures in data/mail-log.jsonl (blocked from the web) so they can be checked later.
-        $f = dirname(__DIR__) . '/data/mail-log.jsonl';
-        @file_put_contents($f, json_encode(['at' => date('c'), 'to' => $to, 'error' => $why, 'php' => PHP_VERSION, 'os' => PHP_OS_FAMILY, 'curl' => function_exists('curl_init'), 'openssl' => extension_loaded('openssl')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+        mail_log_append(json_encode(['at' => date('c'), 'to' => $to, 'error' => $why, 'php' => PHP_VERSION, 'os' => PHP_OS_FAMILY, 'curl' => function_exists('curl_init'), 'openssl' => extension_loaded('openssl')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         return false;
     };
     // NANI's own Gmail (includes/smtp-config.php) takes over from Postmark once its app password is filled in.
     if (is_file(__DIR__ . '/smtp-config.php')) require_once __DIR__ . '/smtp-config.php';
     if (defined('SMTP') && trim(SMTP['pass']) !== '') {
         [$ok, $why] = smtp_send($to, $subject, $text, $html, $replyTo ?: MAIL['reply_to']);
-        if ($ok) { @file_put_contents(dirname(__DIR__) . '/data/mail-log.jsonl', json_encode(['at' => date('c'), 'to' => $to, 'ok' => true, 'via' => SMTP['host'], 'subject' => $subject], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX); return true; }
+        if ($ok) { mail_log_append(json_encode(['at' => date('c'), 'to' => $to, 'ok' => true, 'via' => SMTP['host'], 'subject' => $subject], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); return true; }
         return $fail('SMTP (' . SMTP['host'] . '): ' . $why);
     }
     if (MAIL['postmark_token'] === '') return $fail('Geen Postmark-sleutel in includes/mail-config.php.');
@@ -133,7 +155,7 @@ function postmark_send($to, $subject, $text, $html, $replyTo = null)
         return $fail('PHP mist de extensies curl en openssl. Start de site lokaal met start-local.bat; op de hosting staan ze normaal aan.');
     }
     if ($code >= 200 && $code < 300) {
-        @file_put_contents(dirname(__DIR__) . '/data/mail-log.jsonl', json_encode(['at' => date('c'), 'to' => $to, 'ok' => true, 'subject' => $subject, 'postmark' => json_decode((string)$res, true)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+        mail_log_append(json_encode(['at' => date('c'), 'to' => $to, 'ok' => true, 'subject' => $subject, 'postmark' => json_decode((string)$res, true)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         return true;
     }
     $pm = json_decode((string)$res, true);
@@ -221,7 +243,7 @@ function mail_items_table($o)
 /** Google review link: set in Admin → Wifi & instellingen, or SOCIAL['google_review'] in site.php. */
 function review_link()
 {
-    $st = json_decode((string)@file_get_contents(__DIR__ . '/../staff/data/settings.json'), true) ?: [];
+    $st = json_decode((string)@file_get_contents(NANI_STAFF_DATA . '/settings.json'), true) ?: [];
     $u = trim((string)($st['google_review'] ?? '')) ?: (SOCIAL['google_review'] ?? '');
     return preg_match('#^https://#', $u) ? $u : '';
 }
@@ -367,6 +389,9 @@ function order_place($post)
     if ($missing) return $fail('Please fill: ' . implode(', ', $missing));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) return $fail('Please enter a valid email.');
     if (!preg_match('/^[0-9+()\/.\s-]{6,40}$/', $phone)) return $fail('Please enter a valid phone number.');
+    $perMail = (int)(ORDER['per_email_day'] ?? 3); $perHour = (int)(ORDER['all_per_hour'] ?? 40);
+    if (!order_cap_ok('email:' . $email, $perMail, 86400)) return $fail('We already received several orders for this e-mail address today. Please call us on ' . SITE['phone1'] . '.');
+    if (!order_cap_ok('all', $perHour, 3600)) return $fail('We are very busy right now. Please call us on ' . SITE['phone1'] . ' to place your order.');
 
     $coupon = trim((string)($post['coupon'] ?? '')) !== '' ? order_coupon($post['coupon']) : ['ok' => false];
     $discount = order_discount($coupon, $subtotal);
@@ -403,6 +428,7 @@ function order_place($post)
     foreach (MAIL['order_notify'] as $to) $delivered = postmark_send($to, $sSub, $sText, $sHtml, $o['email']) || $delivered;
     if (!$delivered && !$stored) return $fail('Sorry, we could not send your order right now. Please call us on ' . SITE['phone1'] . ' to place it.');
     order_rate_ok(true);
+    order_cap_ok('email:' . $email, $perMail, 86400, true); order_cap_ok('all', $perHour, 3600, true);
 
     // 3) Customer confirmation
     [$cSub, $cText, $cHtml] = order_customer_email($o);

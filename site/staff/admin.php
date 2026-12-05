@@ -8,6 +8,7 @@ require __DIR__ . '/includes/core.php';
 foreach (['menu', 'kitchen', 'haccp', 'stock', 'dash', 'events', 'app'] as $__m) require __DIR__ . '/includes/mod-' . $__m . '.php';
 staff_session();
 try { require_once __DIR__ . '/includes/report.php'; report_maybe_send(); } catch (Throwable $__e) { error_log('weekrapport: ' . $__e->getMessage()); }
+try { require_once dirname(__DIR__) . '/includes/events-store.php'; require_once dirname(__DIR__) . '/includes/retention.php'; retention_maybe_run(); } catch (Throwable $__e) { error_log('retention: ' . $__e->getMessage()); }
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
 
@@ -69,17 +70,17 @@ if ($p === 'export') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="nani-uren-' . $from . '-tot-' . $to . '.csv"');
     $o = fopen('php://output', 'w'); fwrite($o, "\xEF\xBB\xBF");
-    fputcsv($o, ['Medewerker', 'Datum', 'In', 'Uit', 'Zone', 'Pauze (u:mm)', 'Gewerkt (u:mm)', 'Uren (decimaal)', 'Opmerking'], ';');
+    csv_row($o, ['Medewerker', 'Datum', 'In', 'Uit', 'Zone', 'Pauze (u:mm)', 'Gewerkt (u:mm)', 'Uren (decimaal)', 'Opmerking']);
     $totals = [];
     foreach (clock_periods() as $uid => $list) foreach ($list as $per) {
         if (!$per['in']) continue;
         $day = substr($per['in']['at'], 0, 10); if ($day < $from || $day >= $toEx) continue;
-        fputcsv($o, [user_name($uid), $day, hhmm($per['in']['at']), $per['out'] ? hhmm($per['out']['at']) : 'NIET UITGEKLOKT', area_name($per['in']['area'] ?? ''),
-            $per['out'] ? hm($per['break_secs']) : '', $per['out'] ? hm($per['secs']) : '', $per['out'] ? dec_hours($per['secs']) : '', trim(($per['in']['note'] ?? '') . ' ' . ($per['out']['note'] ?? ''))], ';');
+        csv_row($o, [user_name($uid), $day, hhmm($per['in']['at']), $per['out'] ? hhmm($per['out']['at']) : 'NIET UITGEKLOKT', area_name($per['in']['area'] ?? ''),
+            $per['out'] ? hm($per['break_secs']) : '', $per['out'] ? hm($per['secs']) : '', $per['out'] ? dec_hours($per['secs']) : '', trim(($per['in']['note'] ?? '') . ' ' . ($per['out']['note'] ?? ''))]);
         $totals[$uid] = ($totals[$uid] ?? 0) + $per['secs'];
     }
-    fputcsv($o, [], ';');
-    foreach ($totals as $uid => $s) fputcsv($o, ['TOTAAL ' . user_name($uid), $from . ' – ' . $to, '', '', '', '', hm($s), dec_hours($s), ''], ';');
+    csv_row($o, []);
+    foreach ($totals as $uid => $s) csv_row($o, ['TOTAAL ' . user_name($uid), $from . ' – ' . $to, '', '', '', '', hm($s), dec_hours($s), '']);
     fclose($o); exit;
 }
 
@@ -279,6 +280,8 @@ $people = staff_users(false);
 $areaOpts = function ($sel = '') { $o = ''; foreach (STAFF['areas'] as $k => $n) $o .= '<option value="' . e($k) . '"' . ($k === $sel ? ' selected' : '') . '>' . e($n) . '</option>'; return $o; };
 $userOpts = function ($sel = '', $blank = '') use ($people) { $o = $blank !== '' ? '<option value="">' . e($blank) . '</option>' : ''; foreach ($people as $k => $u) if ($u['active'] || $k === $sel) $o .= '<option value="' . e($k) . '"' . ($k === $sel ? ' selected' : '') . '>' . e($u['name']) . '</option>'; return $o; };
 
+if (NANI_DATA_OUTSIDE && ($__left = nani_data_leftovers())) echo '<p class="flash flash-warn">De gegevens zijn verhuisd naar de map nani-data buiten de webmap. Er staan nog ' . $__left . ' oude bestanden in site/data en site/staff/data: kijk na of alles klopt (bestellingen, personeel, HACCP) en verwijder ze dan via Hostinger File Manager.</p>';
+if (!NANI_DATA_OUTSIDE) echo '<p class="flash flash-warn">De gegevens (bestellingen, personeel, HACCP) staan nog in de webmap en zijn enkel beschermd door .htaccess. Maak een lege map <strong>nani-data</strong> naast public_html (zie README). De site gebruikt ze dan vanzelf.</p>';
 if (!lock_active()) echo '<p class="flash flash-warn">Het wifi-slot staat nog uit: personeel kan nu van overal aanmelden. Zet het aan bij <a href="' . e(self_url('admin.php', 'instellingen')) . '">Wifi &amp; instellingen</a> terwijl je in de zaak bent.</p>';
 
 if ($p === 'overzicht') {
