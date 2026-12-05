@@ -39,10 +39,24 @@
        "tags": [
         "house"
        ],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "fish",
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "masago: check label for soy/sulphites",
+         "prawn crackers: check label",
+         "drunken marinade: check the wine/sake used (sulphites)",
+         "scampi fried crisp: check flour/batter"
+        ]
+       }
       },
       {
        "id": "gyoza-fried-e",
@@ -57,10 +71,22 @@
        "price": "10.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "gyoza (Ajinomoto/BS): check label for sesame/egg",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "edamame",
@@ -77,10 +103,16 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "edamame-spicy",
@@ -98,10 +130,16 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "tori-karage",
@@ -116,10 +154,19 @@
        "price": "9.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "karaage marinade/coating: check recipe for egg, wheat flour"
+        ]
+       }
       },
       {
        "id": "dimsum-6-stuks",
@@ -134,10 +181,20 @@
        "price": "9.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "dim sum (Ha Cao): check label for sesame/egg"
+        ]
+       }
       },
       {
        "id": "dimsum-12-stuks",
@@ -152,10 +209,20 @@
        "price": "17.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "dim sum (Ha Cao): check label for sesame/egg"
+        ]
+       }
       },
       {
        "id": "yakitori-kip",
@@ -170,10 +237,18 @@
        "price": "9.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "yakitori-runds",
@@ -188,10 +263,18 @@
        "price": "12.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "mini-loempia",
@@ -206,10 +289,18 @@
        "price": "8.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "spring rolls: check label for soy/celery/egg"
+        ]
+       }
       }
      ]
     }
@@ -250,10 +341,19 @@
        "price": "8.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "miso: check for barley (gluten); dashi = fish"
+        ]
+       }
       },
       {
        "id": "rijstnoedels-soep-veg",
@@ -273,7 +373,13 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "noodle broth: check stock/bouillon for celery, soy, gluten"
+        ]
+       }
       },
       {
        "id": "rijstnoedels-soep-kip",
@@ -291,7 +397,13 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "noodle broth: check stock/bouillon for celery, soy, gluten"
+        ]
+       }
       },
       {
        "id": "rijstnoedels-soep-beef",
@@ -309,7 +421,13 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "noodle broth: check stock/bouillon for celery, soy, gluten"
+        ]
+       }
       },
       {
        "id": "rijstnoedels-soep-met-gyoza-veg",
@@ -326,10 +444,20 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "noodle broth: check stock/bouillon for celery, soy, gluten",
+         "gyoza (Ajinomoto/BS): check label for sesame/egg"
+        ]
+       }
       },
       {
        "id": "rijstnoedels-soep-met-gyoza-kip",
@@ -344,10 +472,20 @@
        "price": "12.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "noodle broth: check stock/bouillon for celery, soy, gluten",
+         "gyoza (Ajinomoto/BS): check label for sesame/egg"
+        ]
+       }
       },
       {
        "id": "zeewier-salade",
@@ -364,10 +502,19 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "goma wakame: check label for gluten"
+        ]
+       }
       },
       {
        "id": "krab-salade",
@@ -382,10 +529,22 @@
        "price": "14.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "kanikama: check label for crustaceans/soy",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "pikante-zalm-salade",
@@ -402,10 +561,21 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "egg",
+        "fish",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "zalm-tartaar",
@@ -420,10 +590,21 @@
        "price": "16.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "tartare dressing: check recipe"
+        ]
+       }
       },
       {
        "id": "tonijn-tartaar",
@@ -438,10 +619,21 @@
        "price": "19.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "tartare dressing: check recipe"
+        ]
+       }
       }
      ]
     }
@@ -484,10 +676,19 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "tempura batter mix: check whether it contains egg"
+        ]
+       }
       },
       {
        "id": "ebi-fry",
@@ -502,10 +703,20 @@
        "price": "10.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "tempura batter mix: check whether it contains egg"
+        ]
+       }
       },
       {
        "id": "tori",
@@ -520,10 +731,19 @@
        "price": "13.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "tempura batter mix: check whether it contains egg"
+        ]
+       }
       },
       {
        "id": "ika",
@@ -538,10 +758,21 @@
        "price": "14.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "molluscs"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "tempura batter mix: check whether it contains egg",
+         "Ika: squid or octopus, both molluscs"
+        ]
+       }
       },
       {
        "id": "sake",
@@ -556,10 +787,20 @@
        "price": "14.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "tempura batter mix: check whether it contains egg"
+        ]
+       }
       },
       {
        "id": "soft-shell",
@@ -574,10 +815,20 @@
        "price": "14.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "tempura batter mix: check whether it contains egg"
+        ]
+       }
       }
      ]
     }
@@ -618,10 +869,21 @@
        "price": "8.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat"
+        ]
+       }
       },
       {
        "id": "maguro",
@@ -636,10 +898,21 @@
        "price": "9.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat"
+        ]
+       }
       },
       {
        "id": "tai",
@@ -654,10 +927,21 @@
        "price": "6.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat"
+        ]
+       }
       },
       {
        "id": "ebi",
@@ -672,10 +956,21 @@
        "price": "7.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat"
+        ]
+       }
       },
       {
        "id": "massago",
@@ -690,10 +985,22 @@
        "price": "6.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "kanikama",
@@ -708,10 +1015,23 @@
        "price": "6.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat",
+         "kanikama: check label for crustaceans/soy"
+        ]
+       }
       },
       {
        "id": "tamago",
@@ -728,10 +1048,22 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten"
+        ]
+       }
       }
      ]
     },
@@ -760,10 +1092,24 @@
        "tags": [
         "house"
        ],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       }
      ]
     }
@@ -806,10 +1152,19 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "avocado",
@@ -826,10 +1181,19 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "sake-3",
@@ -844,10 +1208,20 @@
        "price": "8.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "maguro-2",
@@ -862,10 +1236,20 @@
        "price": "9.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "unagi",
@@ -880,10 +1264,20 @@
        "price": "9.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "ebi-fry-2",
@@ -898,10 +1292,22 @@
        "price": "10.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg"
+        ]
+       }
       }
      ]
     }
@@ -944,10 +1350,20 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "mango-crispy",
@@ -964,10 +1380,20 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "avocado-mango",
@@ -984,10 +1410,20 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "california-maki",
@@ -1002,10 +1438,24 @@
        "price": "10.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "zalm-avocado",
@@ -1020,10 +1470,21 @@
        "price": "10.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "tuna-avocado",
@@ -1038,10 +1499,21 @@
        "price": "12.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "pikante-zalm",
@@ -1058,10 +1530,24 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "pikante-tonijn",
@@ -1078,10 +1564,24 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "pikante-krab",
@@ -1098,10 +1598,25 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "pikante-scampi",
@@ -1118,10 +1633,25 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "spicy-salmon-barbecue",
@@ -1138,10 +1668,24 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "gefrituurde-kip-en-komkommer-avocado",
@@ -1156,10 +1700,21 @@
        "price": "10.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "karaage marinade/coating: check recipe for egg, wheat flour"
+        ]
+       }
       }
      ]
     }
@@ -1202,10 +1757,24 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "oshinko/takuan: check label for sulphites",
+         "mayo: check label for mustard",
+         "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)"
+        ]
+       }
       },
       {
        "id": "california",
@@ -1220,10 +1789,25 @@
        "price": "9.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "chicken-temp-roll",
@@ -1238,10 +1822,23 @@
        "price": "9.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "soft-crunch-zalm",
@@ -1256,10 +1853,23 @@
        "price": "10.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "kamikaze-zalm",
@@ -1274,10 +1884,23 @@
        "price": "10.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "new-york",
@@ -1292,10 +1915,26 @@
        "price": "10.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tempura batter mix: check whether it contains egg",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "tempura-maki",
@@ -1310,10 +1949,24 @@
        "price": "10.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "salmon-temp-roll",
@@ -1328,10 +1981,24 @@
        "price": "11.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "california-bbq",
@@ -1346,10 +2013,24 @@
        "price": "11.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "smoked-salmon-roll",
@@ -1364,10 +2045,23 @@
        "price": "11.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "soft-crunch-smoked-salmon-roll",
@@ -1382,10 +2076,23 @@
        "price": "11.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "soft-shell-crab",
@@ -1400,10 +2107,24 @@
        "price": "12.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "kamikaze-tonijn",
@@ -1418,10 +2139,23 @@
        "price": "13.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "empress-veg",
@@ -1438,10 +2172,24 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "oshinko/takuan: check label for sulphites",
+         "mayo: check label for mustard",
+         "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)"
+        ]
+       }
       },
       {
        "id": "empress-zalm",
@@ -1456,10 +2204,23 @@
        "price": "11.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "empress-tonijn",
@@ -1474,10 +2235,23 @@
        "price": "13.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       }
      ]
     }
@@ -1520,10 +2294,25 @@
        "tags": [
         "house"
        ],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "volcano-roll",
@@ -1540,10 +2329,27 @@
        "tags": [
         "house"
        ],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "masago: check label for soy/sulphites",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "green-rainbow",
@@ -1558,10 +2364,25 @@
        "price": "12.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "rainbow",
@@ -1576,10 +2397,25 @@
        "price": "14.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "green-dragon",
@@ -1596,10 +2432,24 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "dragon",
@@ -1616,10 +2466,24 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "tokyo",
@@ -1636,10 +2500,25 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "mayo: check label for mustard",
+         "kanikama: check label for crustaceans/soy"
+        ]
+       }
       },
       {
        "id": "lady-in-red",
@@ -1656,10 +2535,25 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "dynamite",
@@ -1674,10 +2568,26 @@
        "price": "14.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg",
+         "tobiko: check label for soy/sulphites",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "sexy-roll",
@@ -1694,10 +2604,27 @@
         "spicy"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg",
+         "mayo: check label for mustard",
+         "tobiko: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "manhattan",
@@ -1712,10 +2639,23 @@
        "price": "14.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg"
+        ]
+       }
       },
       {
        "id": "chefs-special-zalm-tonijn",
@@ -1730,10 +2670,23 @@
        "price": "13.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg"
+        ]
+       }
       },
       {
        "id": "dragon-eyes",
@@ -1748,10 +2701,25 @@
        "price": "14.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "fried roll coating: check batter/panko",
+         "kanikama: check label for crustaceans/soy",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "dragon-eyes-scampi",
@@ -1766,10 +2734,24 @@
        "price": "14.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "fried roll coating: check batter/panko",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "dragon-eyes-kip",
@@ -1784,10 +2766,23 @@
        "price": "12.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy",
+        "mustard"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "fried roll coating: check batter/panko",
+         "mayo: check label for mustard"
+        ]
+       }
       }
      ]
     }
@@ -1830,10 +2825,26 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "oshinko/takuan: check label for sulphites",
+         "mayo: check label for mustard",
+         "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten"
+        ]
+       }
       },
       {
        "id": "maki-combo-mix",
@@ -1848,10 +2859,26 @@
        "price": "20.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "mayo: check label for mustard",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "tempura-combo",
@@ -1866,10 +2893,27 @@
        "price": "22.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tempura batter mix: check whether it contains egg",
+         "fried roll coating: check batter/panko",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "nigiri-combo-mix-10-stuks",
@@ -1884,10 +2928,25 @@
        "price": "22.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "kanikama: check label for crustaceans/soy",
+         "masago: check label for soy/sulphites"
+        ]
+       }
       },
       {
        "id": "nigiri-combo-zalm-tonijn-12-stuks",
@@ -1902,10 +2961,20 @@
        "price": "42.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "sashimi-combo-zalm-tonijn-16-stuks",
@@ -1920,10 +2989,20 @@
        "price": "28.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "sashimi-combo-zalm-tonijn-24-stuks",
@@ -1938,10 +3017,20 @@
        "price": "40.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       }
      ]
     },
@@ -1968,10 +3057,31 @@
        "price": "36.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "masago: check label for soy/sulphites",
+         "tobiko: check label for soy/sulphites",
+         "tempura batter mix: check whether it contains egg",
+         "fried roll coating: check batter/panko",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "maki-boot-plateau-mix-2",
@@ -1986,10 +3096,31 @@
        "price": "70.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "masago: check label for soy/sulphites",
+         "tobiko: check label for soy/sulphites",
+         "tempura batter mix: check whether it contains egg",
+         "fried roll coating: check batter/panko",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "veg-boot",
@@ -2006,10 +3137,27 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "oshinko/takuan: check label for sulphites",
+         "mayo: check label for mustard",
+         "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "fried roll coating: check batter/panko"
+        ]
+       }
       },
       {
        "id": "veg-boot-2",
@@ -2026,10 +3174,27 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "oshinko/takuan: check label for sulphites",
+         "mayo: check label for mustard",
+         "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "fried roll coating: check batter/panko"
+        ]
+       }
       },
       {
        "id": "tempura-boot-plateau",
@@ -2044,10 +3209,28 @@
        "price": "36.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "fried roll coating: check batter/panko",
+         "tempura batter mix: check whether it contains egg",
+         "kanikama: check label for crustaceans/soy",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "tempura-boot-plateau-2",
@@ -2062,10 +3245,28 @@
        "price": "70.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "fried roll coating: check batter/panko",
+         "tempura batter mix: check whether it contains egg",
+         "kanikama: check label for crustaceans/soy",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "boot-plateau-zalm-tonijn",
@@ -2080,10 +3281,21 @@
        "price": "38.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "boot-plateau-zalm-tonijn-2",
@@ -2098,10 +3310,21 @@
        "price": "75.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ]
+       }
       },
       {
        "id": "deluxe-boot-plateau",
@@ -2118,10 +3341,31 @@
        "tags": [
         "house"
        ],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "masago: check label for soy/sulphites",
+         "tobiko: check label for soy/sulphites",
+         "tempura batter mix: check whether it contains egg",
+         "fried roll coating: check batter/panko",
+         "mayo: check label for mustard"
+        ]
+       }
       },
       {
        "id": "deluxe-boot-plateau-2",
@@ -2138,10 +3382,31 @@
        "tags": [
         "house"
        ],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "crustaceans",
+        "egg",
+        "fish",
+        "soy",
+        "mustard",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "served with soy sauce (wheat-based): use tamari for gluten-free guests",
+         "kanikama: check label for crustaceans/soy",
+         "tamago (Bariuma/Foodasia): check label for soy/gluten",
+         "masago: check label for soy/sulphites",
+         "tobiko: check label for soy/sulphites",
+         "tempura batter mix: check whether it contains egg",
+         "fried roll coating: check batter/panko",
+         "mayo: check label for mustard"
+        ]
+       }
       }
      ]
     }
@@ -2182,10 +3447,17 @@
        "price": "24.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "sake-teriyaki",
@@ -2200,10 +3472,18 @@
        "price": "28.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "gyuniki-teppanyaki",
@@ -2218,10 +3498,20 @@
        "price": "25.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "yakiniku sauce: check label"
+        ]
+       }
       },
       {
        "id": "gyuniki-teriyaki",
@@ -2236,10 +3526,17 @@
        "price": "25.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "unagi-kabayaki",
@@ -2254,10 +3551,18 @@
        "price": "25.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "fish",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "yashai-2",
@@ -2274,10 +3579,19 @@
         "veg"
        ],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "wok sauce: check recipe (oyster sauce = molluscs)"
+        ]
+       }
       },
       {
        "id": "gebakken-rijst-noodles-met-keuze-veg-tori-karage-of-kip",
@@ -2292,10 +3606,21 @@
        "price": "19.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten",
+        "egg",
+        "soy"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "wok sauce: check recipe (oyster sauce = molluscs)",
+         "karaage marinade/coating: check recipe for egg, wheat flour"
+        ]
+       }
       }
      ]
     }
@@ -2339,7 +3664,13 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "sake: check label for sulphites"
+        ]
+       }
       },
       {
        "id": "plum-wijn",
@@ -2354,10 +3685,16 @@
        "price": "6.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "lychee-wijn",
@@ -2372,10 +3709,16 @@
        "price": "6.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "asahi-japanese-bier",
@@ -2390,10 +3733,18 @@
        "price": "5.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "beer: barley/wheat"
+        ]
+       }
       },
       {
        "id": "kirin-japanese-bier",
@@ -2408,10 +3759,18 @@
        "price": "5.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "beer: barley/wheat"
+        ]
+       }
       }
      ]
     },
@@ -2441,7 +3800,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "homemade-rosemary-lemonade",
@@ -2459,7 +3822,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "homemade-lavender-lemonade",
@@ -2477,7 +3844,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "iced-matcha-latte",
@@ -2492,10 +3863,16 @@
        "price": "4.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "milk"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "iced-matcha-blossom-latte",
@@ -2510,10 +3887,16 @@
        "price": "4.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "milk"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "iced-americano",
@@ -2531,7 +3914,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       }
      ]
     },
@@ -2558,10 +3945,18 @@
        "price": "11.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "egg"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "classic recipe uses egg white: confirm house recipe"
+        ]
+       }
       },
       {
        "id": "white-lady",
@@ -2576,10 +3971,18 @@
        "price": "11.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "egg"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "classic recipe uses egg white: confirm house recipe"
+        ]
+       }
       },
       {
        "id": "guava-gazer",
@@ -2597,7 +4000,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "whisky-sour",
@@ -2612,10 +4019,18 @@
        "price": "11.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "egg"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": [
+         "classic recipe uses egg white: confirm house recipe"
+        ]
+       }
       },
       {
        "id": "kir-secco-royale",
@@ -2630,10 +4045,16 @@
        "price": "9.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "campari-orange",
@@ -2651,7 +4072,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "martini-rhubarb-bianco-spritzer",
@@ -2666,10 +4091,16 @@
        "price": "8.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "martini-bianco-rosso",
@@ -2684,10 +4115,16 @@
        "price": "6.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       }
      ]
     },
@@ -2717,7 +4154,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "white-lady-2",
@@ -2735,7 +4176,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "guava-gazer-2",
@@ -2753,7 +4198,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "mango-mojito",
@@ -2771,7 +4220,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       }
      ]
     },
@@ -2798,10 +4251,16 @@
        "price": "6.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "huiswijn-rood-merlot-of-carignan-2",
@@ -2816,10 +4275,16 @@
        "price": "8.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "huiswijn-rood-merlot-of-carignan-3",
@@ -2834,10 +4299,16 @@
        "price": "22.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "huiswijn-wit-chardonnay",
@@ -2852,10 +4323,16 @@
        "price": "6.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "huiswijn-wit-chardonnay-2",
@@ -2870,10 +4347,16 @@
        "price": "8.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "huiswijn-wit-chardonnay-3",
@@ -2888,10 +4371,16 @@
        "price": "22.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "huiswijn-rose",
@@ -2906,10 +4395,16 @@
        "price": "6.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "huiswijn-rose-2",
@@ -2924,10 +4419,16 @@
        "price": "8.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "huiswijn-rose-3",
@@ -2942,10 +4443,16 @@
        "price": "22.50",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       }
      ]
     },
@@ -2972,10 +4479,16 @@
        "price": "24.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "apatsagi-tricollis-mooi-fris-rood-fruit-perfecte-zomer-wijn",
@@ -2990,10 +4503,16 @@
        "price": "26.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "aptsagi-tricollis-aroma-van-appel-peer-en-citrus",
@@ -3008,10 +4527,16 @@
        "price": "24.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       },
       {
        "id": "passaros-aroma-van-limoen-en-zeste-van-madarijn",
@@ -3026,10 +4551,16 @@
        "price": "26.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "website description + standard recipe",
+        "check": []
+       }
       }
      ]
     },
@@ -3056,10 +4587,16 @@
        "price": "7.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "cava-2",
@@ -3074,10 +4611,16 @@
        "price": "24.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "prosecco",
@@ -3092,10 +4635,16 @@
        "price": "8.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "prosecco-2",
@@ -3110,10 +4659,16 @@
        "price": "26.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "sulphites"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       }
      ]
     },
@@ -3140,10 +4695,18 @@
        "price": "4.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "beer: barley/wheat"
+        ]
+       }
       },
       {
        "id": "hoegaarden",
@@ -3158,10 +4721,18 @@
        "price": "4.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "beer: barley/wheat"
+        ]
+       }
       },
       {
        "id": "duvel",
@@ -3176,10 +4747,18 @@
        "price": "5.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "gluten"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "beer: barley/wheat"
+        ]
+       }
       }
      ]
     },
@@ -3209,7 +4788,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "hendricks",
@@ -3227,7 +4810,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "marula",
@@ -3242,10 +4829,16 @@
        "price": "11.00",
        "diet": [],
        "tags": [],
-       "allergens": [],
+       "allergens": [
+        "milk"
+       ],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       }
      ]
     },
@@ -3275,7 +4868,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "fevertree-mediterranean-2",
@@ -3293,7 +4890,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "fentimans-raspberry-rhubarb",
@@ -3311,7 +4912,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "tonic-rose-premium-tonic",
@@ -3329,7 +4934,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       }
      ]
     },
@@ -3359,7 +4968,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "amaretto",
@@ -3377,7 +4990,13 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": [
+         "amaretto: brand check for almonds (tree nuts)"
+        ]
+       }
       }
      ]
     },
@@ -3407,7 +5026,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "water-plat-bruis-0-5-l",
@@ -3425,7 +5048,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "cola",
@@ -3443,7 +5070,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "icetea",
@@ -3461,7 +5092,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "ginger-ale",
@@ -3479,7 +5114,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "fentimans-classic",
@@ -3497,7 +5136,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "fevertree-mediterranean",
@@ -3515,7 +5158,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "fevertree-raspberry-rhubarb",
@@ -3533,7 +5180,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "bitter-lemon",
@@ -3551,7 +5202,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "mystic-mango-thomas-henry",
@@ -3569,7 +5224,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       },
       {
        "id": "fentimans-rose-lemonade",
@@ -3587,7 +5246,11 @@
        "allergens": [],
        "allergens_checked": false,
        "sold_out": false,
-       "online": true
+       "online": true,
+       "allergens_draft": {
+        "basis": "standard recipe for this dish (no description on the website)",
+        "check": []
+       }
       }
      ]
     }

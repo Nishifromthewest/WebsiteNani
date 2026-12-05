@@ -290,3 +290,8 @@ body.toog{min-height:100vh}
   .tabs{display:none}
 }
 .tab-badge[hidden],.app-toast[hidden],.app-sheet[hidden]{display:none}
+
+/* Allergen draft notes in the menu editor */
+.al-draft{margin:.6rem 0 0;padding:.6rem .8rem;border-left:3px solid #D9A55B;background:rgba(217,165,91,.08);border-radius:4px}
+.al-draft ul{margin:.3rem 0 0 1.1rem;padding:0}
+.al-draft li{font-size:.9rem;line-height:1.45}
