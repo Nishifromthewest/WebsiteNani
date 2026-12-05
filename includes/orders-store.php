@@ -5,7 +5,8 @@
  *   data/orders.jsonl   {"kind":"order", ...order}   then   {"kind":"status","id":..,"status":..,"by":..,"at":..}
  * Statuses: new → accepted → ready → done   (or cancelled)
  */
-const ORDERS_FILE = __DIR__ . '/../data/orders.jsonl';
+require_once __DIR__ . '/paths.php';
+const ORDERS_FILE = NANI_DATA . '/orders.jsonl';
 const ORDER_STATUSES = ['new' => 'Nieuw', 'accepted' => 'Aanvaard', 'ready' => 'Klaar', 'done' => 'Afgehaald', 'cancelled' => 'Geannuleerd'];
 
 function orders_append(array $row)

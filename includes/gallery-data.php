@@ -5,8 +5,6 @@
  */
 
 return [
-    'assets/images/nani-1.webp',
-    'assets/images/nani-36.jpg',
     'assets/images/nani-49.webp',
     'assets/images/nani-50.webp',
     'assets/images/nani-51.webp',
@@ -24,4 +22,6 @@ return [
     'assets/images/nani-63.webp',
     'assets/images/nani-65.webp',
     'assets/images/nani-66.webp',
+    'assets/images/nani-88.webp',
+    'assets/images/nani-93.webp',
 ];

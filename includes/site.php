@@ -50,8 +50,11 @@ const SITE = [
 // Reservations are handled by Zenchef — every "Book a Table" button goes here (new tab).
 const RESERVATION_URL = 'https://bookings.zenchef.com/results?sdk=3&rid=383137&primaryColor=d9a55b';
 
-// Zenchef floating widget, shown on the homepage only. Set to '' to remove it.
-const RESERVATION_WIDGET = <<<'HTML'
+// Zenchef floating widget (homepage only). OFF since 5 Dec 2026: it loads a third-party script that may set
+// cookies, and there is no consent banner (Legal privacy check). Booking works through RESERVATION_URL.
+// To turn it back on: const RESERVATION_WIDGET = RESERVATION_WIDGET_CODE; (and add a consent banner first).
+const RESERVATION_WIDGET = '';
+const RESERVATION_WIDGET_CODE = <<<'HTML'
 <script>
   ;(function (d, s, id) {
     const el = d.getElementsByTagName(s)[0]
@@ -115,7 +118,7 @@ const SEO = [
     'keywords'    => 'sushi Antwerpen, izakaya Antwerpen, sushi Antwerpen Zuid, sushi takeaway Antwerpen, halal sushi Antwerpen, vegetarische sushi, sake Antwerpen, Japanse restaurant Antwerpen',
     'bing_verify' => 'D8E1F5D6246AC136240CC8C4289190BB',
     'google_verify' => '',
-    'ga_id'       => '',
+    'ga_id'       => '',   // keep EMPTY until a cookie-consent banner blocks Google Analytics (GDPR / Legal check)
 ];
 
 // ---------------------------------------------------------------------------

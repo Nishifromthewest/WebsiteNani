@@ -8,12 +8,13 @@
  * Runs at most once a day, triggered from the staff platform and the weekly cron.
  * Periods match privacy.php. Change both together (and confirm with the accountant).
  */
+require_once __DIR__ . '/paths.php';
 const ORDER_CONTACT_DAYS = 183;   // about 6 months
 const EVENT_KEEP_DAYS    = 365;   // 12 months
 
 function retention_run()
 {
-    $data = dirname(__DIR__) . '/data';
+    $data = NANI_DATA;
     $cut = time() - ORDER_CONTACT_DAYS * 86400;
     $wiped = 0; $evDel = 0; $logDel = 0;
 
@@ -60,7 +61,7 @@ function retention_run()
 /** Once a day at most (tracked in data/retention.json). */
 function retention_maybe_run()
 {
-    $stamp = dirname(__DIR__) . '/data/retention.json';
+    $stamp = NANI_DATA . '/retention.json';
     $last = json_decode((string)@file_get_contents($stamp), true);
     if (($last['day'] ?? '') === date('Y-m-d')) return null;
     $res = retention_run();
