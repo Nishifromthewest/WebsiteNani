@@ -79,10 +79,6 @@ $hoursShort = ($openDays && $slotsSame)
 <link rel="stylesheet" href="<?= BASE ?>/assets/fonts/fonts.css?v=<?= v('assets/fonts/fonts.css') ?>">
 <link rel="stylesheet" href="<?= BASE ?>/assets/style.css?v=<?= v('assets/style.css') ?>">
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
-<?php if (SEO['ga_id']): ?>
-<script async src="https://www.googletagmanager.com/gtag/js?id=<?= e(SEO['ga_id']) ?>"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<?= e(SEO['ga_id']) ?>');</script>
-<?php endif; ?>
 </head>
 <body class="page-<?= e($pageKey) ?> theme-<?= e($theme) ?>">
 <a class="skip" href="#main">Skip to content</a>
