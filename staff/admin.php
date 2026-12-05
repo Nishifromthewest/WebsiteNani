@@ -280,6 +280,7 @@ $people = staff_users(false);
 $areaOpts = function ($sel = '') { $o = ''; foreach (STAFF['areas'] as $k => $n) $o .= '<option value="' . e($k) . '"' . ($k === $sel ? ' selected' : '') . '>' . e($n) . '</option>'; return $o; };
 $userOpts = function ($sel = '', $blank = '') use ($people) { $o = $blank !== '' ? '<option value="">' . e($blank) . '</option>' : ''; foreach ($people as $k => $u) if ($u['active'] || $k === $sel) $o .= '<option value="' . e($k) . '"' . ($k === $sel ? ' selected' : '') . '>' . e($u['name']) . '</option>'; return $o; };
 
+if (NANI_DATA_OUTSIDE && ($__left = nani_data_leftovers())) echo '<p class="flash flash-warn">De gegevens zijn verhuisd naar de map nani-data buiten de webmap. Er staan nog ' . $__left . ' oude bestanden in site/data en site/staff/data: kijk na of alles klopt (bestellingen, personeel, HACCP) en verwijder ze dan via Hostinger File Manager.</p>';
 if (!NANI_DATA_OUTSIDE) echo '<p class="flash flash-warn">De gegevens (bestellingen, personeel, HACCP) staan nog in de webmap en zijn enkel beschermd door .htaccess. Maak een lege map <strong>nani-data</strong> naast public_html (zie README). De site gebruikt ze dan vanzelf.</p>';
 if (!lock_active()) echo '<p class="flash flash-warn">Het wifi-slot staat nog uit: personeel kan nu van overal aanmelden. Zet het aan bij <a href="' . e(self_url('admin.php', 'instellingen')) . '">Wifi &amp; instellingen</a> terwijl je in de zaak bent.</p>';
 

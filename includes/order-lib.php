@@ -96,6 +96,15 @@ function order_cap_ok($key, $limit, $window, $record = false)
     return count($list) < $limit;
 }
 
+/** One line in the mail log, under the same lock the retention clean-up uses. */
+function mail_log_append($json)
+{
+    $f = NANI_DATA . '/mail-log.jsonl';
+    $lk = nani_lock($f);
+    @file_put_contents($f, $json . "\n", FILE_APPEND | LOCK_EX);
+    nani_unlock($lk);
+}
+
 /** Send one e-mail through Postmark. Returns true on success. */
 function postmark_send($to, $subject, $text, $html, $replyTo = null)
 {
@@ -104,15 +113,14 @@ function postmark_send($to, $subject, $text, $html, $replyTo = null)
     $fail = function ($why) use ($to) {
         $GLOBALS['postmark_error'] = $why; error_log("Postmark send to $to failed: $why");
         // Keep the last failures in data/mail-log.jsonl (blocked from the web) so they can be checked later.
-        $f = NANI_DATA . '/mail-log.jsonl';
-        @file_put_contents($f, json_encode(['at' => date('c'), 'to' => $to, 'error' => $why, 'php' => PHP_VERSION, 'os' => PHP_OS_FAMILY, 'curl' => function_exists('curl_init'), 'openssl' => extension_loaded('openssl')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+        mail_log_append(json_encode(['at' => date('c'), 'to' => $to, 'error' => $why, 'php' => PHP_VERSION, 'os' => PHP_OS_FAMILY, 'curl' => function_exists('curl_init'), 'openssl' => extension_loaded('openssl')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         return false;
     };
     // NANI's own Gmail (includes/smtp-config.php) takes over from Postmark once its app password is filled in.
     if (is_file(__DIR__ . '/smtp-config.php')) require_once __DIR__ . '/smtp-config.php';
     if (defined('SMTP') && trim(SMTP['pass']) !== '') {
         [$ok, $why] = smtp_send($to, $subject, $text, $html, $replyTo ?: MAIL['reply_to']);
-        if ($ok) { @file_put_contents(NANI_DATA . '/mail-log.jsonl', json_encode(['at' => date('c'), 'to' => $to, 'ok' => true, 'via' => SMTP['host'], 'subject' => $subject], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX); return true; }
+        if ($ok) { mail_log_append(json_encode(['at' => date('c'), 'to' => $to, 'ok' => true, 'via' => SMTP['host'], 'subject' => $subject], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); return true; }
         return $fail('SMTP (' . SMTP['host'] . '): ' . $why);
     }
     if (MAIL['postmark_token'] === '') return $fail('Geen Postmark-sleutel in includes/mail-config.php.');
@@ -147,7 +155,7 @@ function postmark_send($to, $subject, $text, $html, $replyTo = null)
         return $fail('PHP mist de extensies curl en openssl. Start de site lokaal met start-local.bat; op de hosting staan ze normaal aan.');
     }
     if ($code >= 200 && $code < 300) {
-        @file_put_contents(NANI_DATA . '/mail-log.jsonl', json_encode(['at' => date('c'), 'to' => $to, 'ok' => true, 'subject' => $subject, 'postmark' => json_decode((string)$res, true)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+        mail_log_append(json_encode(['at' => date('c'), 'to' => $to, 'ok' => true, 'subject' => $subject, 'postmark' => json_decode((string)$res, true)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         return true;
     }
     $pm = json_decode((string)$res, true);
