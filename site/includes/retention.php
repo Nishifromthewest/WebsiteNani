@@ -18,12 +18,13 @@ function retention_run()
     $cut = time() - ORDER_CONTACT_DAYS * 86400;
     $wiped = 0; $evDel = 0; $logDel = 0;
 
-    // 1) orders.jsonl: rewrite in place under an exclusive lock
+    // 1) orders.jsonl: build the new file, write it to a temp file and rename it over the old one,
+    //    all under the orders lock (appends wait for it). A crash leaves the old file intact.
     $f = $data . '/orders.jsonl';
     if (is_file($f)) {
-        $h = fopen($f, 'c+'); flock($h, LOCK_EX);
+        $lk = nani_lock($f);
         $out = ''; $changed = false;
-        while (($line = fgets($h)) !== false) {
+        foreach ((array)file($f) as $line) {
             $r = json_decode($line, true);
             if (is_array($r) && ($r['kind'] ?? '') === 'order' && empty($r['wiped'])
                 && strtotime($r['logged'] ?? $r['datetime'] ?? 'now') < $cut) {
@@ -34,8 +35,8 @@ function retention_run()
             }
             $out .= $line;
         }
-        if ($changed) { ftruncate($h, 0); rewind($h); fwrite($h, $out); fflush($h); }
-        flock($h, LOCK_UN); fclose($h);
+        if ($changed && !nani_write_atomic($f, $out)) $wiped = 0;
+        nani_unlock($lk);
     }
 
     // 2) event requests
@@ -51,9 +52,11 @@ function retention_run()
     // 3) mail log
     $f = $data . '/mail-log.jsonl';
     if (is_file($f)) {
+        $lk = nani_lock($f);
         $lines = file($f); $keep = [];
         foreach ($lines as $l) { $r = json_decode($l, true); if (is_array($r) && strtotime($r['at'] ?? 'now') < $cut) { $logDel++; continue; } $keep[] = $l; }
-        if ($logDel) file_put_contents($f, implode('', $keep), LOCK_EX);
+        if ($logDel && !nani_write_atomic($f, implode('', $keep))) $logDel = 0;
+        nani_unlock($lk);
     }
     return ['orders_wiped' => $wiped, 'events_deleted' => $evDel, 'maillog_deleted' => $logDel];
 }
