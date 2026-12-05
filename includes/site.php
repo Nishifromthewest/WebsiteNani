@@ -88,6 +88,11 @@ const HOURS = [
 // Short note shown under the hours table. Translated per language in translations.php ('hours_note'); '' = none.
 const HOURS_NOTE = 'hours_note';
 
+// Extra closed days (holidays, private events), 'YYYY-MM-DD' => note. The "open now" line respects them.
+const CLOSED_DATES = [
+    // '2026-12-24' => 'Christmas Eve',
+];
+
 // ---------------------------------------------------------------------------
 // LOOK & FEEL
 // ---------------------------------------------------------------------------
@@ -237,6 +242,35 @@ function hours_text($slots)
 {
     if (!$slots) return t('closed', 'Closed');
     return implode(' & ', array_map(fn($s) => $s[0] . '–' . $s[1], $slots));
+}
+
+/**
+ * Live status for the top bar and the homepage: "Open now · until 22:00", "Opens today at 17:00",
+ * "Opens Tuesday at 17:00". Uses HOURS and CLOSED_DATES, Brussels time. Returns ['open' => bool, 'text' => string].
+ */
+function open_status($now = null)
+{
+    $now = $now ?? time();
+    $L = [
+        'en' => ['open' => 'Open now · until %s', 'today' => 'Opens today at %s', 'tomorrow' => 'Opens tomorrow at %s', 'day' => 'Opens %s at %s', 'closed' => 'Closed today'],
+        'nl' => ['open' => 'Nu open · tot %s', 'today' => 'Vandaag open vanaf %s', 'tomorrow' => 'Morgen open vanaf %s', 'day' => 'Open %s vanaf %s', 'closed' => 'Vandaag gesloten'],
+        'fr' => ['open' => 'Ouvert · jusqu’à %s', 'today' => 'Ouvre aujourd’hui à %s', 'tomorrow' => 'Ouvre demain à %s', 'day' => 'Ouvre %s à %s', 'closed' => 'Fermé aujourd’hui'],
+    ][LANG] ?? null;
+    $L = $L ?? ['open' => 'Open now · until %s', 'today' => 'Opens today at %s', 'tomorrow' => 'Opens tomorrow at %s', 'day' => 'Opens %s at %s', 'closed' => 'Closed today'];
+    for ($i = 0; $i < 8; $i++) {
+        $ts = strtotime("+$i day", $now); $date = date('Y-m-d', $ts); $day = strtolower(date('l', $ts));
+        if (isset(CLOSED_DATES[$date])) continue;
+        foreach (HOURS[$day] ?? [] as [$from, $to]) {
+            $a = strtotime("$date $from"); $b = strtotime("$date $to"); if ($b <= $a) $b += 86400;
+            if ($i === 0 && $now >= $a && $now < $b) return ['open' => true, 'text' => sprintf($L['open'], $to)];
+            if ($a > $now) {
+                if ($i === 0) return ['open' => false, 'text' => sprintf($L['today'], $from)];
+                if ($i === 1) return ['open' => false, 'text' => sprintf($L['tomorrow'], $from)];
+                return ['open' => false, 'text' => sprintf($L['day'], mb_strtolower(t('day_' . $day, ucfirst($day))), $from)];
+            }
+        }
+    }
+    return ['open' => false, 'text' => $L['closed']];
 }
 
 /** Homepage text for the current language (falls back to English). */
