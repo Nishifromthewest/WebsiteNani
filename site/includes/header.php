@@ -89,7 +89,8 @@ $hoursShort = ($openDays && $slotsSame)
 <div class="topbar" role="region" aria-label="<?= e(t('contact_us')) ?>">
   <div class="container">
     <div class="tb-info">
-      <?php if ($hoursShort): ?><span><?= e($hoursShort) ?></span><span class="tb-sep" aria-hidden="true">·</span><?php endif; ?>
+      <?php $tbOs = open_status(); ?><span class="tb-status"><span class="os-dot<?= $tbOs['open'] ? ' is-open' : '' ?>" aria-hidden="true"></span><?= e($tbOs['text']) ?></span><span class="tb-sep" aria-hidden="true">·</span>
+      <?php if ($hoursShort): ?><span class="tb-hours"><?= e($hoursShort) ?></span><span class="tb-sep tb-hours" aria-hidden="true">·</span><?php endif; ?>
       <a href="<?= e(SITE['map_link']) ?>" target="_blank" rel="noopener" class="tb-addr"><?= e(SITE['address']) ?></a>
       <span class="tb-sep tb-addr" aria-hidden="true">·</span>
       <a href="<?= tel(SITE['phone1']) ?>"><?= e(SITE['phone1']) ?></a>

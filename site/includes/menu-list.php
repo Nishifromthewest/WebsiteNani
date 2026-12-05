@@ -35,6 +35,23 @@ foreach ($MENU as $ci => $cat) {
       <p class="side-note"><?= e(t('allergy_note')) ?></p>
     </aside>
     <div class="menu-items">
+  <?php
+  // Allergen filter: only when the kitchen has signed off at least one dish. Unchecked dishes are never
+  // presented as safe: with a filter on they are dimmed and marked "ask us".
+  $alChecked = 0; foreach ($MENU as $c) foreach ($c['subs'] as $sb) foreach ($sb['items'] as $it) if (is_array($it['allergen_keys'] ?? null)) $alChecked++;
+  $AF = ['en' => ['t' => 'Avoiding something?', 'ask' => 'Not checked yet: ask us', 'n' => 'Always tell us about allergies when you order. Traces of other allergens are possible in our kitchen.', 'clear' => 'Clear'],
+         'nl' => ['t' => 'Iets vermijden?', 'ask' => 'Nog niet nagekeken: vraag het ons', 'n' => 'Meld allergieën altijd bij je bestelling. Sporen van andere allergenen zijn in onze keuken mogelijk.', 'clear' => 'Wissen'],
+         'fr' => ['t' => 'Vous évitez quelque chose ?', 'ask' => 'Pas encore vérifié : demandez-nous', 'n' => 'Signalez toujours vos allergies lors de la commande. Des traces d’autres allergènes sont possibles en cuisine.', 'clear' => 'Effacer']][LANG] ?? null;
+  if ($alChecked && $AF): ?>
+    <div class="al-filter" id="<?= $px ?>alf" data-ask="<?= e($AF['ask']) ?>">
+      <p class="label"><?= e($AF['t']) ?></p>
+      <div class="al-chips" role="group" aria-label="<?= e($AF['t']) ?>">
+        <?php foreach (ALLERGENS as $k => $n): ?><button type="button" class="al-chip" aria-pressed="false" data-k="<?= e($k) ?>"><?= e($n[LANG] ?? $n['en']) ?></button><?php endforeach; ?>
+        <button type="button" class="al-chip al-clear" data-clear hidden><?= e($AF['clear']) ?></button>
+      </div>
+      <p class="small al-note" aria-live="polite"><?= e($AF['n']) ?></p>
+    </div>
+  <?php endif; ?>
   <?php foreach ($MENU as $ci => $cat): ?>
     <section id="<?= $px ?>cat<?= $ci ?>" class="menu-cat cat-block">
       <header class="menu-cat-head">
@@ -50,7 +67,7 @@ foreach ($MENU as $ci => $cat) {
         <?php endif; ?>
         <div class="dish-list">
         <?php foreach ($sub['items'] as $it): ?>
-          <div class="dish<?= !empty($it['sold_out']) ? ' is-out' : '' ?>">
+          <div class="dish<?= !empty($it['sold_out']) ? ' is-out' : '' ?>" data-al="<?= is_array($it['allergen_keys'] ?? null) ? e(implode(' ', $it['allergen_keys'])) : '?' ?>">
             <?php if (!empty($it['image'])): ?><img class="dish-thumb" src="<?= e(asset($it['image'])) ?>" alt="<?= e($it['name']) ?>" loading="lazy"><?php endif; ?>
             <div class="dish-main">
               <div class="dish-head">
@@ -103,3 +120,11 @@ foreach ($MENU as $ci => $cat) {
 function catOpen(){ document.getElementById('catSheet').classList.add('open'); document.getElementById('catBackdrop').classList.add('show'); document.body.style.overflow='hidden'; }
 function catClose(){ document.getElementById('catSheet').classList.remove('open'); document.getElementById('catBackdrop').classList.remove('show'); document.body.style.overflow=''; }
 </script>
+<?php if ($alChecked && $AF): ?>
+<script>(function(){var f=document.getElementById(<?= json_encode($px . 'alf') ?>);if(!f)return;var root=f.parentNode,on={},ask=f.dataset.ask,clr=f.querySelector('[data-clear]');
+function apply(){var keys=Object.keys(on).filter(function(k){return on[k]});clr.hidden=!keys.length;
+root.querySelectorAll('.dish[data-al]').forEach(function(d){var a=d.dataset.al,unk=a==='?',has=!unk&&keys.some(function(k){return (' '+a+' ').indexOf(' '+k+' ')>-1});
+d.classList.toggle('al-hide',!!keys.length&&has);d.classList.toggle('al-unk',!!keys.length&&unk);
+var m=d.querySelector('.al-ask');if(keys.length&&unk){if(!m){m=document.createElement('p');m.className='al-ask small';m.textContent=ask;d.querySelector('.dish-main').appendChild(m);}}else if(m)m.remove();});}
+f.addEventListener('click',function(e){var b=e.target.closest('.al-chip');if(!b)return;if(b.hasAttribute('data-clear')){on={};f.querySelectorAll('.al-chip[data-k]').forEach(function(x){x.setAttribute('aria-pressed','false')});}else{var k=b.dataset.k;on[k]=!on[k];b.setAttribute('aria-pressed',on[k]?'true':'false');}apply();});})();</script>
+<?php endif; ?>

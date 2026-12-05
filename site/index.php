@@ -18,7 +18,7 @@ $today = strtolower(date('l'));
       <a href="<?= e(url('menu')) ?>" class="btn btn-line"><?= e(t('view_menu')) ?></a>
       <?php if (ORDER['enabled']): ?><a href="<?= e(url('order')) ?>" class="btn-text"><?= e(t('order_online')) ?> <?= icon('arrow-r', 16) ?></a><?php endif; ?>
     </div>
-    <p class="hero-today"><span class="label"><?= e(t('today')) ?></span> <?= e(hours_text(HOURS[$today] ?? [])) ?> <span class="tb-sep" aria-hidden="true">·</span> <a href="<?= tel(SITE['phone1']) ?>"><?= e(SITE['phone1']) ?></a></p>
+    <?php $os = open_status(); ?><p class="hero-today"><span class="os-dot<?= $os['open'] ? ' is-open' : '' ?>" aria-hidden="true"></span><span class="label"><?= e($os['text']) ?></span> <span class="tb-sep" aria-hidden="true">·</span> <a href="<?= tel(SITE['phone1']) ?>"><?= e(SITE['phone1']) ?></a></p>
   </div>
 </section>
 
