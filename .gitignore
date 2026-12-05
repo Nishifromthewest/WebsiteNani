@@ -1,0 +1,16 @@
+# Secrets: the real files live only on the web host and in Nish's local folder.
+# To set up a new copy, duplicate each *.example.php next to it, drop ".example" and fill it in.
+site/includes/smtp-config.php
+site/includes/mail-config.php
+site/staff/includes/config.php
+
+# Live data (orders, clock, HACCP, menu edits, users): back it up, never commit it
+site/data/*
+!site/data/index.html
+site/staff/data/*
+!site/staff/data/index.html
+
+# Local and build files
+*.zip
+.DS_Store
+Thumbs.db
