@@ -31,6 +31,9 @@ requests blocked). "Live" = to be ticked on Hostinger after upload.
 | 24 | Data retention: old order contact details wiped, old enquiries deleted | Unit PASS | ☐ |
 | 25 | HTTPS certificate valid, http → https redirect on | NOT TESTED (host) | ☐ |
 | 26 | Weekly report cron runs on Monday | NOT TESTED (host) | ☐ |
+| 27 | Accessibility: axe-core (WCAG 2 A/AA + best practice) on 13 pages, desktop + phone: 0 violations | PASS | ☐ |
+| 28 | Cookie banner (when GA or Zenchef widget is on): nothing loads before consent, refuse in one click, choice remembered, footer link reopens | PASS (9/9, test config) | ☐ |
+| 29 | Admin → Menu → Allergenen nakijken: ticked dishes become checked with name and time, show on the menu | PASS | ☐ |
 
 Before switching **online ordering on**: rows 10, 20, 21, 22 live PASS, the chef has ticked "nagekeken" on
 every dish, and `'enabled' => true` in `site/includes/order-config.php`.
