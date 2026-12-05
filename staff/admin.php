@@ -23,8 +23,10 @@ if (!admin_ready()) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_ok()) {
         $key = 'setup|' . client_ip();
         $pw = (string)($_POST['password'] ?? '');
+        $setupCode = strtoupper(trim((string)STAFF['setup_code']));
         if (login_blocked($key)) $err = 'Te veel foute pogingen. Probeer over 15 minuten opnieuw.';
-        elseif (!hash_equals(STAFF['setup_code'], strtoupper(trim((string)($_POST['code'] ?? ''))))) { login_failed($key); $err = 'De installatiecode klopt niet. Je vindt ze in staff/includes/config.php.'; }
+        elseif (strlen($setupCode) < 8 || strpos($setupCode, 'CHANGE-ME') !== false) $err = 'Kies eerst een eigen installatiecode (min. 8 tekens) in staff/includes/config.php. De voorbeeldcode werkt niet.';
+        elseif (!hash_equals($setupCode, strtoupper(trim((string)($_POST['code'] ?? ''))))) { login_failed($key); $err = 'De installatiecode klopt niet. Je vindt ze in staff/includes/config.php.'; }
         elseif (strlen($pw) < 10) $err = 'Kies een wachtwoord van minstens 10 tekens.';
         elseif ($pw !== ($_POST['again'] ?? '')) $err = 'De twee wachtwoorden zijn niet gelijk.';
         else { set_password('admin', $pw); session_regenerate_id(true); $_SESSION['uid'] = 'admin'; $_SESSION['since'] = time(); flash('Admin ingesteld. Geef nu iedereen een wachtwoord bij Personeel, en zet het wifi-slot aan bij Wifi & instellingen.'); go(self_url('admin.php', 'personeel')); }
