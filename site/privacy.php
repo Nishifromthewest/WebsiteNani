@@ -7,7 +7,7 @@
  */
 require __DIR__ . '/includes/site.php';
 $PAGE_KEY   = 'privacy';
-$PAGE_TITLE = t('privacy_link', 'Privacy') . ' | ' . SITE['full_name'];
+$PAGE_TITLE = null; // set below from the language block
 $PAGE_DESC  = '';
 $mail = SITE['email'];
 $P = [
@@ -39,10 +39,21 @@ $P = [
     ['Vos droits', 'Vous pouvez consulter, corriger ou supprimer vos données, vous opposer à leur utilisation ou en demander une copie, en écrivant à ' . $mail . '. Nous répondons dans un délai d’un mois. Si notre réponse ne vous satisfait pas, vous pouvez contacter l’Autorité de protection des données (autoriteprotectiondonnees.be).'],
   ]],
 ];
-[$title, $sub, $blocks] = $P[LANG] ?? $P['en'];
+[$pTitle, $sub, $blocks] = $P[LANG] ?? $P['en'];
+$PAGE_TITLE = $pTitle . ' | ' . SITE['full_name'];
+// When Google Analytics or the Zenchef widget is switched on (consent.php), say so, and that it needs consent.
+require_once __DIR__ . '/includes/consent.php';
+if (consent_services()) $blocks[] = [
+    ['en' => 'Optional services', 'nl' => 'Optionele diensten', 'fr' => 'Services optionnels'][LANG] ?? 'Optional services',
+    str_replace('{list}', implode(', ', array_map('ct', consent_services())), [
+        'en' => 'Only if you agree in the cookie banner, we also load: {list}. These services may set their own cookies and receive your IP address. You can withdraw your consent at any time via Cookie settings at the bottom of every page.',
+        'nl' => 'Alleen als je akkoord gaat in de cookiemelding, laden we ook: {list}. Deze diensten kunnen eigen cookies plaatsen en ontvangen je IP-adres. Je kan je toestemming altijd intrekken via Cookie-instellingen onderaan elke pagina.',
+        'fr' => 'Uniquement si vous l’acceptez dans le bandeau cookies, nous chargeons aussi : {list}. Ces services peuvent placer leurs propres cookies et reçoivent votre adresse IP. Vous pouvez retirer votre accord à tout moment via Paramètres cookies en bas de chaque page.',
+    ][LANG] ?? ''),
+];
 $PAGE_DESC = $sub . ' NIS BV, ' . SITE['address'] . '.';
 require __DIR__ . '/includes/header.php';
-echo page_head('NANI', $title, $sub);
+echo page_head('NANI', $pTitle, $sub);
 ?>
 <section class="section"><div class="container" style="max-width:760px">
 <?php foreach ($blocks as [$h, $txt]): ?>

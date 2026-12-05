@@ -2,6 +2,7 @@
 require __DIR__ . '/includes/site.php';
 require __DIR__ . '/includes/order-lib.php';
 $PAGE_KEY   = 'order';
+if (!ORDER['enabled']) $PAGE_NOINDEX = true;   // closed page: keep it out of search results until ordering is on
 $PAGE_THEME = 'paper';
 $PAGE_TITLE = t('nav_order') . ' | ' . SITE['full_name'];
 $PAGE_DESC  = t('order_desc');
