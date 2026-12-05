@@ -47,7 +47,12 @@ function menu_handle($act)
         if ($en === '' && $nl === '') { flash('Een gerecht heeft een naam nodig.', 'err'); return true; }
         if (!price_ok($p)) { flash('Geef een prijs zoals 12.50.', 'err'); return true; }
         $al = array_values(array_intersect(array_keys(ALLERGENS), (array)($_POST['allergens'] ?? [])));
-        menu_edit_item($id, function (&$it) use ($en, $nl, $p, $al) {
+        $chkName = mb_substr(trim((string)($_POST['checked_name'] ?? '')), 0, 60);
+        if (!empty($_POST['allergens_checked']) && empty($items[$id]['allergens_checked'])) {
+            if ($chkName === '') { flash('Vul in wie de allergenen heeft nagekeken.', 'err'); $_GET['edit'] = $id; return true; }
+            if (!$al && empty($_POST['none_confirm'])) { flash('Geen enkel allergeen aangevinkt. Bevestig apart dat dit gerecht echt geen van de 14 allergenen bevat.', 'err'); $_GET['edit'] = $id; return true; }
+        }
+        menu_edit_item($id, function (&$it) use ($en, $nl, $p, $al, $chkName) {
             $it['name'] = ['en' => mb_substr($en, 0, 80), 'nl' => mb_substr($nl, 0, 80)];
             $it['desc'] = ['en' => mb_substr(trim((string)($_POST['desc_en'] ?? '')), 0, 300), 'nl' => mb_substr(trim((string)($_POST['desc_nl'] ?? '')), 0, 300)];
             $it['price'] = price_norm($p);
@@ -56,8 +61,8 @@ function menu_handle($act)
             $it['allergens'] = $al;
             $was = !empty($it['allergens_checked']);
             $it['allergens_checked'] = !empty($_POST['allergens_checked']);
-            if ($it['allergens_checked'] && !$was) { $it['allergens_checked_by'] = current_user()['id'] ?? '?'; $it['allergens_checked_at'] = date('c'); }
-            if (!$it['allergens_checked']) unset($it['allergens_checked_by'], $it['allergens_checked_at']);
+            if ($it['allergens_checked'] && !$was) { $it['allergens_checked_by'] = current_user()['id'] ?? '?'; $it['allergens_checked_name'] = $chkName; $it['allergens_checked_at'] = date('c'); }
+            if (!$it['allergens_checked']) unset($it['allergens_checked_by'], $it['allergens_checked_name'], $it['allergens_checked_at']);
             $it['sold_out'] = !empty($_POST['sold_out']);
             $it['online'] = !empty($_POST['online']);
         });
@@ -83,12 +88,14 @@ function menu_handle($act)
     if ($act === 'menu_al_confirm') {
         // Kitchen sign-off from the review list: only dishes ticked one by one. One read, one save.
         $ok = array_flip(array_map('strval', (array)($_POST['ok'] ?? [])));
+        $chkName = mb_substr(trim((string)($_POST['checked_name'] ?? '')), 0, 60);
         if (!$ok) { flash('Vink eerst de gerechten aan die je hebt nagekeken.', 'err'); return true; }
+        if ($chkName === '') { flash('Vul in wie de allergenen heeft nagekeken.', 'err'); return true; }
         $m = menu_data(); $n = 0; $who = current_user()['id'] ?? '?';
         foreach ($m['categories'] as &$c) foreach ($c['subs'] as &$sb) foreach ($sb['items'] as &$it)
-            if (isset($ok[$it['id']]) && empty($it['allergens_checked'])) { $it['allergens_checked'] = true; $it['allergens_checked_by'] = $who; $it['allergens_checked_at'] = date('c'); $n++; }
+            if (isset($ok[$it['id']]) && empty($it['allergens_checked']) && menu_al_bulk_ok($it)) { $it['allergens_checked'] = true; $it['allergens_checked_by'] = $who; $it['allergens_checked_name'] = $chkName; $it['allergens_checked_at'] = date('c'); $n++; }
         unset($c, $sb, $it);
-        if ($n) { menu_save($m); menu_log("Allergenen nagekeken: $n gerechten"); }
+        if ($n) { menu_save($m); menu_log("Allergenen nagekeken door $chkName: $n gerechten"); }
         flash($n . ' gerecht' . ($n === 1 ? '' : 'en') . ' nagekeken. Hun allergenen staan nu op de website.');
         return true;
     }
@@ -182,6 +189,9 @@ function menu_edit_form($it, $action)
         $h .= '<div class="al-draft"><p class="lbl">Voorstel van Operations, nog na te kijken op het etiket of recept:</p><ul>'
             . implode('', array_map(fn($c) => '<li>' . e($c) . '</li>', (array)$dr['check'])) . '</ul></div>';
     $h .= '</fieldset><label class="chip chip-wide"><input type="checkbox" name="allergens_checked" value="1"' . $chk(!empty($it['allergens_checked'])) . '><span>Allergenen nagekeken door de keuken (toon ze op de website)</span></label>'
+       . (empty($it['allergens_checked']) ? '<div class="row2"><div><label class="lbl" for="cn_' . e($it['id']) . '">Nagekeken door (naam)</label><input class="in" id="cn_' . e($it['id']) . '" name="checked_name" maxlength="60" autocomplete="name"></div>'
+         . '<div><label class="chip chip-wide"><input type="checkbox" name="none_confirm" value="1"><span>Alleen als er niets is aangevinkt: ik bevestig dat dit gerecht geen van de 14 allergenen bevat</span></label></div></div>'
+         : '<p class="quiet small">Nagekeken door ' . e(($it['allergens_checked_name'] ?? '') ?: ($it['allergens_checked_by'] ?? '?')) . (isset($it['allergens_checked_at']) ? ' op ' . e(date('d/m/Y H:i', strtotime($it['allergens_checked_at']))) : '') . '</p>')
        . '<div class="row-actions"><button class="btn btn-brass">Opslaan</button><a class="btn btn-line" href="' . e($action) . '">Annuleer</a></div></form>'
        . '<form method="post" action="' . e($action) . '" data-confirm="Dit gerecht definitief van de kaart halen?">' . csrf_field() . '<input type="hidden" name="act" value="menu_del"><input type="hidden" name="item" value="' . e($it['id']) . '"><button class="link danger">Gerecht verwijderen</button></form>'
        . '<div class="row-actions"><form method="post" action="' . e($action) . '">' . csrf_field() . '<input type="hidden" name="act" value="menu_move"><input type="hidden" name="dir" value="up"><input type="hidden" name="item" value="' . e($it['id']) . '"><button class="btn btn-sm btn-line">↑ Hoger</button></form>'
@@ -224,7 +234,8 @@ function menu_allergen_review(array $m, callable $url)
     echo '<p><a class="btn-text" href="' . e($url()) . '">← Terug naar het menu</a></p>'
        . '<h2 class="h2">Allergenen nakijken</h2>'
        . '<p class="quiet">Per gerecht: kijk de allergenen na op het etiket en het recept. Klopt het, vink dan “klopt” aan. Klopt het niet, open het gerecht met “Aanpassen”. '
-       . 'Wat je aanvinkt verschijnt meteen op de website, met jouw naam en het uur in het logboek.</p>'
+       . 'Gerechten met een lege lijst of met punten “na te kijken” kan je hier niet in één keer bevestigen: open ze met “Aanpassen”. '
+       . 'Wat je aanvinkt verschijnt meteen op de website, met de naam van wie het nakeek en het uur in het logboek.</p>'
        . '<form method="post" action="' . e($url(['al' => '1'])) . '" class="al-review">' . csrf_field() . '<input type="hidden" name="act" value="menu_al_confirm">';
     $left = 0;
     foreach ($m['categories'] as $c) {
@@ -234,14 +245,25 @@ function menu_allergen_review(array $m, callable $url)
             $left++;
             $names = allergen_names($it['allergens'] ?? [], 'nl');
             $notes = (array)($it['allergens_draft']['check'] ?? []);
-            $rows .= '<div class="al-row"><label class="chip"><input type="checkbox" name="ok[]" value="' . e($it['id']) . '"><span>Klopt</span></label>'
+            $bulk = menu_al_bulk_ok($it);
+            $rows .= '<div class="al-row' . ($bulk ? '' : ' al-solo') . '">'
+                . ($bulk ? '<label class="chip"><input type="checkbox" name="ok[]" value="' . e($it['id']) . '"><span>Klopt</span></label>'
+                         : '<span class="status st-open" title="Eerst het etiket of recept nakijken, dan apart bevestigen">' . (!($it['allergens'] ?? []) ? 'Leeg: apart' : 'Na te kijken') . '</span>')
                 . '<div><strong>' . e(mt($it['name'], 'nl')) . '</strong> <span class="quiet small">' . e(mt($it['desc'] ?? '', 'nl')) . '</span>'
-                . '<p class="al-list">' . ($names ? e(implode(' · ', $names)) : '<em>Geen van de 14 allergenen</em>') . '</p>'
+                . '<p class="al-list">' . ($names ? e(implode(' · ', $names)) : '<em>Geen allergenen ingevuld. Niet automatisch “allergeenvrij”: open het gerecht en bevestig apart.</em>') . '</p>'
                 . ($notes ? '<ul class="al-notes">' . implode('', array_map(fn($n) => '<li>' . e($n) . '</li>', $notes)) . '</ul>' : '')
                 . '</div><a class="btn btn-sm btn-line" href="' . e($url(['edit' => $it['id']])) . '">Aanpassen</a></div>';
         }
         if ($rows) echo '<h3 class="h3">' . e(mt($c['name'], 'nl')) . '</h3>' . $rows;
     }
     if (!$left) { echo '<p class="flash">Alle gerechten zijn nagekeken. Online bestellen kan aan zodra e-mail werkt (zie TODO).</p></form>'; return; }
-    echo '<div class="al-submit"><span class="quiet">' . $left . ' gerechten nog na te kijken</span><button class="btn btn-brass">Aangevinkte gerechten bevestigen</button></div></form>';
+    echo '<div class="al-submit"><span class="quiet">' . $left . ' gerechten nog na te kijken</span>'
+       . '<label class="al-name"><span class="lbl">Nagekeken door</span><input class="in" name="checked_name" maxlength="60" required autocomplete="name" placeholder="naam"></label>'
+       . '<button class="btn btn-brass">Aangevinkte gerechten bevestigen</button></div></form>';
+}
+
+/** Only dishes with at least one allergen and no open label/recipe checks may be confirmed in bulk (QA PR3-1). */
+function menu_al_bulk_ok(array $it)
+{
+    return !empty($it['allergens']) && empty($it['allergens_draft']['check']);
 }

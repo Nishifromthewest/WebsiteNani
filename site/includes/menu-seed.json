@@ -4157,7 +4157,9 @@
        "online": true,
        "allergens_draft": {
         "basis": "standard recipe for this dish (no description on the website)",
-        "check": []
+        "check": [
+         "QA: Pink/White Lady usually contain egg white: confirm the house recipe (also for this version)"
+        ]
        }
       },
       {
@@ -4179,7 +4181,9 @@
        "online": true,
        "allergens_draft": {
         "basis": "standard recipe for this dish (no description on the website)",
-        "check": []
+        "check": [
+         "QA: Pink/White Lady usually contain egg white: confirm the house recipe (also for this version)"
+        ]
        }
       },
       {
