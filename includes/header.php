@@ -14,12 +14,12 @@ $ogImage   = $host . asset(SITE['og_image']);
 $theme     = $PAGE_THEME ?? 'night';
 
 $schema = [
-    '@context' => 'https://schema.org', '@type' => 'Restaurant',
-    'name' => SITE['full_name'], 'image' => $ogImage, 'servesCuisine' => ['Japanese', 'Sushi', 'Izakaya'], 'priceRange' => '€€',
+    '@context' => 'https://schema.org', '@type' => 'Restaurant', '@id' => $host . url('', DEFAULT_LANG) . '#restaurant',
+    'name' => SITE['full_name'], 'inLanguage' => LANG, 'currenciesAccepted' => 'EUR', 'image' => $ogImage, 'servesCuisine' => ['Japanese', 'Sushi', 'Izakaya'], 'priceRange' => '€€',
     'telephone' => preg_replace('/\s/', '', SITE['phone1']),
     'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Gentplaats 3', 'addressLocality' => 'Antwerpen', 'postalCode' => '2000', 'addressCountry' => 'BE'],
     'hasMap' => SITE['map_link'], 'url' => $host . url(''), 'email' => SITE['email'],
-    'acceptsReservations' => 'True', 'menu' => $host . url('menu'),
+    'acceptsReservations' => true, 'menu' => $host . url('menu'), 'hasMenu' => $host . url('menu'),
 ];
 if (SOCIAL) $schema['sameAs'] = array_values(SOCIAL);
 $dayNames = ['monday'=>'Monday','tuesday'=>'Tuesday','wednesday'=>'Wednesday','thursday'=>'Thursday','friday'=>'Friday','saturday'=>'Saturday','sunday'=>'Sunday'];
@@ -42,11 +42,13 @@ $hoursShort = ($openDays && $slotsSame)
 <meta name="description" content="<?= e($desc) ?>">
 <meta name="keywords" content="<?= e(SEO['keywords']) ?>">
 <meta name="robots" content="<?= !empty($PAGE_NOINDEX) ? 'noindex, follow' : 'index, follow' ?>">
+<?php if (empty($PAGE_NOINDEX)): ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
 <?php foreach (LANGUAGES as $code => $_): ?>
 <link rel="alternate" hreflang="<?= $code ?>" href="<?= e($host . url($pageSlug, $code)) ?>">
 <?php endforeach; ?>
 <link rel="alternate" hreflang="x-default" href="<?= e($host . url($pageSlug, DEFAULT_LANG)) ?>">
+<?php endif; ?>
 <?php if (SEO['bing_verify']): ?><meta name="msvalidate.01" content="<?= e(SEO['bing_verify']) ?>" />
 <?php endif; ?>
 <?php if (SEO['google_verify']): ?><meta name="google-site-verification" content="<?= e(SEO['google_verify']) ?>">
