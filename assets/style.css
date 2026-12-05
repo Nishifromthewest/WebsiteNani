@@ -607,3 +607,9 @@ h1,h2,h3{margin:0;font-weight:600}
 .consent-btns .btn{min-height:44px}
 .consent-btns [hidden]{display:none}
 @media (max-width:520px){.consent{left:8px;right:8px;bottom:8px}.consent-btns .btn{flex:1 1 auto}}
+
+/* Links inside running text: underline so they don't rely on colour alone (WCAG 1.4.1) */
+.lead a:not(.btn),.prose a:not(.btn),p > a:not(.btn):not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* Touch targets at least 24 px high (WCAG 2.2, 2.5.8) for the small top-bar and footer links */
+.topbar a,.footbar a,.langs a{display:inline-block;min-height:24px;line-height:24px}
