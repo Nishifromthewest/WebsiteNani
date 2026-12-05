@@ -1,6 +1,7 @@
 <?php
 /** footer.php — visit strip (hours, address, contact), footer, reservation widget (homepage). */
 $today = strtolower(date('l'));
+require_once __DIR__ . '/consent.php';
 ?>
 </main>
 
@@ -60,16 +61,12 @@ $today = strtolower(date('l'));
   </div>
   <div class="footbar">
     <span>© <?= date('Y') ?> <?= e(SITE['full_name']) ?> · <?= e(SITE['address']) ?> · NIS BV · <?= e(SITE['company_no'] ?? '') ?></span>
-    <span><a href="<?= e(url('privacy')) ?>"><?= e(t('privacy_link', 'Privacy')) ?></a></span>
+    <span><a href="<?= e(url('privacy')) ?>"><?= e(t('privacy_link', 'Privacy')) ?></a><?php if (consent_services()): ?> · <a href="#" data-consent-open><?= e(ct('settings')) ?></a><?php endif; ?></span>
     <span>Site by <a href="https://cookinglunch.com" target="_blank" rel="noopener">Cooking Lunch</a></span>
   </div>
 </div></footer>
 
-<?php if (($PAGE_KEY ?? 'home') === 'home' && RESERVATION_WIDGET !== ''): ?>
-<!-- Zenchef reservation widget -->
-<?= RESERVATION_WIDGET ?>
-
-<?php endif; ?>
+<?php require_once __DIR__ . '/consent.php'; echo consent_payloads($PAGE_KEY ?? 'home'), consent_banner(); ?>
 
 <script>
 // Remove the old site's service worker (it cached pages) from returning visitors' browsers.
