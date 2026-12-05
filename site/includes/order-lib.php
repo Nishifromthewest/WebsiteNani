@@ -83,6 +83,19 @@ function order_rate_ok($record = false)
     return count($list) < ORDER['rate_limit'];
 }
 
+/**
+ * Simple counters against abuse of the order form as a mail cannon (QA WEB-04).
+ * $key: 'ip', 'email:<address>' or 'all'. Windows and limits come from ORDER (with safe defaults).
+ */
+function order_cap_ok($key, $limit, $window, $record = false)
+{
+    $f = rtrim(sys_get_temp_dir(), '/') . '/nani_order_cap_' . sha1(strtolower($key) . '|nani');
+    $now = time();
+    $list = is_file($f) ? array_filter((array)json_decode((string)@file_get_contents($f), true), fn($t) => $t > $now - $window) : [];
+    if ($record) { $list[] = $now; @file_put_contents($f, json_encode(array_values($list)), LOCK_EX); }
+    return count($list) < $limit;
+}
+
 /** Send one e-mail through Postmark. Returns true on success. */
 function postmark_send($to, $subject, $text, $html, $replyTo = null)
 {
@@ -368,6 +381,9 @@ function order_place($post)
     if ($missing) return $fail('Please fill: ' . implode(', ', $missing));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) return $fail('Please enter a valid email.');
     if (!preg_match('/^[0-9+()\/.\s-]{6,40}$/', $phone)) return $fail('Please enter a valid phone number.');
+    $perMail = (int)(ORDER['per_email_day'] ?? 3); $perHour = (int)(ORDER['all_per_hour'] ?? 40);
+    if (!order_cap_ok('email:' . $email, $perMail, 86400)) return $fail('We already received several orders for this e-mail address today. Please call us on ' . SITE['phone1'] . '.');
+    if (!order_cap_ok('all', $perHour, 3600)) return $fail('We are very busy right now. Please call us on ' . SITE['phone1'] . ' to place your order.');
 
     $coupon = trim((string)($post['coupon'] ?? '')) !== '' ? order_coupon($post['coupon']) : ['ok' => false];
     $discount = order_discount($coupon, $subtotal);
@@ -404,6 +420,7 @@ function order_place($post)
     foreach (MAIL['order_notify'] as $to) $delivered = postmark_send($to, $sSub, $sText, $sHtml, $o['email']) || $delivered;
     if (!$delivered && !$stored) return $fail('Sorry, we could not send your order right now. Please call us on ' . SITE['phone1'] . ' to place it.');
     order_rate_ok(true);
+    order_cap_ok('email:' . $email, $perMail, 86400, true); order_cap_ok('all', $perHour, 3600, true);
 
     // 3) Customer confirmation
     [$cSub, $cText, $cHtml] = order_customer_email($o);

@@ -70,17 +70,17 @@ if ($p === 'export') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="nani-uren-' . $from . '-tot-' . $to . '.csv"');
     $o = fopen('php://output', 'w'); fwrite($o, "\xEF\xBB\xBF");
-    fputcsv($o, ['Medewerker', 'Datum', 'In', 'Uit', 'Zone', 'Pauze (u:mm)', 'Gewerkt (u:mm)', 'Uren (decimaal)', 'Opmerking'], ';');
+    csv_row($o, ['Medewerker', 'Datum', 'In', 'Uit', 'Zone', 'Pauze (u:mm)', 'Gewerkt (u:mm)', 'Uren (decimaal)', 'Opmerking']);
     $totals = [];
     foreach (clock_periods() as $uid => $list) foreach ($list as $per) {
         if (!$per['in']) continue;
         $day = substr($per['in']['at'], 0, 10); if ($day < $from || $day >= $toEx) continue;
-        fputcsv($o, [user_name($uid), $day, hhmm($per['in']['at']), $per['out'] ? hhmm($per['out']['at']) : 'NIET UITGEKLOKT', area_name($per['in']['area'] ?? ''),
-            $per['out'] ? hm($per['break_secs']) : '', $per['out'] ? hm($per['secs']) : '', $per['out'] ? dec_hours($per['secs']) : '', trim(($per['in']['note'] ?? '') . ' ' . ($per['out']['note'] ?? ''))], ';');
+        csv_row($o, [user_name($uid), $day, hhmm($per['in']['at']), $per['out'] ? hhmm($per['out']['at']) : 'NIET UITGEKLOKT', area_name($per['in']['area'] ?? ''),
+            $per['out'] ? hm($per['break_secs']) : '', $per['out'] ? hm($per['secs']) : '', $per['out'] ? dec_hours($per['secs']) : '', trim(($per['in']['note'] ?? '') . ' ' . ($per['out']['note'] ?? ''))]);
         $totals[$uid] = ($totals[$uid] ?? 0) + $per['secs'];
     }
-    fputcsv($o, [], ';');
-    foreach ($totals as $uid => $s) fputcsv($o, ['TOTAAL ' . user_name($uid), $from . ' – ' . $to, '', '', '', '', hm($s), dec_hours($s), ''], ';');
+    csv_row($o, []);
+    foreach ($totals as $uid => $s) csv_row($o, ['TOTAAL ' . user_name($uid), $from . ' – ' . $to, '', '', '', '', hm($s), dec_hours($s), '']);
     fclose($o); exit;
 }
 
