@@ -7,7 +7,7 @@ $today = strtolower(date('l'));
 ?>
 <!-- HERO -->
 <section class="hero">
-  <img class="hero-img" src="<?= e(asset(hc('hero.image'))) ?>" alt="" fetchpriority="high">
+  <img class="hero-img" src="<?= e(asset(hc('hero.image'))) ?>"<?= img_srcset(hc('hero.image')) ?> alt="" fetchpriority="high">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="container hero-inner">
     <p class="label brass"><?= e(hc('hero.eyebrow')) ?></p>
@@ -25,7 +25,7 @@ $today = strtolower(date('l'));
 <?php if (home_section('about')): ?>
 <!-- STORY -->
 <section class="section story"><div class="container story-grid reveal">
-  <figure class="story-img"><img src="<?= e(asset(hc('about.image'))) ?>" alt="<?= e(hc('about.image_alt')) ?>" loading="lazy"></figure>
+  <figure class="story-img"><img src="<?= e(asset(hc('about.image'))) ?>"<?= img_srcset(hc('about.image'), '(min-width: 900px) 50vw, 100vw') ?> alt="<?= e(hc('about.image_alt')) ?>" loading="lazy"></figure>
   <div class="story-text">
     <p class="label brass"><?= e(hc('about.eyebrow')) ?></p>
     <h2 class="h1"><?= e(hc('about.title')) ?></h2>
@@ -71,7 +71,7 @@ $today = strtolower(date('l'));
   <div class="dish-grid">
     <?php foreach (hc('dishes.items', []) as $d): ?>
       <article class="dish-card reveal">
-        <div class="dish-card-img"><img src="<?= e(asset($d['image'])) ?>" alt="<?= e($d['name']) ?>" loading="lazy"></div>
+        <div class="dish-card-img"><img src="<?= e(asset($d['image'])) ?>"<?= img_srcset($d['image'], '(min-width: 900px) 25vw, (min-width: 600px) 50vw, 100vw') ?> alt="<?= e($d['name']) ?>" loading="lazy"></div>
         <div class="dish-card-body">
           <div class="dish-card-head">
             <h3><?= e($d['name']) ?></h3>
@@ -158,7 +158,7 @@ $today = strtolower(date('l'));
   </div>
   <div class="photo-grid reveal" data-lightbox>
     <?php foreach ($gal as $i => $g): ?>
-      <button type="button" class="photo" data-src="<?= e(asset($g)) ?>" aria-label="<?= e(SITE['name']) ?> — photo <?= $i + 1 ?>"><img src="<?= e(asset($g)) ?>" alt="" loading="lazy"></button>
+      <button type="button" class="photo" data-src="<?= e(asset($g)) ?>" aria-label="<?= e(SITE['name']) ?> — photo <?= $i + 1 ?>"><img src="<?= e(asset($g)) ?>"<?= img_srcset($g, '(min-width: 900px) 25vw, 50vw') ?> alt="" loading="lazy"></button>
     <?php endforeach; ?>
   </div>
 </div></section>
@@ -167,7 +167,7 @@ $today = strtolower(date('l'));
 <?php if (home_section('cta')): ?>
 <!-- BOOK -->
 <section class="cta">
-  <img class="cta-img" src="<?= e(asset(hc('cta.image'))) ?>" alt="" loading="lazy">
+  <img class="cta-img" src="<?= e(asset(hc('cta.image'))) ?>"<?= img_srcset(hc('cta.image')) ?> alt="" loading="lazy">
   <div class="cta-shade" aria-hidden="true"></div>
   <div class="container cta-inner reveal">
     <?= mon(64, BRAND['brass'], BRAND['black'], '') ?>
