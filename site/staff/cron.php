@@ -10,3 +10,5 @@ header('Content-Type: text/plain; charset=utf-8');
 header('X-Robots-Tag: noindex, nofollow');
 if (!hash_equals(STAFF['cron_key'], (string)($_GET['key'] ?? ''))) { http_response_code(403); exit('forbidden'); }
 echo 'Weekrapport: ' . report_send(false) . "\n";
+require_once dirname(__DIR__) . '/includes/events-store.php'; require_once dirname(__DIR__) . '/includes/retention.php';
+echo 'Bewaartermijnen: ' . json_encode(retention_maybe_run()) . "\n";

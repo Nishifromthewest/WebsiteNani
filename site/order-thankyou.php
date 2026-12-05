@@ -5,6 +5,7 @@ order_session();
 $order = $_SESSION['last_order'] ?? null;
 unset($_SESSION['last_order']);            // show once
 header('Cache-Control: no-store');
+$PAGE_NOINDEX = true;
 $PAGE_KEY   = 'order';
 $PAGE_THEME = 'paper';
 $PAGE_TITLE = t('thanks_title', ORDER['thankyou_title']) . ' | ' . SITE['full_name'];

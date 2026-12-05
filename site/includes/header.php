@@ -37,10 +37,11 @@ $hoursShort = ($openDays && $slotsSame)
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className+=' js';</script>
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <meta name="keywords" content="<?= e(SEO['keywords']) ?>">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="<?= !empty($PAGE_NOINDEX) ? 'noindex, follow' : 'index, follow' ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <?php foreach (LANGUAGES as $code => $_): ?>
 <link rel="alternate" hreflang="<?= $code ?>" href="<?= e($host . url($pageSlug, $code)) ?>">
@@ -74,9 +75,8 @@ $hoursShort = ($openDays && $slotsSame)
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="<?= e(SITE['name']) ?>">
 <link rel="apple-touch-icon" href="<?= BASE ?>/assets/img/pwa/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&amp;family=Shippori+Mincho+B1:wght@500;600;700&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="<?= BASE ?>/assets/fonts/jost-300-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="<?= BASE ?>/assets/fonts/fonts.css?v=<?= v('assets/fonts/fonts.css') ?>">
 <link rel="stylesheet" href="<?= BASE ?>/assets/style.css?v=<?= v('assets/style.css') ?>">
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php if (SEO['ga_id']): ?>
