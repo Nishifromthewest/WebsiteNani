@@ -1,5 +1,6 @@
 # NANI website — Apache rules (needs mod_rewrite). Mirrors dev-router.php.
 Options -Indexes
+ErrorDocument 404 /404.php
 DirectoryIndex index.php
 AddType application/manifest+json .webmanifest
 

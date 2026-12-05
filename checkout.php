@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
+$PAGE_NOINDEX = true;
 $PAGE_KEY   = 'order';
 $PAGE_THEME = 'paper';
 $PAGE_TITLE = t('checkout_title') . ' | ' . SITE['full_name'];

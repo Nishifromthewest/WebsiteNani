@@ -74,7 +74,8 @@ $today = strtolower(date('l'));
 <script>
 // Remove the old site's service worker (it cached pages) from returning visitors' browsers.
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }).catch(function(){});
+  // Remove the old CMS's service worker, but keep the staff app's own worker (scope /staff/).
+  navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ if (r.scope.indexOf('/staff/') === -1) r.unregister(); }); }).catch(function(){});
 }
 // reveal on scroll
 (function(){

@@ -56,7 +56,8 @@ if ($uri !== '/' && is_file(__DIR__ . $uri)) {
 if (preg_match('#^/([a-z]{2})/([a-z0-9-]+)/?$#', $uri, $m)) { $_GET['lang'] = $m[1]; $f = $m[2] . '.php'; }
 elseif (preg_match('#^/([a-z]{2})/?$#', $uri, $m)) { $_GET['lang'] = $m[1]; $f = 'index.php'; }
 elseif (preg_match('#^/([a-z0-9-]+)/?$#', $uri, $m) && is_file(__DIR__ . "/{$m[1]}.php")) { $f = $m[1] . '.php'; }
-else { $f = 'index.php'; }
-if (!is_file(__DIR__ . "/$f")) { $f = 'index.php'; }
+elseif ($uri === '/' || $uri === '') { $f = 'index.php'; }
+else { $f = '404.php'; }
+if (!is_file(__DIR__ . "/$f")) { $f = '404.php'; }
 $_SERVER['SCRIPT_FILENAME'] = __DIR__ . "/$f";
 require __DIR__ . "/$f";

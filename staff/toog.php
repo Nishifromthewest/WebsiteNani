@@ -15,7 +15,7 @@ function toog_open($title)
     $css = BASE . '/staff/staff.css?v=' . filemtime(__DIR__ . '/staff.css');
     echo '<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#141210">'
        . '<title>' . e($title) . ' · NANI toog</title><link rel="icon" href="' . BASE . '/assets/brand/favicon.svg" type="image/svg+xml">'
-       . '<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Shippori+Mincho+B1:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="' . e($css) . '"></head><body class="toog">'
+       . '<link rel="stylesheet" href="' . BASE . '/assets/fonts/fonts.css"><link rel="stylesheet" href="' . e($css) . '"></head><body class="toog">'
        . '<header class="toog-bar"><span class="brand">' . mon(34, BRAND['brass'], BRAND['black'], '') . '<span class="brand-t"><span class="wm">NANI</span><span class="brand-s">TOOG</span></span></span><span class="toog-clock" id="clk">' . date('H:i') . '</span></header><main class="toog-main">';
 }
 function toog_close($back = false)

@@ -36,6 +36,7 @@ $P = [
   ]],
 ];
 [$title, $sub, $blocks] = $P[LANG] ?? $P['en'];
+$PAGE_DESC = $sub . ' NIS BV, ' . SITE['address'] . '.';
 require __DIR__ . '/includes/header.php';
 echo page_head('NANI', $title, $sub);
 ?>
