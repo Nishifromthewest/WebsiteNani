@@ -200,6 +200,22 @@ function link_attrs($href)
 }
 
 /** Absolute, base-aware asset path. */
+/**
+ * srcset/sizes attributes for a photo in assets/images/, using the smaller copies in assets/images/w/
+ * (name-640.webp, name-1200.webp; regenerate them when adding photos, see README). Phones then load
+ * a 640 px image instead of the 2000 px original. Returns '' when no smaller copies exist.
+ */
+function img_srcset($path, $sizes = '100vw')
+{
+    if (!preg_match('#^assets/images/([^/]+)\.(webp|jpe?g|png)$#i', ltrim($path, '/'), $m)) return '';
+    $set = [];
+    foreach ([640, 1200] as $w) if (is_file(dirname(__DIR__) . "/assets/images/w/{$m[1]}-$w.webp")) $set[] = asset("assets/images/w/{$m[1]}-$w.webp") . " {$w}w";
+    if (!$set) return '';
+    $big = @getimagesize(dirname(__DIR__) . '/' . ltrim($path, '/'));
+    $set[] = asset($path) . ' ' . ($big ? $big[0] : 2000) . 'w';
+    return ' srcset="' . e(implode(', ', $set)) . '" sizes="' . e($sizes) . '"';
+}
+
 function asset($path)
 {
     if ($path === '' || preg_match('#^(https?:)?//#', $path)) return $path;
