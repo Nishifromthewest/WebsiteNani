@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($p === 'logout') { $_SESSION = []; session_destroy(); go(self_url('admin.php')); }
     $act = $_POST['act'] ?? ''; $back = self_url('admin.php', $p, array_intersect_key($_GET, ['user' => 1, 'from' => 1, 'to' => 1, 'week' => 1, 'q' => 1]));
     // modules
-    if (menu_handle($act)) go(isset($_GET['edit']) && $act === 'menu_add' ? self_url('admin.php', 'menu', ['edit' => $_GET['edit']]) . '#e-' . rawurlencode($_GET['edit']) : $back);
+    if (menu_handle($act)) go($act === 'menu_al_confirm' ? self_url('admin.php', 'menu', ['al' => '1']) : (isset($_GET['edit']) && $act === 'menu_add' ? self_url('admin.php', 'menu', ['edit' => $_GET['edit']]) . '#e-' . rawurlencode($_GET['edit']) : $back));
     if (kitchen_handle($act, true) || haccp_handle($act, true) || stock_handle($act, true) || dash_handle($act) || events_handle($act)) go($back . (isset($_GET['st']) ? (strpos($back, '?') ? '&' : '?') . 'st=' . rawurlencode($_GET['st']) : ''));
 
     // --- prikklok: remove (void) or add a correction. Nothing is erased; both are appended to the log.
