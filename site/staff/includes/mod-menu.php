@@ -187,7 +187,7 @@ function menu_edit_form($it, $action)
     $dr = $it['allergens_draft'] ?? null;
     if ($dr && empty($it['allergens_checked']) && !empty($dr['check']))
         $h .= '<div class="al-draft"><p class="lbl">Voorstel van Operations, nog na te kijken op het etiket of recept:</p><ul>'
-            . implode('', array_map(fn($c) => '<li>' . e($c) . '</li>', (array)$dr['check'])) . '</ul></div>';
+            . implode('', array_map(fn($c) => '<li>' . e($c) . '</li>', (array)($dr['check_nl'] ?? $dr['check']))) . '</ul></div>';
     $h .= '</fieldset><label class="chip chip-wide"><input type="checkbox" name="allergens_checked" value="1"' . $chk(!empty($it['allergens_checked'])) . '><span>Allergenen nagekeken door de keuken (toon ze op de website)</span></label>'
        . (empty($it['allergens_checked']) ? '<div class="row2"><div><label class="lbl" for="cn_' . e($it['id']) . '">Nagekeken door (naam)</label><input class="in" id="cn_' . e($it['id']) . '" name="checked_name" maxlength="60" autocomplete="name"></div>'
          . '<div><label class="chip chip-wide"><input type="checkbox" name="none_confirm" value="1"><span>Alleen als er niets is aangevinkt: ik bevestig dat dit gerecht geen van de 14 allergenen bevat</span></label></div></div>'
@@ -244,7 +244,7 @@ function menu_allergen_review(array $m, callable $url)
             if (!empty($it['allergens_checked'])) continue;
             $left++;
             $names = allergen_names($it['allergens'] ?? [], 'nl');
-            $notes = (array)($it['allergens_draft']['check'] ?? []);
+            $notes = (array)($it['allergens_draft']['check_nl'] ?? $it['allergens_draft']['check'] ?? []);
             $bulk = menu_al_bulk_ok($it);
             $rows .= '<div class="al-row' . ($bulk ? '' : ' al-solo') . '">'
                 . ($bulk ? '<label class="chip"><input type="checkbox" name="ok[]" value="' . e($it['id']) . '"><span>Klopt</span></label>'

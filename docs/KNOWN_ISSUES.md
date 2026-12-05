@@ -15,11 +15,9 @@ QA ids refer to `NANI_Project_Upload/QA_REVIEW.md`.
 | K-08 | Low | "Site by Cooking Lunch" credit in footer and mail footer | Brand/agency relationship | Decide keep or remove | Nish |
 | K-09 | Low | Repository is public on GitHub | Code visible (no secrets in it) | Make the repo private (GitHub → Settings) | Nish |
 | K-10 | Low | Privacy page is a careful draft | Should be confirmed | Have it read by a lawyer or Acufin's legal partner | Nish |
-| K-11 | Low | Images served at full size (no responsive `srcset`) | Slower on mobile data | Generate 800/1600 px versions after the photo shoot | Zelda |
-| K-12 | Low | Ops' per-dish "check" notes in the menu editor are in English | Kitchen reads English notes | Translate when the chef reviews | Zelda |
 | K-14 | Low | After `nani-data/` is created on a live site, the old copies stay in `site/data` (blocked) | Duplicate personal data until removed | Admin shows a warning; delete the old files after checking | Nish |
 | K-13 | Low | `site/service-worker.js` only exists to clear the old site's cache | None | Delete a few months after launch | Zelda |
 
-Closed overnight 5 Dec: data migration into `nani-data` (PR2-1), atomic retention rewrite (PR2-2), setup code CHANGE-ME accepted (WEB-01), data in web root (WEB-02, code side),
+Closed overnight 5 Dec: responsive image sizes (K-11), Dutch allergen check notes (K-12), bulk allergen sign-off of empty dishes (PR3-1), data migration into `nani-data` (PR2-1), atomic retention rewrite (PR2-2), setup code CHANGE-ME accepted (WEB-01), data in web root (WEB-02, code side),
 Google Fonts IP leak, no retention, staff app worker removed by the site, no 404 page, content hidden
 without JS, order-form mail abuse limits (WEB-04), CSV formula injection and print GET (WEB-07).
