@@ -12,7 +12,8 @@
 require_once dirname(__DIR__, 2) . '/includes/site.php';   // timezone, e(), BRAND, mon(), icon()
 require_once __DIR__ . '/config.php';
 
-const STAFF_DATA = __DIR__ . '/../data';
+require_once dirname(__DIR__, 2) . '/includes/paths.php';
+const STAFF_DATA = NANI_STAFF_DATA;
 
 /* ------------------------------------------------------------------ storage */
 
