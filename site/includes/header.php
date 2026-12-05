@@ -86,7 +86,7 @@ $hoursShort = ($openDays && $slotsSame)
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- TOP BAR -->
-<div class="topbar">
+<div class="topbar" role="region" aria-label="<?= e(t('contact_us')) ?>">
   <div class="container">
     <div class="tb-info">
       <?php if ($hoursShort): ?><span><?= e($hoursShort) ?></span><span class="tb-sep" aria-hidden="true">·</span><?php endif; ?>
