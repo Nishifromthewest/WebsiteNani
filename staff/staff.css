@@ -303,3 +303,6 @@ body.toog{min-height:100vh}
 .al-row .al-notes{margin:.3rem 0 0 1.1rem;padding:0;font-size:.88rem;opacity:.85}
 .al-submit{position:sticky;bottom:0;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;background:inherit;background:#141210;border-top:1px solid rgba(217,165,91,.3);margin-top:12px}
 @media (max-width:760px){.al-row{grid-template-columns:auto 1fr}.al-row>.btn{grid-column:2;justify-self:start}.al-submit{bottom:64px}}
+.al-row.al-solo{opacity:.92}
+.al-name{display:flex;gap:8px;align-items:center}.al-name .in{max-width:180px}
+@media (max-width:760px){.al-submit{flex-wrap:wrap}}
