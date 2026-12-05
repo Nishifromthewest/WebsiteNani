@@ -49,7 +49,9 @@ const ORDER = [
     'thankyou_text'  => 'A confirmation is on its way to your inbox.',   // translated ('thanks_text')
 
     // Anti-spam: max orders per visitor IP per 10 minutes
-    'rate_limit'     => 8,
+    'rate_limit'     => 4,      // orders per visitor (IP) per 10 minutes
+    'per_email_day'  => 3,      // orders per e-mail address per 24 h (stops using the form to mail strangers)
+    'all_per_hour'   => 40,     // all orders together per hour; above this guests are asked to call
 ];
 
 // Dish ids (from menu-data.php) that are NOT orderable online.

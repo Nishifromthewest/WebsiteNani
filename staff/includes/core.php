@@ -344,6 +344,9 @@ function nl_date($ymd, $withDay = true)
     return ($withDay ? NL_DAYS[(int)date('N', $t) - 1] . ' ' : '') . (int)date('j', $t) . ' ' . NL_MONTHS[(int)date('n', $t) - 1];
 }
 function nl_short($ymd) { $t = strtotime($ymd); return NL_DAYS_SHORT[(int)date('N', $t) - 1] . ' ' . date('j/n', $t); }
+/** CSV cell that Excel won't run as a formula (text starting with = + - @ gets a leading '). */
+function csv_safe($v) { $v = (string)$v; return ($v !== '' && !is_numeric($v) && strpbrk($v[0], "=+-@\t\r") !== false) ? "'" . $v : $v; }
+function csv_row($fh, array $row) { return fputcsv($fh, array_map('csv_safe', $row), ';'); }
 function hhmm($iso) { return date('H:i', strtotime($iso)); }
 function week_start($ymd = null) { $t = strtotime($ymd ?? date('Y-m-d')); return date('Y-m-d', strtotime('-' . ((int)date('N', $t) - 1) . ' days', $t)); }
 function valid_date($s) { $d = DateTime::createFromFormat('Y-m-d', (string)$s); return $d && $d->format('Y-m-d') === $s; }

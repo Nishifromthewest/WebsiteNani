@@ -83,7 +83,7 @@ function kitchen_staff_page()
        . 'var KEY="nani_autoprint",b=document.getElementById("aut"),busy=false,q=[];function on(){try{return localStorage.getItem(KEY)==="1"}catch(e){return false}}'
        . 'function lab(){b.textContent="Automatisch afdrukken: "+(on()?"aan":"uit");b.classList.toggle("btn-brass",on());}lab();'
        . 'b.addEventListener("click",function(){try{localStorage.setItem(KEY,on()?"0":"1")}catch(e){}lab();});'
-       . 'function next(){if(busy||!q.length)return;busy=true;var id=q.shift(),f=document.getElementById("bonframe");f.onload=function(){setTimeout(function(){busy=false;next();},2500);};f.src=' . $bon . '+"&id="+encodeURIComponent(id)+"&auto=1";}'
+       . 'function next(){if(busy||!q.length)return;busy=true;var id=q.shift(),f=document.getElementById("bonframe");f.onload=function(){setTimeout(function(){busy=false;next();},2500);};f.src=' . $bon . '+"&id="+encodeURIComponent(id)+"&auto="+' . json_encode($_SESSION['csrf'] ?? '') . ';}'
        . 'window.naniPrint=function(id){q.push(id);next();};'
        . 'document.addEventListener("click",function(e){var t=e.target.closest(".js-print");if(t){naniPrint(t.dataset.id);}});'
        . 'var seen={};setInterval(function(){if(!on())return;fetch(' . json_encode(self_url('index.php', 'keuken', ['json' => 1])) . ',{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){(d.unprinted||[]).forEach(function(id){if(!seen[id]){seen[id]=1;naniPrint(id);}});}).catch(function(){});},10000);'
@@ -128,7 +128,7 @@ function kitchen_ticket_page()
     foreach (orders_all() as $x) if ($x['id'] === $id) $o = $x;
     header('Content-Type: text/html; charset=utf-8');
     if (!$o) { http_response_code(404); echo 'Bestelling niet gevonden'; exit; }
-    if (!empty($_GET['auto'])) orders_mark_printed($o['id'], current_user()['id'] ?? '?');
+    if (!empty($_GET['auto']) && hash_equals($_SESSION['csrf'] ?? '', (string)$_GET['auto'])) orders_mark_printed($o['id'], current_user()['id'] ?? '?');
     $sk = array_search($o['spicy_label'] ?? '', ORDER['spicy_levels'], true);
     echo '<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>Bon ' . e($o['id']) . '</title><style>'
        . '@page{size:80mm auto;margin:3mm}*{box-sizing:border-box}body{margin:0;width:74mm;font:14px/1.3 Arial,Helvetica,sans-serif;color:#000}'
