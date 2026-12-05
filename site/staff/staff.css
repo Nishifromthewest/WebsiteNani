@@ -295,3 +295,14 @@ body.toog{min-height:100vh}
 .al-draft{margin:.6rem 0 0;padding:.6rem .8rem;border-left:3px solid #D9A55B;background:rgba(217,165,91,.08);border-radius:4px}
 .al-draft ul{margin:.3rem 0 0 1.1rem;padding:0}
 .al-draft li{font-size:.9rem;line-height:1.45}
+
+/* Allergen review list (Admin → Menu → Allergenen nakijken) */
+.al-review .h3{margin:1.4rem 0 .4rem}
+.al-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(184,166,140,.18)}
+.al-row .al-list{margin:.25rem 0 0;color:#D9A55B}
+.al-row .al-notes{margin:.3rem 0 0 1.1rem;padding:0;font-size:.88rem;opacity:.85}
+.al-submit{position:sticky;bottom:0;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;background:inherit;background:#141210;border-top:1px solid rgba(217,165,91,.3);margin-top:12px}
+@media (max-width:760px){.al-row{grid-template-columns:auto 1fr}.al-row>.btn{grid-column:2;justify-self:start}.al-submit{bottom:64px}}
+.al-row.al-solo{opacity:.92}
+.al-name{display:flex;gap:8px;align-items:center}.al-name .in{max-width:180px}
+@media (max-width:760px){.al-submit{flex-wrap:wrap}}

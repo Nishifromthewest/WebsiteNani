@@ -50,10 +50,10 @@ const SITE = [
 // Reservations are handled by Zenchef — every "Book a Table" button goes here (new tab).
 const RESERVATION_URL = 'https://bookings.zenchef.com/results?sdk=3&rid=383137&primaryColor=d9a55b';
 
-// Zenchef floating widget (homepage only). OFF since 5 Dec 2026: it loads a third-party script that may set
-// cookies, and there is no consent banner (Legal privacy check). Booking works through RESERVATION_URL.
-// To turn it back on: const RESERVATION_WIDGET = RESERVATION_WIDGET_CODE; (and add a consent banner first).
-const RESERVATION_WIDGET = '';
+// Zenchef floating widget (homepage only). OFF since 5 Dec 2026. It loads a third-party script that may set
+// cookies, so when switched on it only loads after the visitor accepts it in the cookie banner (consent.php).
+// Booking always works through RESERVATION_URL. Before switching on: update the cookies part of privacy.php.
+const ZENCHEF_WIDGET_ON = false;
 const RESERVATION_WIDGET_CODE = <<<'HTML'
 <script>
   ;(function (d, s, id) {
@@ -118,7 +118,7 @@ const SEO = [
     'keywords'    => 'sushi Antwerpen, izakaya Antwerpen, sushi Antwerpen Zuid, sushi takeaway Antwerpen, halal sushi Antwerpen, vegetarische sushi, sake Antwerpen, Japanse restaurant Antwerpen',
     'bing_verify' => 'D8E1F5D6246AC136240CC8C4289190BB',
     'google_verify' => '',
-    'ga_id'       => '',   // keep EMPTY until a cookie-consent banner blocks Google Analytics (GDPR / Legal check)
+    'ga_id'       => '',   // e.g. 'G-XXXXXXX'. Loads only after consent (consent.php). Update privacy.php cookies part first.
 ];
 
 // ---------------------------------------------------------------------------
@@ -200,6 +200,22 @@ function link_attrs($href)
 }
 
 /** Absolute, base-aware asset path. */
+/**
+ * srcset/sizes attributes for a photo in assets/images/, using the smaller copies in assets/images/w/
+ * (name-640.webp, name-1200.webp; regenerate them when adding photos, see README). Phones then load
+ * a 640 px image instead of the 2000 px original. Returns '' when no smaller copies exist.
+ */
+function img_srcset($path, $sizes = '100vw')
+{
+    if (!preg_match('#^assets/images/([^/]+)\.(webp|jpe?g|png)$#i', ltrim($path, '/'), $m)) return '';
+    $set = [];
+    foreach ([640, 1200] as $w) if (is_file(dirname(__DIR__) . "/assets/images/w/{$m[1]}-$w.webp")) $set[] = asset("assets/images/w/{$m[1]}-$w.webp") . " {$w}w";
+    if (!$set) return '';
+    $big = @getimagesize(dirname(__DIR__) . '/' . ltrim($path, '/'));
+    $set[] = asset($path) . ' ' . ($big ? $big[0] : 2000) . 'w';
+    return ' srcset="' . e(implode(', ', $set)) . '" sizes="' . e($sizes) . '"';
+}
+
 function asset($path)
 {
     if ($path === '' || preg_match('#^(https?:)?//#', $path)) return $path;

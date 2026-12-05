@@ -51,6 +51,7 @@ Follow `docs/DEPLOYMENT.md`.
 | Staff setup code, cron key, work areas | `site/staff/includes/config.php` |
 | Logo, lantern mon, ISSHIN record mark | `site/includes/brand.php` |
 | Colours, fonts, layout | `site/assets/style.css` |
+| Photos | `site/assets/images/` + smaller copies in `site/assets/images/w/` (name-640.webp, name-1200.webp). After adding a photo, make both copies (any image editor, WebP, quality ~78); without them the site uses the original |
 
 ## Brand rules built in
 Palette from the room (Night Black #141210, Brass #D9A55B, Teak #5E3520, Plaster #B8A68C, Canvas #EDE4D3,

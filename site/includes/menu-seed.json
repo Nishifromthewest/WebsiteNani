@@ -55,6 +55,12 @@
          "prawn crackers: check label",
          "drunken marinade: check the wine/sake used (sulphites)",
          "scampi fried crisp: check flour/batter"
+        ],
+        "check_nl": [
+         "masago: etiket nakijken op soja/sulfiet",
+         "kroepoek: etiket nakijken",
+         "drunken-marinade: gebruikte wijn/sake nakijken (sulfiet)",
+         "krokant gebakken scampi: bloem/beslag nakijken"
         ]
        }
       },
@@ -85,6 +91,10 @@
         "check": [
          "gyoza (Ajinomoto/BS): check label for sesame/egg",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "gyoza (Ajinomoto/BS): etiket nakijken op sesam/ei",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -165,6 +175,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "karaage marinade/coating: check recipe for egg, wheat flour"
+        ],
+        "check_nl": [
+         "karaage-marinade/korst: recept nakijken op ei, tarwebloem"
         ]
        }
       },
@@ -193,6 +206,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "dim sum (Ha Cao): check label for sesame/egg"
+        ],
+        "check_nl": [
+         "dimsum (Ha Cao): etiket nakijken op sesam/ei"
         ]
        }
       },
@@ -221,6 +237,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "dim sum (Ha Cao): check label for sesame/egg"
+        ],
+        "check_nl": [
+         "dimsum (Ha Cao): etiket nakijken op sesam/ei"
         ]
        }
       },
@@ -299,6 +318,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "spring rolls: check label for soy/celery/egg"
+        ],
+        "check_nl": [
+         "loempia's: etiket nakijken op soja/selder/ei"
         ]
        }
       }
@@ -352,6 +374,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "miso: check for barley (gluten); dashi = fish"
+        ],
+        "check_nl": [
+         "miso: nakijken op gerst (gluten); dashi = vis"
         ]
        }
       },
@@ -378,6 +403,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "noodle broth: check stock/bouillon for celery, soy, gluten"
+        ],
+        "check_nl": [
+         "noedelbouillon: bouillon/fond nakijken op selder, soja, gluten"
         ]
        }
       },
@@ -402,6 +430,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "noodle broth: check stock/bouillon for celery, soy, gluten"
+        ],
+        "check_nl": [
+         "noedelbouillon: bouillon/fond nakijken op selder, soja, gluten"
         ]
        }
       },
@@ -426,6 +457,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "noodle broth: check stock/bouillon for celery, soy, gluten"
+        ],
+        "check_nl": [
+         "noedelbouillon: bouillon/fond nakijken op selder, soja, gluten"
         ]
        }
       },
@@ -456,6 +490,10 @@
         "check": [
          "noodle broth: check stock/bouillon for celery, soy, gluten",
          "gyoza (Ajinomoto/BS): check label for sesame/egg"
+        ],
+        "check_nl": [
+         "noedelbouillon: bouillon/fond nakijken op selder, soja, gluten",
+         "gyoza (Ajinomoto/BS): etiket nakijken op sesam/ei"
         ]
        }
       },
@@ -484,6 +522,10 @@
         "check": [
          "noodle broth: check stock/bouillon for celery, soy, gluten",
          "gyoza (Ajinomoto/BS): check label for sesame/egg"
+        ],
+        "check_nl": [
+         "noedelbouillon: bouillon/fond nakijken op selder, soja, gluten",
+         "gyoza (Ajinomoto/BS): etiket nakijken op sesam/ei"
         ]
        }
       },
@@ -513,6 +555,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "goma wakame: check label for gluten"
+        ],
+        "check_nl": [
+         "goma wakame: etiket nakijken op gluten"
         ]
        }
       },
@@ -543,6 +588,10 @@
         "check": [
          "kanikama: check label for crustaceans/soy",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -574,6 +623,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -603,6 +655,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "tartare dressing: check recipe"
+        ],
+        "check_nl": [
+         "tartaardressing: recept nakijken"
         ]
        }
       },
@@ -632,6 +687,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "tartare dressing: check recipe"
+        ],
+        "check_nl": [
+         "tartaardressing: recept nakijken"
         ]
        }
       }
@@ -687,6 +745,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "tempura batter mix: check whether it contains egg"
+        ],
+        "check_nl": [
+         "tempurabeslag (mix): nakijken of er ei in zit"
         ]
        }
       },
@@ -715,6 +776,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "tempura batter mix: check whether it contains egg"
+        ],
+        "check_nl": [
+         "tempurabeslag (mix): nakijken of er ei in zit"
         ]
        }
       },
@@ -742,6 +806,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "tempura batter mix: check whether it contains egg"
+        ],
+        "check_nl": [
+         "tempurabeslag (mix): nakijken of er ei in zit"
         ]
        }
       },
@@ -771,6 +838,10 @@
         "check": [
          "tempura batter mix: check whether it contains egg",
          "Ika: squid or octopus, both molluscs"
+        ],
+        "check_nl": [
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "ika: inktvis of octopus, allebei weekdieren"
         ]
        }
       },
@@ -799,6 +870,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "tempura batter mix: check whether it contains egg"
+        ],
+        "check_nl": [
+         "tempurabeslag (mix): nakijken of er ei in zit"
         ]
        }
       },
@@ -827,6 +901,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "tempura batter mix: check whether it contains egg"
+        ],
+        "check_nl": [
+         "tempurabeslag (mix): nakijken of er ei in zit"
         ]
        }
       }
@@ -882,6 +959,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "als er nikiri (tamari, katsuobushi) op komt: vis toevoegen; tamari kan tarwe bevatten"
         ]
        }
       },
@@ -911,6 +992,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "als er nikiri (tamari, katsuobushi) op komt: vis toevoegen; tamari kan tarwe bevatten"
         ]
        }
       },
@@ -940,6 +1025,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "als er nikiri (tamari, katsuobushi) op komt: vis toevoegen; tamari kan tarwe bevatten"
         ]
        }
       },
@@ -969,6 +1058,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "als er nikiri (tamari, katsuobushi) op komt: vis toevoegen; tamari kan tarwe bevatten"
         ]
        }
       },
@@ -999,6 +1092,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "als er nikiri (tamari, katsuobushi) op komt: vis toevoegen; tamari kan tarwe bevatten",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -1030,6 +1128,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat",
          "kanikama: check label for crustaceans/soy"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "als er nikiri (tamari, katsuobushi) op komt: vis toevoegen; tamari kan tarwe bevatten",
+         "kanikama: etiket nakijken op schaaldieren/soja"
         ]
        }
       },
@@ -1062,6 +1165,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "if nikiri (tamari, katsuobushi) is brushed on: add fish; tamari may contain wheat",
          "tamago (Bariuma/Foodasia): check label for soy/gluten"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "als er nikiri (tamari, katsuobushi) op komt: vis toevoegen; tamari kan tarwe bevatten",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten"
         ]
        }
       }
@@ -1108,6 +1216,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       }
@@ -1163,6 +1276,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1192,6 +1308,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1220,6 +1339,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1248,6 +1370,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1276,6 +1401,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1306,6 +1434,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "tempura batter mix: check whether it contains egg"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit"
         ]
        }
       }
@@ -1362,6 +1494,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1392,6 +1527,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1422,6 +1560,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1454,6 +1595,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "kanikama: check label for crustaceans/soy",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -1483,6 +1629,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1512,6 +1661,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -1546,6 +1698,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1580,6 +1736,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1615,6 +1775,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "kanikama: check label for crustaceans/soy",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1650,6 +1815,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "tempura batter mix: check whether it contains egg",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1684,6 +1854,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1713,6 +1887,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "karaage marinade/coating: check recipe for egg, wheat flour"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "karaage-marinade/korst: recept nakijken op ei, tarwebloem"
         ]
        }
       }
@@ -1773,6 +1951,12 @@
          "oshinko/takuan: check label for sulphites",
          "mayo: check label for mustard",
          "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "oshinko/takuan: etiket nakijken op sulfiet",
+         "mayo: etiket nakijken op mosterd",
+         "zoete aardappel: als die in tempura gebakken is, gluten toevoegen (en ei als het beslag ei bevat)"
         ]
        }
       },
@@ -1806,6 +1990,12 @@
          "kanikama: check label for crustaceans/soy",
          "tamago (Bariuma/Foodasia): check label for soy/gluten",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -1837,6 +2027,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "tempura batter mix: check whether it contains egg",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1868,6 +2063,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1899,6 +2098,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1933,6 +2136,12 @@
          "kanikama: check label for crustaceans/soy",
          "tempura batter mix: check whether it contains egg",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1965,6 +2174,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "tempura batter mix: check whether it contains egg",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -1997,6 +2211,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "tempura batter mix: check whether it contains egg",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2029,6 +2248,12 @@
          "kanikama: check label for crustaceans/soy",
          "tamago (Bariuma/Foodasia): check label for soy/gluten",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -2060,6 +2285,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2091,6 +2320,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2123,6 +2356,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "tempura batter mix: check whether it contains egg",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2154,6 +2392,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2188,6 +2430,12 @@
          "oshinko/takuan: check label for sulphites",
          "mayo: check label for mustard",
          "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "oshinko/takuan: etiket nakijken op sulfiet",
+         "mayo: etiket nakijken op mosterd",
+         "zoete aardappel: als die in tempura gebakken is, gluten toevoegen (en ei als het beslag ei bevat)"
         ]
        }
       },
@@ -2219,6 +2467,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2250,6 +2502,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       }
@@ -2311,6 +2567,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "kanikama: check label for crustaceans/soy",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2348,6 +2609,13 @@
          "tamago (Bariuma/Foodasia): check label for soy/gluten",
          "masago: check label for soy/sulphites",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "masago: etiket nakijken op soja/sulfiet",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2381,6 +2649,12 @@
          "kanikama: check label for crustaceans/soy",
          "tamago (Bariuma/Foodasia): check label for soy/gluten",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -2414,6 +2688,12 @@
          "kanikama: check label for crustaceans/soy",
          "tamago (Bariuma/Foodasia): check label for soy/gluten",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -2448,6 +2728,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2482,6 +2766,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2517,6 +2805,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "mayo: check label for mustard",
          "kanikama: check label for crustaceans/soy"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "mayo: etiket nakijken op mosterd",
+         "kanikama: etiket nakijken op schaaldieren/soja"
         ]
        }
       },
@@ -2552,6 +2845,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "kanikama: check label for crustaceans/soy",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2586,6 +2884,12 @@
          "tempura batter mix: check whether it contains egg",
          "tobiko: check label for soy/sulphites",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "tobiko: etiket nakijken op soja/sulfiet",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -2623,6 +2927,12 @@
          "tempura batter mix: check whether it contains egg",
          "mayo: check label for mustard",
          "tobiko: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "mayo: etiket nakijken op mosterd",
+         "tobiko: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -2654,6 +2964,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "tempura batter mix: check whether it contains egg"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit"
         ]
        }
       },
@@ -2685,6 +2999,10 @@
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "tempura batter mix: check whether it contains egg"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit"
         ]
        }
       },
@@ -2718,6 +3036,12 @@
          "fried roll coating: check batter/panko",
          "kanikama: check label for crustaceans/soy",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2750,6 +3074,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "fried roll coating: check batter/panko",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2781,6 +3110,11 @@
          "served with soy sauce (wheat-based): use tamari for gluten-free guests",
          "fried roll coating: check batter/panko",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       }
@@ -2843,6 +3177,13 @@
          "mayo: check label for mustard",
          "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)",
          "tamago (Bariuma/Foodasia): check label for soy/gluten"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "oshinko/takuan: etiket nakijken op sulfiet",
+         "mayo: etiket nakijken op mosterd",
+         "zoete aardappel: als die in tempura gebakken is, gluten toevoegen (en ei als het beslag ei bevat)",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten"
         ]
        }
       },
@@ -2877,6 +3218,12 @@
          "kanikama: check label for crustaceans/soy",
          "mayo: check label for mustard",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "mayo: etiket nakijken op mosterd",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -2912,6 +3259,12 @@
          "tempura batter mix: check whether it contains egg",
          "fried roll coating: check batter/panko",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -2945,6 +3298,12 @@
          "tamago (Bariuma/Foodasia): check label for soy/gluten",
          "kanikama: check label for crustaceans/soy",
          "masago: check label for soy/sulphites"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "masago: etiket nakijken op soja/sulfiet"
         ]
        }
       },
@@ -2973,6 +3332,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -3001,6 +3363,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -3029,6 +3394,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       }
@@ -3080,6 +3448,16 @@
          "tempura batter mix: check whether it contains egg",
          "fried roll coating: check batter/panko",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "masago: etiket nakijken op soja/sulfiet",
+         "tobiko: etiket nakijken op soja/sulfiet",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -3119,6 +3497,16 @@
          "tempura batter mix: check whether it contains egg",
          "fried roll coating: check batter/panko",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "masago: etiket nakijken op soja/sulfiet",
+         "tobiko: etiket nakijken op soja/sulfiet",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -3156,6 +3544,14 @@
          "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)",
          "tamago (Bariuma/Foodasia): check label for soy/gluten",
          "fried roll coating: check batter/panko"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "oshinko/takuan: etiket nakijken op sulfiet",
+         "mayo: etiket nakijken op mosterd",
+         "zoete aardappel: als die in tempura gebakken is, gluten toevoegen (en ei als het beslag ei bevat)",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken"
         ]
        }
       },
@@ -3193,6 +3589,14 @@
          "sweet potato: if tempura-fried, add gluten (and egg if the batter has egg)",
          "tamago (Bariuma/Foodasia): check label for soy/gluten",
          "fried roll coating: check batter/panko"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "oshinko/takuan: etiket nakijken op sulfiet",
+         "mayo: etiket nakijken op mosterd",
+         "zoete aardappel: als die in tempura gebakken is, gluten toevoegen (en ei als het beslag ei bevat)",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken"
         ]
        }
       },
@@ -3229,6 +3633,13 @@
          "tempura batter mix: check whether it contains egg",
          "kanikama: check label for crustaceans/soy",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -3265,6 +3676,13 @@
          "tempura batter mix: check whether it contains egg",
          "kanikama: check label for crustaceans/soy",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -3294,6 +3712,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -3323,6 +3744,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "served with soy sauce (wheat-based): use tamari for gluten-free guests"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten"
         ]
        }
       },
@@ -3364,6 +3788,16 @@
          "tempura batter mix: check whether it contains egg",
          "fried roll coating: check batter/panko",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "masago: etiket nakijken op soja/sulfiet",
+         "tobiko: etiket nakijken op soja/sulfiet",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       },
@@ -3405,6 +3839,16 @@
          "tempura batter mix: check whether it contains egg",
          "fried roll coating: check batter/panko",
          "mayo: check label for mustard"
+        ],
+        "check_nl": [
+         "geserveerd met sojasaus (op basis van tarwe): tamari geven aan glutenvrije gasten",
+         "kanikama: etiket nakijken op schaaldieren/soja",
+         "tamago (Bariuma/Foodasia): etiket nakijken op soja/gluten",
+         "masago: etiket nakijken op soja/sulfiet",
+         "tobiko: etiket nakijken op soja/sulfiet",
+         "tempurabeslag (mix): nakijken of er ei in zit",
+         "krokante korst van gefrituurde rolls: beslag/panko nakijken",
+         "mayo: etiket nakijken op mosterd"
         ]
        }
       }
@@ -3510,6 +3954,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "yakiniku sauce: check label"
+        ],
+        "check_nl": [
+         "yakinikusaus: etiket nakijken"
         ]
        }
       },
@@ -3590,6 +4037,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "wok sauce: check recipe (oyster sauce = molluscs)"
+        ],
+        "check_nl": [
+         "woksaus: recept nakijken (oestersaus = weekdieren)"
         ]
        }
       },
@@ -3619,6 +4069,10 @@
         "check": [
          "wok sauce: check recipe (oyster sauce = molluscs)",
          "karaage marinade/coating: check recipe for egg, wheat flour"
+        ],
+        "check_nl": [
+         "woksaus: recept nakijken (oestersaus = weekdieren)",
+         "karaage-marinade/korst: recept nakijken op ei, tarwebloem"
         ]
        }
       }
@@ -3669,6 +4123,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "sake: check label for sulphites"
+        ],
+        "check_nl": [
+         "sake: etiket nakijken op sulfiet"
         ]
        }
       },
@@ -3743,6 +4200,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "beer: barley/wheat"
+        ],
+        "check_nl": [
+         "bier: gerst/tarwe"
         ]
        }
       },
@@ -3769,6 +4229,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "beer: barley/wheat"
+        ],
+        "check_nl": [
+         "bier: gerst/tarwe"
         ]
        }
       }
@@ -3955,6 +4418,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "classic recipe uses egg white: confirm house recipe"
+        ],
+        "check_nl": [
+         "klassiek recept bevat eiwit: eigen recept bevestigen"
         ]
        }
       },
@@ -3981,6 +4447,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "classic recipe uses egg white: confirm house recipe"
+        ],
+        "check_nl": [
+         "klassiek recept bevat eiwit: eigen recept bevestigen"
         ]
        }
       },
@@ -4029,6 +4498,9 @@
         "basis": "website description + standard recipe",
         "check": [
          "classic recipe uses egg white: confirm house recipe"
+        ],
+        "check_nl": [
+         "klassiek recept bevat eiwit: eigen recept bevestigen"
         ]
        }
       },
@@ -4157,7 +4629,12 @@
        "online": true,
        "allergens_draft": {
         "basis": "standard recipe for this dish (no description on the website)",
-        "check": []
+        "check": [
+         "QA: Pink/White Lady usually contain egg white: confirm the house recipe (also for this version)"
+        ],
+        "check_nl": [
+         "Pink/White Lady bevatten meestal eiwit: eigen recept bevestigen (ook voor deze versie)"
+        ]
        }
       },
       {
@@ -4179,7 +4656,12 @@
        "online": true,
        "allergens_draft": {
         "basis": "standard recipe for this dish (no description on the website)",
-        "check": []
+        "check": [
+         "QA: Pink/White Lady usually contain egg white: confirm the house recipe (also for this version)"
+        ],
+        "check_nl": [
+         "Pink/White Lady bevatten meestal eiwit: eigen recept bevestigen (ook voor deze versie)"
+        ]
        }
       },
       {
@@ -4705,6 +5187,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "beer: barley/wheat"
+        ],
+        "check_nl": [
+         "bier: gerst/tarwe"
         ]
        }
       },
@@ -4731,6 +5216,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "beer: barley/wheat"
+        ],
+        "check_nl": [
+         "bier: gerst/tarwe"
         ]
        }
       },
@@ -4757,6 +5245,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "beer: barley/wheat"
+        ],
+        "check_nl": [
+         "bier: gerst/tarwe"
         ]
        }
       }
@@ -4995,6 +5486,9 @@
         "basis": "standard recipe for this dish (no description on the website)",
         "check": [
          "amaretto: brand check for almonds (tree nuts)"
+        ],
+        "check_nl": [
+         "amaretto: merk nakijken op amandel (noten)"
         ]
        }
       }

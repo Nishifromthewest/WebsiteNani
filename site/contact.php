@@ -9,7 +9,7 @@ echo page_head(t('contact_eyebrow'), t('contact_title'), t('contact_sub'),
     . '<a href="' . e(SITE['map_link']) . '" target="_blank" rel="noopener" class="btn btn-line">' . e(t('get_directions')) . '</a></div>');
 ?>
 <section class="section contact-photo"><div class="container contact-grid">
-  <figure class="contact-img reveal"><img src="<?= BASE ?>/assets/images/nani-63.webp" alt="" loading="lazy"></figure>
+  <figure class="contact-img reveal"><img src="<?= BASE ?>/assets/images/nani-63.webp"<?= img_srcset('assets/images/nani-63.webp', '(min-width: 900px) 50vw, 100vw') ?> alt="" loading="lazy"></figure>
   <div class="reveal">
     <p class="label brass"><?= e(t('contact_visit')) ?></p>
     <p class="h2"><?= e(t('contact_book_line')) ?></p>

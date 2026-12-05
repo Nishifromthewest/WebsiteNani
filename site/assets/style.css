@@ -341,7 +341,7 @@ h1,h2,h3{margin:0;font-weight:600}
 .allergens .label{margin:0 4px 0 0;font-size:10px}
 .allergen{width:22px;height:22px}
 .cat-kanji{font-family:var(--f-serif);font-weight:600;font-size:.62em;color:var(--teak);margin-right:14px;letter-spacing:.04em}
-.dish.is-out .dish-name,.dish.is-out .price{opacity:.45;text-decoration:line-through}
+.dish.is-out .dish-name,.dish.is-out .price{opacity:.8;text-decoration:line-through}
 .tag-out{color:var(--paper-quiet)}
 .allergens{font-size:13px;color:var(--paper-quiet)}
 .menu-foot{margin:48px 0 0;font-size:14px;color:var(--paper-quiet)}
@@ -593,3 +593,23 @@ h1,h2,h3{margin:0;font-weight:600}
 .ev-band-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-family:var(--f-serif);font-weight:600;font-size:1.15rem;color:var(--canvas)}
 .ev-band-list span{display:inline-block;min-width:56px;color:var(--brass);margin-right:10px}
 @media (max-width:900px){ .ev-grid,.ev-form-wrap,.ev-band-in{grid-template-columns:1fr} }
+
+/* Cookie consent (consent.php) */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:900;max-width:560px;margin-left:auto;background:#1d1a17;color:var(--canvas,#EDE4D3);border:1px solid rgba(217,165,91,.35);padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.consent[hidden]{display:none}
+.consent-t{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass,#D9A55B);margin:0 0 6px}
+.consent-b{font-size:.92rem;line-height:1.55;margin:0 0 12px}
+.consent-b a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.consent-opts{display:grid;gap:8px;margin:0 0 12px;font-size:.92rem}
+.consent-opts[hidden]{display:none}
+.consent-opts input{accent-color:#D9A55B;width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.consent-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.consent-btns .btn{min-height:44px}
+.consent-btns [hidden]{display:none}
+@media (max-width:520px){.consent{left:8px;right:8px;bottom:8px}.consent-btns .btn{flex:1 1 auto}}
+
+/* Links inside running text: underline so they don't rely on colour alone (WCAG 1.4.1) */
+.lead a:not(.btn),.prose a:not(.btn),p > a:not(.btn):not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* Touch targets at least 24 px high (WCAG 2.2, 2.5.8) for the small top-bar and footer links */
+.topbar a,.footbar a,.langs a{display:inline-block;min-height:24px;line-height:24px}
