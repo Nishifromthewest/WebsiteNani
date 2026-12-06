@@ -39,6 +39,15 @@ function stock_handle($act, $isAdmin)
         return true;
     }
     if (!$isAdmin) return false;
+    if ($act === 'stock_mail_cfg') {
+        $mail = trim((string)($_POST['stock_email'] ?? '')); $time = (string)($_POST['stock_time'] ?? '11:00');
+        if ($mail !== '' && !filter_var($mail, FILTER_VALIDATE_EMAIL)) { flash('Dat e-mailadres klopt niet.', 'err'); return true; }
+        if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $time)) $time = '11:00';
+        sd_update('settings.json', function ($x) use ($mail, $time) { $x['stock_email'] = $mail; $x['stock_time'] = $time; return $x; });
+        flash($mail === '' ? 'Dagelijkse voorraadmail staat uit.' : 'Dagelijkse voorraadmail gaat elke dag om ' . $time . ' naar ' . $mail . ' (alleen als er iets bijna op of op is).');
+        return true;
+    }
+    if ($act === 'stock_mail_test') { $r = stock_mail_send(true); flash('Voorraadmail: ' . rtrim($r, '.') . '.', str_starts_with($r, 'verstuurd') ? 'ok' : 'err'); return true; }
     if ($act === 'stock_item') {
         $id = (string)($_POST['item'] ?? ''); $name = mb_substr(trim((string)($_POST['name'] ?? '')), 0, 60);
         $unit = mb_substr(trim((string)($_POST['unit'] ?? '')), 0, 20); $sup = mb_substr(trim((string)($_POST['supplier'] ?? '')), 0, 60);
@@ -108,6 +117,7 @@ function stock_admin_page()
     $d = stock_data(); $url = self_url('admin.php', 'voorraad');
     $sups = []; foreach ($d['suppliers'] as $s) $sups[$s['name']] = $s;
     echo '<h1 class="h">Voorraad &amp; bestellen</h1>';
+    echo stock_mail_card();
     $need = array_filter($d['items'], fn($x) => $x['status'] !== 'ok');
     $by = []; foreach ($need as $it) $by[$it['supplier']][] = $it;
     if (!$by) echo '<section class="card"><p class="quiet">Niets aangeduid als bijna op of op.</p></section>';
@@ -135,4 +145,85 @@ function stock_admin_page()
     echo '<form method="post" class="inline-row" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="stock_supplier"><input class="in in-sm" name="name" placeholder="Naam leverancier" aria-label="Naam leverancier"><input class="in in-sm" name="phone" placeholder="gsm (32470…)" aria-label="Gsm"><button class="btn btn-sm btn-brass">Toevoegen</button></form></section>';
     $hist = array_reverse($d['orders'] ?? []);
     if ($hist) { echo '<section class="card"><h2 class="h2">Laatst besteld</h2><ul class="log">'; foreach (array_slice($hist, 0, 10) as $o) echo '<li><span class="t">' . e(nl_short($o['at'])) . '</span><span>' . e(($o['supplier'] ?: 'Overig') . ': ' . implode(', ', $o['lines'])) . '</span></li>'; echo '</ul></section>'; }
+}
+
+
+/* ------------------------------------------------------------- daily stock e-mail
+ * Once a day, from the time set in Admin → Voorraad, a short "bijna op / op" list per supplier goes to the
+ * address set there. Off while no address is set. Nothing is sent on days when everything is "genoeg".
+ * Triggered by staff/cron.php (run it daily) or, as a fallback, by the first staff/admin page view after that time.
+ */
+function stock_mail_build()
+{
+    require_once dirname(__DIR__, 2) . '/includes/order-lib.php';
+    $d = stock_data(); $sups = []; foreach ($d['suppliers'] as $x) $sups[$x['name']] = $x;
+    $need = array_filter($d['items'], fn($x) => ($x['status'] ?? 'ok') !== 'ok');
+    if (!$need) return null;
+    $by = []; foreach ($need as $it) $by[$it['supplier'] ?: 'Nog geen leverancier'][] = $it;
+    ksort($by);
+    $low = count(array_filter($need, fn($x) => $x['status'] === 'low')); $out = count($need) - $low;
+    $sub = 'NANI · voorraad ' . date('d/m') . ': ' . ($out ? $out . ' op' : '') . ($out && $low ? ', ' : '') . ($low ? $low . ' bijna op' : '');
+    $txt = ["Voorraad " . date('d/m/Y') . ", aangeduid door het team:", ''];
+    $html = '';
+    foreach ($by as $sup => $items) {
+        $txt[] = strtoupper($sup);
+        $html .= '<h3 style="font:600 15px Arial,sans-serif;color:#5E3520;margin:18px 0 6px">' . e($sup) . '</h3><table role="presentation" style="width:100%;border-collapse:collapse;font:14px Arial,sans-serif;color:#141210">';
+        foreach ($items as $it) {
+            $line = $it['name'] . ($it['qty'] ? ': ' . $it['qty'] : '') . ' (' . STOCK_ST[$it['status']] . ', ' . user_name($it['marked_by'] ?? '') . (isset($it['marked_at']) ? ' ' . date('d/m H:i', strtotime($it['marked_at'])) : '') . ')';
+            $txt[] = '- ' . $line;
+            $html .= '<tr><td style="padding:5px 0;border-bottom:1px solid #e3d8c4">' . e($it['name']) . ($it['qty'] ? ' <span style="color:#5E3520">· ' . e($it['qty']) . '</span>' : '') . '</td>'
+                   . '<td style="padding:5px 0;border-bottom:1px solid #e3d8c4;text-align:right;color:' . ($it['status'] === 'out' ? '#B0352B' : '#5E3520') . '">' . e(STOCK_ST[$it['status']]) . '</td></tr>';
+        }
+        $html .= '</table>';
+        if (!empty($sups[$sup]['phone'])) {
+            $msg = "Hallo $sup,\n\nGraag het volgende voor NANI, Gentplaats 3, Antwerpen:\n" . implode("\n", array_map(fn($it) => '- ' . $it['name'] . ($it['qty'] ? ': ' . $it['qty'] : ($it['unit'] ? ' (' . $it['unit'] . ')' : '')), $items)) . "\n\nKunnen jullie de levering bevestigen? Dank je,\nNANI";
+            $wa = 'https://wa.me/' . $sups[$sup]['phone'] . '?text=' . rawurlencode($msg);
+            $txt[] = 'Bestellen via WhatsApp: ' . $wa;
+            $html .= '<p style="margin:8px 0 0"><a href="' . e($wa) . '" style="font:600 13px Arial,sans-serif;color:#5E3520">Bestelling openen in WhatsApp</a></p>';
+        }
+        $txt[] = '';
+    }
+    $admin = site_host() . BASE . '/staff/admin.php?p=voorraad';
+    $txt[] = 'Alles bekijken: ' . $admin;
+    $html .= '<p style="margin:22px 0 0;font:13px Arial,sans-serif"><a href="' . e($admin) . '" style="color:#5E3520">Open Voorraad in de admin</a></p>';
+    return [$sub, implode("\n", $txt), mail_wrap('Voorraad ' . date('d/m'), $html)];
+}
+
+function stock_mail_send($force = false)
+{
+    $s = settings(); $to = trim((string)($s['stock_email'] ?? ''));
+    if ($to === '') return 'uit (geen e-mailadres ingesteld)';
+    $today = date('Y-m-d');
+    if (!$force && ($s['stock_mail_day'] ?? '') === $today) return 'vandaag al verstuurd';
+    $m = stock_mail_build();
+    if (!$force) sd_update('settings.json', function ($x) use ($today) { $x['stock_mail_day'] = $today; return $x; });
+    if (!$m) return 'niets bijna op of op, geen mail nodig';
+    [$sub, $txt, $html] = $m;
+    $ok = postmark_send($to, $sub, $txt, $html);
+    sd_update('settings.json', function ($x) use ($ok, $force, $today) { $x['stock_mail_log'][] = ['at' => date('c'), 'ok' => $ok, 'test' => $force]; $x['stock_mail_log'] = array_slice($x['stock_mail_log'], -20); if (!$ok && !$force) { unset($x['stock_mail_day']); $x['stock_mail_retry'] = time() + 3600; } return $x; });
+    return $ok ? 'verstuurd naar ' . $to : 'versturen mislukt: ' . (postmark_last_error() ?: 'onbekende fout');
+}
+
+function stock_mail_maybe_send()
+{
+    $s = settings();
+    if (trim((string)($s['stock_email'] ?? '')) === '' || ($s['stock_mail_day'] ?? '') === date('Y-m-d')) return;
+    if (time() < strtotime(date('Y-m-d') . ' ' . ($s['stock_time'] ?? '11:00'))) return;
+    if (($s['stock_mail_retry'] ?? 0) > time()) return;   // last attempt failed: try again in an hour, not on every page view
+    stock_mail_send(false);
+}
+
+function stock_mail_card()
+{
+    $s = settings(); $url = self_url('admin.php', 'voorraad'); $on = trim((string)($s['stock_email'] ?? '')) !== '';
+    $log = (array)($s['stock_mail_log'] ?? []); $last = $log ? end($log) : null;
+    return '<section class="card"><h2 class="h2">Dagelijkse voorraadmail</h2><p class="quiet">Elke dag één mail met wat het team als bijna op of op heeft aangeduid, per leverancier, met een WhatsApp-link om te bestellen. Geen mail op dagen dat alles genoeg is. '
+        . ($on ? 'Staat <strong>aan</strong>.' : 'Staat <strong>uit</strong> tot je een e-mailadres invult.') . '</p>'
+        . '<form method="post" class="form" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="stock_mail_cfg">'
+        . '<div class="row2"><div><label class="lbl" for="sm">Naar welk e-mailadres? (leeg = uit)</label><input class="in" id="sm" type="email" name="stock_email" value="' . e($s['stock_email'] ?? '') . '"></div>'
+        . '<div><label class="lbl" for="stt">Vanaf welk uur?</label><input class="in" id="stt" type="time" name="stock_time" value="' . e($s['stock_time'] ?? '11:00') . '"></div></div>'
+        . '<div class="row-actions"><button class="btn btn-brass btn-sm">Bewaar</button></div></form>'
+        . ($on ? '<form method="post" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="stock_mail_test"><button class="btn btn-line btn-sm">Stuur nu een test</button></form>' : '')
+        . ($last ? '<p class="small quiet">Laatste poging: ' . e(date('d/m H:i', strtotime($last['at']))) . ($last['ok'] ? ', verstuurd' : ', mislukt') . ($last['test'] ? ' (test)' : '') . '.</p>' : '')
+        . '</section>';
 }

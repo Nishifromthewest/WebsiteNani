@@ -6,7 +6,7 @@
 require __DIR__ . '/includes/core.php';
 foreach (['menu', 'kitchen', 'haccp', 'stock', 'app'] as $__m) require __DIR__ . '/includes/mod-' . $__m . '.php';
 staff_session();
-try { require_once __DIR__ . '/includes/report.php'; report_maybe_send(); } catch (Throwable $__e) { error_log('weekrapport: ' . $__e->getMessage()); }
+try { require_once __DIR__ . '/includes/report.php'; report_maybe_send(); stock_mail_maybe_send(); } catch (Throwable $__e) { error_log('weekrapport: ' . $__e->getMessage()); }
 try { require_once dirname(__DIR__) . '/includes/events-store.php'; require_once dirname(__DIR__) . '/includes/retention.php'; retention_maybe_run(); } catch (Throwable $__e) { error_log('retention: ' . $__e->getMessage()); }
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
