@@ -31,7 +31,8 @@ Status 5 Dec 2026. Tick items off as you go (`[x]`).
 - [ ] Ask the internet provider for a **fixed IP** (the wifi lock depends on it).
 - [ ] Weekrapport: report e-mail address + Google review link (Google Business Profile → "Ask for reviews").
 - [ ] Dashboard: hourly rates per person (for the staff-cost figures).
-- [ ] Cron job at the host, every Monday ~07:00: `https://naniantwerp.be/staff/cron.php?key=<cron key>`.
+- [ ] Cron job at the host, every day ~11:00: `https://naniantwerp.be/staff/cron.php?key=<cron key>` (weekly report, daily stock mail, clean-up).
+- [ ] Voorraad: set the address for the daily stock mail in Admin → Voorraad (off until then).
 
 ## 3. Kitchen
 - [ ] Ticket printer (80 mm) as the Windows default printer on the kitchen PC.

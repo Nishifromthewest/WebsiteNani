@@ -13,7 +13,7 @@ minus the local-only files, zipped as `nani-site-upload.zip`.
 | Web root | `public_html/` = contents of `site/` |
 | Data folder | `nani-data/` **next to** `public_html/` (not inside it). The site uses it automatically when it exists and is writable; otherwise it falls back to `site/data` and `site/staff/data` (blocked by `.htaccess`) and the admin shows a warning |
 | Secrets (not in git) | `includes/smtp-config.php` (Brevo SMTP), `includes/mail-config.php` (who gets orders), `staff/includes/config.php` (setup code, cron key). Copy from the `*.example.php` files |
-| Cron | Mondays 07:00: `curl -s "https://naniantwerp.be/staff/cron.php?key=<cron_key>"` (weekly report + data retention) |
+| Cron | Daily 11:00: `curl -s "https://naniantwerp.be/staff/cron.php?key=<cron_key>"` (weekly report on Mondays, daily stock mail, data retention) |
 | Time zone | `Europe/Brussels` (set in code) |
 | HTTPS | Hostinger free SSL. Then uncomment the HTTPS redirect block at the top of `.htaccess` |
 
@@ -37,7 +37,7 @@ Do **not** upload `start-local.bat`, `dev-router.php` or `keukenscherm.bat` (the
    "Force HTTPS" block.
 8. Open `https://<domain>/staff/admin.php` → create the admin password with the setup code.
    The admin should **not** show the "data still inside the web root" warning. If it does, step 3 failed.
-9. hPanel → Advanced → Cron Jobs → weekly, Monday 07:00, the curl line from section 1.
+9. hPanel → Advanced → Cron Jobs → daily, 11:00, the curl line from section 1.
 10. Run the post-upload checks (section 3) and the QA checklist (`docs/QA_CHECKLIST.md`).
 
 ## 3. Post-upload checks (copy-paste)
