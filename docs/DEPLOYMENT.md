@@ -13,7 +13,7 @@ minus the local-only files, zipped as `nani-site-upload.zip`.
 | Web root | `public_html/` = contents of `site/` |
 | Data folder | `nani-data/` **next to** `public_html/` (not inside it). The site uses it automatically when it exists and is writable; otherwise it falls back to `site/data` and `site/staff/data` (blocked by `.htaccess`) and the admin shows a warning |
 | Secrets (not in git) | `includes/smtp-config.php` (Brevo SMTP), `includes/mail-config.php` (who gets orders), `staff/includes/config.php` (setup code, cron key). Copy from the `*.example.php` files |
-| Cron | Mondays 07:00: `curl -s "https://naniantwerp.be/staff/cron.php?key=<cron_key>"` (weekly report + data retention) |
+| Cron | Daily 11:00: `curl -s "https://naniantwerp.be/staff/cron.php?key=<cron_key>"` (weekly report on Mondays, daily stock mail, data retention) |
 | Time zone | `Europe/Brussels` (set in code) |
 | HTTPS | Hostinger free SSL. Then uncomment the HTTPS redirect block at the top of `.htaccess` |
 
@@ -37,7 +37,7 @@ Do **not** upload `start-local.bat`, `dev-router.php` or `keukenscherm.bat` (the
    "Force HTTPS" block.
 8. Open `https://<domain>/staff/admin.php` → create the admin password with the setup code.
    The admin should **not** show the "data still inside the web root" warning. If it does, step 3 failed.
-9. hPanel → Advanced → Cron Jobs → weekly, Monday 07:00, the curl line from section 1.
+9. hPanel → Advanced → Cron Jobs → daily, 11:00, the curl line from section 1.
 10. Run the post-upload checks (section 3) and the QA checklist (`docs/QA_CHECKLIST.md`).
 
 ## 3. Post-upload checks (copy-paste)
@@ -93,3 +93,23 @@ Git: every release is a commit on `main` in https://github.com/Nishifromthewest/
 4. After the transfer: send a test mail to and from the restaurant mailbox, place a test order.
 
 Not legal or tax advice. Hosting contracts and the domain transfer are purchases: Nish's call.
+
+## 7. TableFlow kitchen screen link (optional)
+
+Agreed with the TableFlow team on 5 Dec 2026. TableFlow runs on the kitchen PC behind the restaurant
+router, so it **pulls** web orders and **pushes** status back; nothing at the restaurant needs an open port.
+
+1. Copy `site/staff/includes/tableflow-config.example.php` to `tableflow-config.php` on the server and set
+   `pull_key` to 40+ random characters. Give the same key to TableFlow (as its integration secret).
+2. TableFlow calls, with header `Authorization: Bearer <pull_key>`:
+   - `GET /staff/api/tableflow-orders.php?since=<cursor>` → `{orders:[…], cursor}` (oldest first, max 50).
+     Each order: `{source:'web', externalId, createdAt, type, customer:{name (first name only)}, readyAt,
+     note, lines:[{itemId, name, qty, unitPrice (cents)}], total (cents), status}`.
+   - `POST /staff/api/tableflow-status.php` `{externalId, status: accepted|ready|done|cancelled}` (idempotent;
+     "done" sends the review mail once, like the website kitchen screen).
+3. Menu for TableFlow: `GET /staff/menu-export.php?key=<cron_key>`.
+4. Check: `curl -H "Authorization: Bearer <pull_key>" https://naniantwerp.be/staff/api/tableflow-orders.php`
+   returns JSON; without the header → 401; with `pull_key` empty → 404.
+
+The website kitchen screen keeps working next to TableFlow as the fallback. Phone, e-mail and address
+never leave the website (data minimisation).

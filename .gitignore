@@ -14,3 +14,4 @@ site/staff/data/*
 *.zip
 .DS_Store
 Thumbs.db
+site/staff/includes/tableflow-config.php
