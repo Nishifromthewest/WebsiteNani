@@ -1,0 +1,1267 @@
+{
+ "_note": "Copy of NANI_Project_Upload/06_Operations_TableFlow_import/nani-stock.json (Noren OS master, 8 Dec 2026), with last invoice price/date from nani-stock-sources.json. Supplier placeholder left empty. Ids shared with Noren OS: do not change them.",
+ "items": [
+  {
+   "id": "ebi-6l",
+   "name": "Ebi (gekookte garnaal) 30 st",
+   "unit": "tray",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 3,
+   "group": "Vis",
+   "last_price": 6.99,
+   "last_date": "2026-09-05"
+  },
+  {
+   "id": "ebi-nobashi",
+   "name": "Ebi nobashi (tempura garnaal)",
+   "unit": "tray",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 3,
+   "group": "Vis",
+   "last_price": 74.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "kanikama",
+   "name": "Kanikama 500 g",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 4,
+   "group": "Vis",
+   "last_price": 75.5,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "masago",
+   "name": "Masago oranje 500 g",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 2,
+   "group": "Vis",
+   "last_price": 6.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "spicy-zalm",
+   "name": "Spicy zalm",
+   "unit": "bak",
+   "supplier": "Greenseafood",
+   "min": 1,
+   "group": "Vis",
+   "last_price": 8.0,
+   "last_date": "2026-02-16"
+  },
+  {
+   "id": "tilapia",
+   "name": "Tilapia plakjes 160 g",
+   "unit": "tray",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 2,
+   "group": "Vis",
+   "last_price": 6.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "tobiko",
+   "name": "Tobiko rood 500 g",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Vis",
+   "last_price": 16.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "tonijn-saku",
+   "name": "Tonijn saku",
+   "unit": "kg",
+   "supplier": "Greenseafood",
+   "min": 1,
+   "group": "Vis",
+   "last_price": 34.95,
+   "last_date": "2026-03-31"
+  },
+  {
+   "id": "tonijnfilet",
+   "name": "Tonijnfilet AAA+",
+   "unit": "kg",
+   "supplier": "Greenseafood",
+   "min": 1,
+   "group": "Vis",
+   "last_price": 27.95,
+   "last_date": "2026-11-30"
+  },
+  {
+   "id": "unagi-heel",
+   "name": "Unagi kabayaki (hele paling)",
+   "unit": "stuk",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 2,
+   "group": "Vis",
+   "last_price": 10.75,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "unagi",
+   "name": "Unagi plakjes 160 g",
+   "unit": "tray",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 4,
+   "group": "Vis",
+   "last_price": 114.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "zalm",
+   "name": "Zalm (hele zalm 6/8 kg)",
+   "unit": "kg",
+   "supplier": "Greenseafood",
+   "min": 3,
+   "group": "Vis",
+   "last_price": 10.15,
+   "last_date": "2026-11-30"
+  },
+  {
+   "id": "inktvis",
+   "name": "Inktvis (ika)",
+   "unit": "kg",
+   "supplier": "",
+   "min": 0,
+   "group": "Vis"
+  },
+  {
+   "id": "scampi",
+   "name": "Scampi",
+   "unit": "kg",
+   "supplier": "",
+   "min": 0,
+   "group": "Vis"
+  },
+  {
+   "id": "softshell-crab",
+   "name": "Softshell crab",
+   "unit": "doos",
+   "supplier": "",
+   "min": 0,
+   "group": "Vis"
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado hass",
+   "unit": "kist",
+   "supplier": "Greenseafood",
+   "min": 1,
+   "group": "Groenten & fruit",
+   "last_price": 22.5,
+   "last_date": "2026-11-30"
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "unit": "stuk",
+   "supplier": "Greenseafood",
+   "min": 2,
+   "group": "Groenten & fruit",
+   "last_price": 2.25,
+   "last_date": "2025-12-30"
+  },
+  {
+   "id": "courgette",
+   "name": "Courgette",
+   "unit": "stuk",
+   "supplier": "Greenseafood",
+   "min": 3,
+   "group": "Groenten & fruit",
+   "last_price": 1.45,
+   "last_date": "2025-12-30"
+  },
+  {
+   "id": "eetbare-bloemen",
+   "name": "Eetbare bloemen",
+   "unit": "doos",
+   "supplier": "Sligro",
+   "min": 1,
+   "group": "Groenten & fruit",
+   "last_price": 5.6,
+   "last_date": "2026-06-27"
+  },
+  {
+   "id": "erwtenscheuten",
+   "name": "Erwtenscheuten",
+   "unit": "bak",
+   "supplier": "Sligro",
+   "min": 1,
+   "group": "Groenten & fruit",
+   "last_price": 3.2,
+   "last_date": "2026-06-27"
+  },
+  {
+   "id": "komkommer",
+   "name": "Komkommer",
+   "unit": "stuk",
+   "supplier": "Greenseafood",
+   "min": 6,
+   "group": "Groenten & fruit",
+   "last_price": 0.95,
+   "last_date": "2026-06-30"
+  },
+  {
+   "id": "koriander",
+   "name": "Koriander",
+   "unit": "bos",
+   "supplier": "Melant",
+   "min": 2,
+   "group": "Groenten & fruit",
+   "last_price": 1.49,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "pijpajuin",
+   "name": "Pijpajuin (lente-ui)",
+   "unit": "bos",
+   "supplier": "Greenseafood",
+   "min": 2,
+   "group": "Groenten & fruit",
+   "last_price": 1.15,
+   "last_date": "2025-12-30"
+  },
+  {
+   "id": "prinsessenbonen",
+   "name": "Prinsessenbonen 400 g",
+   "unit": "pak",
+   "supplier": "Colruyt",
+   "min": 1,
+   "group": "Groenten & fruit",
+   "last_price": 2.68,
+   "last_date": "2026-12-03"
+  },
+  {
+   "id": "sla-frisee",
+   "name": "Sla frisée",
+   "unit": "stuk",
+   "supplier": "Greenseafood",
+   "min": 2,
+   "group": "Groenten & fruit",
+   "last_price": 1.55,
+   "last_date": "2025-12-30"
+  },
+  {
+   "id": "sojascheuten",
+   "name": "Sojascheuten",
+   "unit": "zak",
+   "supplier": "Colruyt",
+   "min": 2,
+   "group": "Groenten & fruit",
+   "last_price": 1.02,
+   "last_date": "2026-12-03"
+  },
+  {
+   "id": "verse-gember",
+   "name": "Verse gember",
+   "unit": "kg",
+   "supplier": "Colruyt",
+   "min": 1,
+   "group": "Groenten & fruit",
+   "last_price": 4.53,
+   "last_date": "2026-12-03"
+  },
+  {
+   "id": "munt",
+   "name": "Verse munt",
+   "unit": "doos",
+   "supplier": "Colruyt",
+   "min": 1,
+   "group": "Groenten & fruit",
+   "last_price": 3.63,
+   "last_date": "2026-11-20"
+  },
+  {
+   "id": "citroen",
+   "name": "Citroen",
+   "unit": "stuk",
+   "supplier": "",
+   "min": 0,
+   "group": "Groenten & fruit"
+  },
+  {
+   "id": "limoen",
+   "name": "Limoen",
+   "unit": "stuk",
+   "supplier": "",
+   "min": 0,
+   "group": "Groenten & fruit"
+  },
+  {
+   "id": "mango",
+   "name": "Mango (rollen)",
+   "unit": "stuk",
+   "supplier": "",
+   "min": 0,
+   "group": "Groenten & fruit"
+  },
+  {
+   "id": "dimsum-hacao",
+   "name": "Dim sum ha cao 2 kg",
+   "unit": "zak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Diepvries & koel",
+   "last_price": 21.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "edamame",
+   "name": "Edamame 400 g",
+   "unit": "zak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 5,
+   "group": "Diepvries & koel",
+   "last_price": 32.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "gyoza-kip",
+   "name": "Gyoza kip 600 g",
+   "unit": "zak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 3,
+   "group": "Diepvries & koel",
+   "last_price": 47.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "karaage-kip",
+   "name": "Kip karaage 600 g (Ajinomoto)",
+   "unit": "zak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 4,
+   "group": "Diepvries & koel",
+   "last_price": 7.99,
+   "last_date": "2026-09-05"
+  },
+  {
+   "id": "mochi-matcha",
+   "name": "Mochi groene thee",
+   "unit": "doos",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Diepvries & koel",
+   "last_price": 45.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "mochi-mango",
+   "name": "Mochi mango",
+   "unit": "doos",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Diepvries & koel",
+   "last_price": 45.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "mochi-vanille",
+   "name": "Mochi vanille",
+   "unit": "doos",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Diepvries & koel",
+   "last_price": 45.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "tamago",
+   "name": "Tamago 600 g",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 2,
+   "group": "Diepvries & koel",
+   "last_price": 56.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "tofu",
+   "name": "Tofu stevig",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 4,
+   "group": "Diepvries & koel",
+   "last_price": 2.5,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "wakame",
+   "name": "Wakame salade 1 kg",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 2,
+   "group": "Diepvries & koel",
+   "last_price": 5.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "gyoza-groente",
+   "name": "Gyoza groente",
+   "unit": "zak",
+   "supplier": "",
+   "min": 0,
+   "group": "Diepvries & koel"
+  },
+  {
+   "id": "kipfilet",
+   "name": "Kipfilet (yakitori, teppanyaki)",
+   "unit": "kg",
+   "supplier": "",
+   "min": 0,
+   "group": "Diepvries & koel"
+  },
+  {
+   "id": "mini-loempia",
+   "name": "Mini loempia",
+   "unit": "doos",
+   "supplier": "",
+   "min": 0,
+   "group": "Diepvries & koel"
+  },
+  {
+   "id": "rundvlees",
+   "name": "Rundvlees (yakitori, gyuniku)",
+   "unit": "kg",
+   "supplier": "",
+   "min": 0,
+   "group": "Diepvries & koel"
+  },
+  {
+   "id": "currypasta",
+   "name": "Currypasta",
+   "unit": "pot",
+   "supplier": "Melant",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 6.95,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "frituurolie",
+   "name": "Frituurolie 25 l",
+   "unit": "bidon",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 55.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "gember",
+   "name": "Gember roze 1 kg",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 3,
+   "group": "Droog & sauzen",
+   "last_price": 21.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "gochujang",
+   "name": "Gochujang",
+   "unit": "pot",
+   "supplier": "Colruyt",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 2.6,
+   "last_date": "2026-12-03"
+  },
+  {
+   "id": "kanpyo",
+   "name": "Kanpyo 1 kg",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 6.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "konbu",
+   "name": "Konbu 1 kg",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 13.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "kroepoek",
+   "name": "Kroepoek 2 kg",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 6.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "mayonaise",
+   "name": "Mayonaise 10 l",
+   "unit": "emmer",
+   "supplier": "Foodasia",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 30.99,
+   "last_date": "2026-10-06"
+  },
+  {
+   "id": "rijsthulp",
+   "name": "Miola kookhulp rijst",
+   "unit": "fles",
+   "supplier": "Foodasia",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 35.0,
+   "last_date": "2026-10-06"
+  },
+  {
+   "id": "miso",
+   "name": "Misopasta shiro",
+   "unit": "pot",
+   "supplier": "Foodasia",
+   "min": 2,
+   "group": "Droog & sauzen",
+   "last_price": 3.99,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "nori-half",
+   "name": "Nori half vel (100 st)",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 2,
+   "group": "Droog & sauzen",
+   "last_price": 64.99,
+   "last_date": "2026-09-05"
+  },
+  {
+   "id": "nori-vol",
+   "name": "Nori vol vel (50 st)",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 3,
+   "group": "Droog & sauzen",
+   "last_price": 63.99,
+   "last_date": "2026-09-05"
+  },
+  {
+   "id": "panko",
+   "name": "Panko 10 kg",
+   "unit": "zak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 28.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "sesam",
+   "name": "Sesamzaad",
+   "unit": "zak",
+   "supplier": "Melant",
+   "min": 2,
+   "group": "Droog & sauzen",
+   "last_price": 6.49,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "sojasaus",
+   "name": "Sojasaus Kikkoman 20 l",
+   "unit": "bidon",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 44.99,
+   "last_date": "2026-09-05"
+  },
+  {
+   "id": "sushiazijn",
+   "name": "Sushiazijn Mizkan 20 l",
+   "unit": "bidon",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 26.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "sushirijst",
+   "name": "Sushirijst pandan 20 kg",
+   "unit": "zak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 2,
+   "group": "Droog & sauzen",
+   "last_price": 44.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "sweet-chili",
+   "name": "Sweet chilisaus 5,5 kg",
+   "unit": "fles",
+   "supplier": "Foodasia",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 16.87,
+   "last_date": "2025-12-15"
+  },
+  {
+   "id": "takuan",
+   "name": "Takuan 1 kg",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 2.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "tempurabeslag",
+   "name": "Tempurabeslag 20 kg",
+   "unit": "zak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 34.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "teriyaki",
+   "name": "Teriyakisaus 3 l",
+   "unit": "fles",
+   "supplier": "Foodasia",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 22.99,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "unagisaus",
+   "name": "Unagisaus 3 l",
+   "unit": "fles",
+   "supplier": "Foodasia",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 22.99,
+   "last_date": "2026-10-06"
+  },
+  {
+   "id": "yakiniku-saus",
+   "name": "Yakinikusaus 2 kg",
+   "unit": "fles",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Droog & sauzen",
+   "last_price": 19.99,
+   "last_date": "2026-09-05"
+  },
+  {
+   "id": "zonnebloemolie",
+   "name": "Zonnebloemolie 1 l",
+   "unit": "fles",
+   "supplier": "Colruyt",
+   "min": 2,
+   "group": "Droog & sauzen",
+   "last_price": 2.21,
+   "last_date": "2026-12-03"
+  },
+  {
+   "id": "japanse-mayo",
+   "name": "Japanse mayonaise (Kewpie)",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Droog & sauzen"
+  },
+  {
+   "id": "rijstnoedels",
+   "name": "Rijstnoedels (soep)",
+   "unit": "pak",
+   "supplier": "",
+   "min": 0,
+   "group": "Droog & sauzen"
+  },
+  {
+   "id": "sojapapier",
+   "name": "Sojapapier (Empress-rollen)",
+   "unit": "pak",
+   "supplier": "",
+   "min": 0,
+   "group": "Droog & sauzen"
+  },
+  {
+   "id": "sriracha",
+   "name": "Sriracha",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Droog & sauzen"
+  },
+  {
+   "id": "wasabi",
+   "name": "Wasabi",
+   "unit": "tube",
+   "supplier": "",
+   "min": 0,
+   "group": "Droog & sauzen"
+  },
+  {
+   "id": "asahi",
+   "name": "Asahi 24 x 33 cl",
+   "unit": "bak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 2,
+   "group": "Drank",
+   "last_price": 28.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "chardonnay-keuken",
+   "name": "Chardonnay Tocornal (wit)",
+   "unit": "fles",
+   "supplier": "Colruyt",
+   "min": 2,
+   "group": "Drank",
+   "last_price": 2.88,
+   "last_date": "2026-12-03"
+  },
+  {
+   "id": "ginger-ale",
+   "name": "Fever-Tree ginger ale 20 cl",
+   "unit": "bak",
+   "supplier": "Sligro",
+   "min": 1,
+   "group": "Drank",
+   "last_price": 5.2,
+   "last_date": "2026-06-27"
+  },
+  {
+   "id": "jasmijnthee",
+   "name": "Jasmijnthee (jasmine pearl 50 g)",
+   "unit": "pak",
+   "supplier": "biochi (The Way of Tea)",
+   "min": 1,
+   "group": "Drank",
+   "last_price": 17.74,
+   "last_date": "2026-10-29"
+  },
+  {
+   "id": "kokoswater",
+   "name": "Kokoswater",
+   "unit": "fles",
+   "supplier": "Melant",
+   "min": 4,
+   "group": "Drank",
+   "last_price": 1.99,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "sake-shochikubai",
+   "name": "Sake Sho Chiku Bai 75 cl",
+   "unit": "fles",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 3,
+   "group": "Drank",
+   "last_price": 7.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "umeshu",
+   "name": "Umeshu Choya",
+   "unit": "fles",
+   "supplier": "Foodasia",
+   "min": 2,
+   "group": "Drank",
+   "last_price": 52.0,
+   "last_date": "2026-10-06"
+  },
+  {
+   "id": "water-bruis",
+   "name": "Water bruis 50 cl (Dalphin)",
+   "unit": "bak",
+   "supplier": "Sligro",
+   "min": 2,
+   "group": "Drank",
+   "last_price": 2.69,
+   "last_date": "2026-06-27"
+  },
+  {
+   "id": "water-still",
+   "name": "Water plat (Chaudfontaine)",
+   "unit": "bak",
+   "supplier": "Melant",
+   "min": 2,
+   "group": "Drank",
+   "last_price": 14.99,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "amaretto",
+   "name": "Amaretto",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "apatsagi-tricollis-rood",
+   "name": "Apátsági Tricollis rood",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "apatsagi-tricollis-wit",
+   "name": "Apátsági Tricollis wit",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "bitter-lemon",
+   "name": "Bitter lemon",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "campari",
+   "name": "Campari",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "cava-rambla",
+   "name": "Cava Rambla",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "cola",
+   "name": "Cola",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "cola-zero",
+   "name": "Cola zero",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "creme-de-cassis",
+   "name": "Crème de cassis",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "duvel",
+   "name": "Duvel",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "fanta",
+   "name": "Fanta",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "fentimans-classic-tonic",
+   "name": "Fentimans classic tonic",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "fentimans-rose-lemonade",
+   "name": "Fentimans rose lemonade",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "fever-tree-mediterranean-tonic",
+   "name": "Fever-Tree Mediterranean tonic",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "framboos-en-rabarber-tonic",
+   "name": "Framboos & rabarber tonic",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "gin-bombay",
+   "name": "Gin Bombay",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "gin-hendricks",
+   "name": "Gin Hendrick's",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "gin-marula",
+   "name": "Gin Marula",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "ginger-ale-schweppes",
+   "name": "Ginger ale",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "guavesap",
+   "name": "Guavesap",
+   "unit": "pak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "hoegaarden",
+   "name": "Hoegaarden",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "huiswijn-rood",
+   "name": "Huiswijn rood",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "huiswijn-rose",
+   "name": "Huiswijn rosé",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "huiswijn-wit",
+   "name": "Huiswijn wit",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "kirin",
+   "name": "Kirin",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "koffiebonen",
+   "name": "Koffiebonen",
+   "unit": "zak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "lipton-ice-tea",
+   "name": "Lipton ice tea",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "lunatico-rood",
+   "name": "Lunatico (rood)",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "lycheewijn",
+   "name": "Lycheewijn",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "mangosap",
+   "name": "Mangosap",
+   "unit": "pak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "martini-bianco",
+   "name": "Martini bianco",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "martini-rosso",
+   "name": "Martini rosso",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "unit": "pak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "premium-rozentonic",
+   "name": "Premium rozentonic",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "prosecco-bella-modella",
+   "name": "Prosecco Bella Modella",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "passaros-wit",
+   "name": "Pássaros (wit)",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "sprite",
+   "name": "Sprite",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "thomas-henry-mystic-mango",
+   "name": "Thomas Henry mystic mango",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "vedett",
+   "name": "Vedett",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "water-bruis-25-cl",
+   "name": "Water bruis 25 cl",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "water-plat-25-cl",
+   "name": "Water plat 25 cl",
+   "unit": "bak",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "whisky-jack-daniels",
+   "name": "Whisky Jack Daniel's",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "whisky-jameson",
+   "name": "Whisky Jameson",
+   "unit": "fles",
+   "supplier": "",
+   "min": 0,
+   "group": "Drank"
+  },
+  {
+   "id": "bamboespiesen",
+   "name": "Bamboespiesen (yakitori)",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 2,
+   "group": "Verpakking",
+   "last_price": 2.5,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "baran",
+   "name": "Baran (sushigras)",
+   "unit": "pak",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Verpakking",
+   "last_price": 4.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "eetstokjes",
+   "name": "Eetstokjes wit",
+   "unit": "doos",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Verpakking",
+   "last_price": 54.99,
+   "last_date": "2026-09-05"
+  },
+  {
+   "id": "kassarol",
+   "name": "Kassarol 57 mm",
+   "unit": "rol",
+   "supplier": "Melant",
+   "min": 5,
+   "group": "Verpakking",
+   "last_price": 2.99,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "keukenrol",
+   "name": "Keukenrol",
+   "unit": "rol",
+   "supplier": "Foodasia",
+   "min": 4,
+   "group": "Verpakking",
+   "last_price": 14.99,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "servetten",
+   "name": "Servetten bordeaux 40 x 40",
+   "unit": "doos",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Verpakking",
+   "last_price": 65.99,
+   "last_date": "2026-09-05"
+  },
+  {
+   "id": "soepbak",
+   "name": "Soepbak 500 cc + deksel",
+   "unit": "doos",
+   "supplier": "BS Import (sushibelgium)",
+   "min": 1,
+   "group": "Verpakking",
+   "last_price": 69.99,
+   "last_date": "2026-11-06"
+  },
+  {
+   "id": "afhaalbak",
+   "name": "Sushi-afhaalbak met deksel",
+   "unit": "doos",
+   "supplier": "Melant",
+   "min": 1,
+   "group": "Verpakking",
+   "last_price": 64.95,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "folie",
+   "name": "Vershoudfolie 30 cm",
+   "unit": "rol",
+   "supplier": "Foodasia",
+   "min": 1,
+   "group": "Verpakking",
+   "last_price": 15.37,
+   "last_date": "2026-10-23"
+  },
+  {
+   "id": "afhaalzakken",
+   "name": "Afhaalzakken",
+   "unit": "pak",
+   "supplier": "",
+   "min": 0,
+   "group": "Verpakking"
+  },
+  {
+   "id": "allesreiniger",
+   "name": "Allesreiniger",
+   "unit": "fles",
+   "supplier": "Colruyt",
+   "min": 2,
+   "group": "Onderhoud",
+   "last_price": 1.79,
+   "last_date": "2026-12-03"
+  },
+  {
+   "id": "vuilniszakken",
+   "name": "Vuilniszakken 100 l",
+   "unit": "rol",
+   "supplier": "Colruyt",
+   "min": 2,
+   "group": "Onderhoud",
+   "last_price": 0.98,
+   "last_date": "2026-11-25"
+  }
+ ]
+}

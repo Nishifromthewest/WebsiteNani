@@ -47,6 +47,8 @@ function stock_merge_master(array $d)
     foreach (stock_master() as $m) {
         $row = ['id' => (string)$m['id'], 'name' => (string)$m['name'], 'unit' => (string)($m['unit'] ?? ''), 'supplier' => (string)($m['supplier'] ?? ''),
                 'min' => (string)($m['min'] ?? ''), 'group' => (string)($m['group'] ?? '')];
+        if ($row['supplier'] === 'Leverancier invullen') $row['supplier'] = '';
+        if (isset($m['last_price'])) { $row['last_price'] = (float)$m['last_price']; $row['last_date'] = (string)($m['last_date'] ?? ''); }
         $k = $byId[$row['id']] ?? $byName[mb_strtolower(trim($row['name']))] ?? null;
         if ($k === null) { $d['items'][] = $row + ['status' => 'ok']; $added++; }
         else { $before = $d['items'][$k]; $d['items'][$k] = array_merge($before, $row); if ($d['items'][$k] != $before) $updated++; }
@@ -142,7 +144,7 @@ function stock_staff_page()
     foreach ($by as $sup => $items) {
         echo '<section class="card stock-card"><h2 class="h2">' . e($sup) . '</h2><ul class="shifts stock">';
         foreach ($items as $it) {
-            echo '<li class="st-row st-' . e($it['status']) . '"><div><strong>' . e($it['name']) . '</strong><span>' . ($it['status'] !== 'ok' ? e(STOCK_ST[$it['status']] . ($it['qty'] ? ' · ' . $it['qty'] : '') . ' · ' . user_name($it['marked_by'] ?? '') . ' ' . nl_short($it['marked_at'] ?? date('c'))) : e($it['unit'])) . '</span></div>'
+            echo '<li class="st-row st-' . e($it['status']) . '"><div><strong>' . e($it['name']) . '</strong><span>' . ($it['status'] !== 'ok' ? e(STOCK_ST[$it['status']] . ($it['qty'] ? ' · ' . $it['qty'] : '') . ' · ' . user_name($it['marked_by'] ?? '') . ' ' . nl_short($it['marked_at'] ?? date('c'))) : e($it['unit'] . ((float)($it['min'] ?? 0) > 0 ? ' · bestellen onder ' . $it['min'] . ' ' . $it['unit'] : ''))) . '</span></div>'
                . '<form method="post" class="row-actions" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="stock_mark"><input type="hidden" name="item" value="' . e($it['id']) . '">'
                . '<input class="in in-sm qty" name="qty" placeholder="hoeveel?" maxlength="60" aria-label="Hoeveel nodig">'
                . '<button class="btn btn-sm ' . ($it['status'] === 'low' ? 'btn-brass' : 'btn-line') . '" name="status" value="low">Bijna op</button>'
@@ -169,7 +171,7 @@ function stock_admin_page()
         $msg = 'Hallo' . ($sup ? ' ' . $sup : '') . ",\n\nGraag het volgende voor NANI, Gentplaats 3, Antwerpen:\n" . implode("\n", $lines) . "\n\nKunnen jullie de levering bevestigen? Dank je,\nNANI";
         $phone = $sups[$sup]['phone'] ?? '';
         echo '<section class="card"><h2 class="h2">' . e($sup ?: 'Nog geen leverancier gekozen') . '</h2><ul class="log">';
-        foreach ($items as $it) echo '<li><span class="t">' . e(STOCK_ST[$it['status']]) . '</span><span>' . e($it['name'] . ($it['qty'] ? ' · ' . $it['qty'] : '') . ' · ' . user_name($it['marked_by'] ?? '')) . '</span></li>';
+        foreach ($items as $it) echo '<li><span class="t">' . e(STOCK_ST[$it['status']]) . '</span><span>' . e($it['name'] . ($it['qty'] ? ' · ' . $it['qty'] : '') . (isset($it['last_price']) ? ' · laatst €' . number_format($it['last_price'], 2, ',', '') . ' excl. btw' . (!empty($it['last_date']) ? ' (' . date('d/m', strtotime($it['last_date'])) . ')' : '') : '') . ' · ' . user_name($it['marked_by'] ?? '')) . '</span></li>';
         echo '</ul><label class="lbl" for="m_' . md5($sup) . '">Bericht (pas aan voor je verstuurt)</label><textarea class="in" id="m_' . md5($sup) . '" rows="7">' . e($msg) . '</textarea><div class="row-actions">';
         if ($phone) echo '<a class="btn btn-brass btn-sm" target="_blank" rel="noopener" href="https://wa.me/' . e($phone) . '?text=' . rawurlencode($msg) . '">Open in WhatsApp</a>';
         else echo '<span class="small quiet">Voeg hieronder een gsm-nummer toe voor deze leverancier om meteen WhatsApp te openen.</span>';
