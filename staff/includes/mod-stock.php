@@ -11,15 +11,48 @@ const STOCK_SEED = [
     ['Sake', 'fles'], ['Asahi', 'bak'], ['Kirin', 'bak'], ['Matcha', 'pak'],
 ];
 
+/**
+ * Master stock list shared with Noren OS / TableFlow (one list for both systems):
+ * staff/includes/stock-master.json = copy of NANI_Project_Upload/06_Operations_TableFlow_import/nani-stock.json,
+ * [{id, name, unit, supplier, min, group?}]. Ids are shared, so both systems count the same products.
+ */
+const STOCK_MASTER = __DIR__ . '/stock-master.json';
+function stock_master()
+{
+    $m = is_file(STOCK_MASTER) ? json_decode((string)file_get_contents(STOCK_MASTER), true) : null;
+    if (isset($m['items'])) $m = $m['items'];
+    return is_array($m) ? array_values(array_filter($m, fn($x) => !empty($x['id']) && !empty($x['name']))) : [];
+}
+
 function stock_data()
 {
     $d = sd_read('stock.json', []);
     if (!$d) {
         $d = ['suppliers' => [], 'items' => []];
-        foreach (STOCK_SEED as [$n, $u]) $d['items'][] = ['id' => sd_id('p'), 'name' => $n, 'unit' => $u, 'supplier' => '', 'status' => 'ok'];
+        if (stock_master()) $d = stock_merge_master($d)[0];
+        else foreach (STOCK_SEED as [$n, $u]) $d['items'][] = ['id' => sd_id('p'), 'name' => $n, 'unit' => $u, 'supplier' => '', 'status' => 'ok'];
         sd_update('stock.json', fn($x) => $x ?: $d);
     }
     return $d;
+}
+
+/** Merge the master list into the stock data: match on id (or same name), add new, update name/unit/supplier/min/group.
+ *  The "bijna op / op" status and notes are never touched. Products not in the master stay. Returns [$d, added, updated]. */
+function stock_merge_master(array $d)
+{
+    $added = 0; $updated = 0;
+    $byId = []; $byName = [];
+    foreach ($d['items'] as $k => $it) { $byId[$it['id']] = $k; $byName[mb_strtolower(trim($it['name']))] = $k; }
+    $have = array_column($d['suppliers'], 'name');
+    foreach (stock_master() as $m) {
+        $row = ['id' => (string)$m['id'], 'name' => (string)$m['name'], 'unit' => (string)($m['unit'] ?? ''), 'supplier' => (string)($m['supplier'] ?? ''),
+                'min' => (string)($m['min'] ?? ''), 'group' => (string)($m['group'] ?? '')];
+        $k = $byId[$row['id']] ?? $byName[mb_strtolower(trim($row['name']))] ?? null;
+        if ($k === null) { $d['items'][] = $row + ['status' => 'ok']; $added++; }
+        else { $before = $d['items'][$k]; $d['items'][$k] = array_merge($before, $row); if ($d['items'][$k] != $before) $updated++; }
+        if ($row['supplier'] !== '' && !in_array($row['supplier'], $have, true)) { $d['suppliers'][] = ['name' => $row['supplier'], 'phone' => '']; $have[] = $row['supplier']; }
+    }
+    return [$d, $added, $updated];
 }
 function stock_update(callable $fn) { stock_data(); return sd_update('stock.json', $fn); }
 const STOCK_ST = ['ok' => 'Genoeg', 'low' => 'Bijna op', 'out' => 'Op'];
@@ -46,6 +79,11 @@ function stock_handle($act, $isAdmin)
         sd_update('settings.json', function ($x) use ($mail, $time) { $x['stock_email'] = $mail; $x['stock_time'] = $time; return $x; });
         flash($mail === '' ? 'Dagelijkse voorraadmail staat uit.' : 'Dagelijkse voorraadmail gaat elke dag om ' . $time . ' naar ' . $mail . ' (alleen als er iets bijna op of op is).');
         return true;
+    }
+    if ($act === 'stock_import') {
+        if (!stock_master()) { flash('Geen stocklijst gevonden (staff/includes/stock-master.json).', 'err'); return true; }
+        $res = [0, 0]; stock_update(function ($d) use (&$res) { [$d, $a, $u] = stock_merge_master($d); $res = [$a, $u]; return $d; });
+        flash('Stocklijst geladen: ' . $res[0] . ' nieuwe producten, ' . $res[1] . ' bijgewerkt. Wat al op “bijna op” of “op” stond, blijft zo.'); return true;
     }
     if ($act === 'stock_mail_test') { $r = stock_mail_send(true); flash('Voorraadmail: ' . rtrim($r, '.') . '.', str_starts_with($r, 'verstuurd') ? 'ok' : 'err'); return true; }
     if ($act === 'stock_item') {
@@ -97,9 +135,12 @@ function stock_staff_page()
 {
     $d = stock_data(); $url = self_url('index.php', 'voorraad');
     echo '<h1 class="h">Voorraad</h1><p class="quiet">Zie je iets opraken? Zet het op <strong>bijna op</strong> of <strong>op</strong>. De zaakvoerder bestelt het.</p>';
-    $by = []; foreach ($d['items'] as $it) $by[$it['supplier'] ?: 'Overig'][] = $it; ksort($by);
+    $useGroup = (bool)array_filter($d['items'], fn($x) => !empty($x['group']));
+    $by = []; foreach ($d['items'] as $it) $by[($useGroup ? ($it['group'] ?? '') : $it['supplier']) ?: 'Overig'][] = $it; ksort($by);
+    if (count($d['items']) > 25) echo '<label class="lbl" for="stq">Zoek product</label><input class="in" id="stq" type="search" placeholder="bv. zalm, nori, Asahi" autocomplete="off" style="margin-bottom:14px">'
+        . '<script>document.getElementById("stq").addEventListener("input",function(){var q=this.value.trim().toLowerCase();document.querySelectorAll(".stock .st-row").forEach(function(r){r.hidden=q&&r.textContent.toLowerCase().indexOf(q)<0;});document.querySelectorAll(".stock-card").forEach(function(c){c.hidden=!c.querySelector(".st-row:not([hidden])");});});</script>';
     foreach ($by as $sup => $items) {
-        echo '<section class="card"><h2 class="h2">' . e($sup) . '</h2><ul class="shifts stock">';
+        echo '<section class="card stock-card"><h2 class="h2">' . e($sup) . '</h2><ul class="shifts stock">';
         foreach ($items as $it) {
             echo '<li class="st-row st-' . e($it['status']) . '"><div><strong>' . e($it['name']) . '</strong><span>' . ($it['status'] !== 'ok' ? e(STOCK_ST[$it['status']] . ($it['qty'] ? ' · ' . $it['qty'] : '') . ' · ' . user_name($it['marked_by'] ?? '') . ' ' . nl_short($it['marked_at'] ?? date('c'))) : e($it['unit'])) . '</span></div>'
                . '<form method="post" class="row-actions" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="stock_mark"><input type="hidden" name="item" value="' . e($it['id']) . '">'
@@ -118,6 +159,8 @@ function stock_admin_page()
     $sups = []; foreach ($d['suppliers'] as $s) $sups[$s['name']] = $s;
     echo '<h1 class="h">Voorraad &amp; bestellen</h1>';
     echo stock_mail_card();
+    if ($nm = count(stock_master())) echo '<section class="card"><h2 class="h2">Gedeelde stocklijst</h2><p class="quiet">' . $nm . ' producten in de stocklijst die ook Noren OS gebruikt (opgemaakt uit de leveranciersfacturen). Nieuwe producten worden toegevoegd, bestaande bijgewerkt; wat op “bijna op” of “op” staat, blijft staan.</p>'
+        . '<form method="post" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="stock_import"><button class="btn btn-line btn-sm">Productlijst bijwerken</button></form></section>';
     $need = array_filter($d['items'], fn($x) => $x['status'] !== 'ok');
     $by = []; foreach ($need as $it) $by[$it['supplier']][] = $it;
     if (!$by) echo '<section class="card"><p class="quiet">Niets aangeduid als bijna op of op.</p></section>';
