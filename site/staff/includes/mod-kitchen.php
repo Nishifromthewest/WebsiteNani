@@ -99,12 +99,30 @@ function kitchen_staff_page()
 }
 
 /* ------------------------------------------------------------- admin: history + daily totals */
+/** Orderable dishes (online, not hidden) whose allergens nobody has checked yet. */
+function ordering_unchecked_dishes()
+{
+    return array_values(array_filter(menu_items(), fn($i) => (!isset($i['online']) || $i['online']) && !in_array($i['id'], ORDER_HIDDEN_ITEMS, true) && empty($i['allergens_checked'])));
+}
+/** Admin → Bestellingen: switch online ordering on/off for the live site. */
+function ordering_switch_card()
+{
+    $st = settings(); $on = !empty($st['online_ordering']); $todo = ordering_unchecked_dishes();
+    echo '<section class="card"><h2 class="h2">Online bestellen</h2>';
+    if (order_test_host()) echo '<p class="small quiet">Dit is een testversie: hier staat online bestellen altijd aan, ook buiten de openingsuren. De knop hieronder geldt voor naniantwerp.be.</p>';
+    echo '<p>Op naniantwerp.be: ' . ($on ? '<span class="status st-ok">aan</span>' : '<span class="status st-nee">uit</span>') . '</p>';
+    if ($todo && !$on) echo '<p class="small quiet">Kan pas aan als de allergenen van elk gerecht zijn nagekeken (wettelijk verplicht voor verkoop op afstand). Nog ' . count($todo) . ' te doen in <a href="' . e(self_url('admin.php', 'menu')) . '">Menu</a>.</p>';
+    echo '<form method="post" action="' . e(self_url('admin.php', 'bestellingen')) . '">' . csrf_field() . '<input type="hidden" name="act" value="ordering"><input type="hidden" name="on" value="' . ($on ? '' : '1') . '">'
+       . '<button class="btn ' . ($on ? 'btn-line' : 'btn-brass') . ' btn-sm"' . ($todo && !$on ? ' disabled' : '') . '>' . ($on ? 'Zet online bestellen uit' : 'Zet online bestellen aan') . '</button></form></section>';
+}
+
 function kitchen_admin_page()
 {
     $from = $_GET['from'] ?? date('Y-m-d', strtotime('-13 days')); $to = $_GET['to'] ?? date('Y-m-d');
     if (!valid_date($from)) $from = date('Y-m-d', strtotime('-13 days')); if (!valid_date($to)) $to = date('Y-m-d');
     $list = array_filter(orders_all(), fn($o) => substr($o['datetime'], 0, 10) >= $from && substr($o['datetime'], 0, 10) <= $to);
     echo '<h1 class="h">Bestellingen</h1><p class="quiet">Alle online bestellingen. De keuken volgt ze live via <strong>Keuken</strong> in het personeelsplatform. Geannuleerde bestellingen tellen niet mee.</p>';
+    ordering_switch_card();
     if (empty(ORDER['kitchen_screen'])) echo '<p class="flash flash-warn">Het keukenscherm staat uit in includes/order-config.php (kitchen_screen): nieuwe bestellingen worden dan niet bewaard.</p>';
     echo '<form method="get" class="filters" action="' . e(self_url('admin.php')) . '"><input type="hidden" name="p" value="bestellingen"><label><span class="lbl">Van</span><input class="in" type="date" name="from" value="' . e($from) . '"></label><label><span class="lbl">Tot en met</span><input class="in" type="date" name="to" value="' . e($to) . '"></label><button class="btn btn-line btn-sm">Toon</button></form>';
     $days = [];

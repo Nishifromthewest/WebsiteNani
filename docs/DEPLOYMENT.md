@@ -147,3 +147,10 @@ One-time setup per website (do the test site first):
 If the repo is made private later: hPanel Git shows an SSH key → add it in GitHub → Settings → Deploy keys
 (read-only), and change the repository address to `git@github.com:Nishifromthewest/WebsiteNani.git`.
 Undo: delete the repository in hPanel → Git and upload the zip as before.
+
+## 10. Online ordering on/off
+
+- **Test site** (any address other than naniantwerp.be): ordering is always on, at any hour, so the whole flow
+  can be tried. Orders land in Staff → Keuken and Admin → Bestellingen. Mails only go out once Brevo is set up.
+- **naniantwerp.be**: Admin → Bestellingen → "Online bestellen". The switch only turns on once every orderable
+  dish has checked allergens in Admin → Menu (EU 1169/2011, food sold at a distance). Switching off is instant.
