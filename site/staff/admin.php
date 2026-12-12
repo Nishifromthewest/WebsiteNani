@@ -27,7 +27,7 @@ if (!admin_ready()) {
         $setupCode = strtoupper(trim((string)STAFF['setup_code']));
         if (login_blocked($key)) $err = 'Te veel foute pogingen. Probeer over 15 minuten opnieuw.';
         elseif (strlen($setupCode) < 8 || strpos($setupCode, 'CHANGE-ME') !== false) $err = 'Kies eerst een eigen installatiecode (min. 8 tekens) in staff/includes/config.php. De voorbeeldcode werkt niet.';
-        elseif (!hash_equals($setupCode, strtoupper(trim((string)($_POST['code'] ?? ''))))) { login_failed($key); $err = 'De installatiecode klopt niet. Je vindt ze in staff/includes/config.php.'; }
+        elseif (!hash_equals($setupCode, strtoupper(trim((string)($_POST['code'] ?? ''))))) { login_failed($key); $err = 'De installatiecode klopt niet. Je vindt ze in staff/includes/config.php, of als dat bestand er niet is in nani-data/staff/secrets.json.'; }
         elseif (strlen($pw) < 10) $err = 'Kies een wachtwoord van minstens 10 tekens.';
         elseif ($pw !== ($_POST['again'] ?? '')) $err = 'De twee wachtwoorden zijn niet gelijk.';
         else { set_password('admin', $pw); session_regenerate_id(true); $_SESSION['uid'] = 'admin'; $_SESSION['since'] = time(); flash('Admin ingesteld. Geef nu iedereen een wachtwoord bij Personeel, en zet het wifi-slot aan bij Wifi & instellingen.'); go(self_url('admin.php', 'personeel')); }
@@ -453,7 +453,7 @@ if ($p === 'rapport') {
        . '<p class="small quiet">Automatisch versturen: zet bij je webhost een cron job op maandag 07:00 naar <span class="mono">' . e(site_host() . BASE . '/staff/cron.php?key=…') . '</span> (de sleutel staat in staff/includes/config.php). Zonder cron job gaat het rapport mee met het eerste bezoek aan het personeelsplatform vanaf maandag 07:00.</p>';
     $log = array_reverse($st['report_log'] ?? []);
     if ($log) { echo '<ul class="log">'; foreach (array_slice($log, 0, 6) as $l) echo '<li><span class="t">' . e(nl_short($l['at']) . ' ' . hhmm($l['at'])) . '</span><span>week van ' . e(nl_short($l['week'])) . ($l['test'] ? ' · test' : '') . '</span>' . ($l['ok'] ? '<span class="status st-ok">verstuurd</span>' : '<span class="status st-nee">mislukt</span>') . '</li>'; echo '</ul>'; }
-    require_once dirname(__DIR__) . '/includes/mail-config.php';
+    require_once dirname(__DIR__) . '/includes/order-lib.php'; mail_config_load();
     $chk = [
         ['PHP-extensie curl', function_exists('curl_init'), 'Lokaal: start de site met start-local.bat (zet curl aan). Op de hosting: vraag de host om curl.'],
         ['PHP-extensie openssl', extension_loaded('openssl'), 'Nodig voor https. Lokaal: start-local.bat zet dit aan.'],
