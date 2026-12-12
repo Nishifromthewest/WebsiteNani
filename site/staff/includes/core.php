@@ -10,11 +10,28 @@
  *   users.json, shifts.json, requests.json, notes.json, settings.json, attempts.json
  */
 require_once dirname(__DIR__, 2) . '/includes/site.php';   // timezone, e(), BRAND, mon(), icon()
-if (!is_file(__DIR__ . '/config.php')) {
-    http_response_code(503); header('Content-Type: text/html; charset=utf-8');
-    exit('<!doctype html><meta name="viewport" content="width=device-width"><body style="font-family:sans-serif;max-width:34rem;margin:3rem auto;padding:0 1rem;line-height:1.5"><h1>Personeelsplatform nog niet ingesteld</h1><p>Het bestand <code>staff/includes/config.php</code> ontbreekt op de server. Upload het opnieuw via Hostinger → File Manager (het staat in nani-site-upload.zip). Wachtwoorden en gegevens in <code>nani-data</code> blijven bewaard.</p></body>');
+require_once dirname(__DIR__, 2) . '/includes/paths.php';
+// staff/includes/config.php (git-ignored) wins when it exists. Without it (e.g. a fresh Git deploy) the
+// platform runs on safe defaults, with its two secrets generated once into nani-data/staff/secrets.json.
+if (is_file(__DIR__ . '/config.php')) require_once __DIR__ . '/config.php';
+else define('STAFF', staff_default_config());
+
+function staff_default_config()
+{
+    $f = NANI_STAFF_DATA . '/secrets.json';
+    $sec = json_decode((string)@file_get_contents($f), true) ?: [];
+    if (empty($sec['setup_code']) || empty($sec['cron_key'])) {
+        $sec += ['setup_code' => strtoupper(bin2hex(random_bytes(4))), 'cron_key' => bin2hex(random_bytes(16))];
+        if (!is_dir(NANI_STAFF_DATA)) @mkdir(NANI_STAFF_DATA, 0750, true);
+        @file_put_contents($f, json_encode($sec, JSON_PRETTY_PRINT) . "\n", LOCK_EX); @chmod($f, 0640);
+    }
+    return [
+        'setup_code' => $sec['setup_code'], 'cron_key' => $sec['cron_key'],
+        'seed_users' => ['olivier' => 'Olivier', 'nicole' => 'Nicole', 'hajar' => 'Hajar', 'mie' => 'Mie'],
+        'areas' => ['zaal' => 'Zaal', 'keuken' => 'Keuken', 'bar' => 'Bar', 'isshin' => 'ISSHIN'],
+        'trust_proxy_header' => false, 'session_hours' => 12, 'release_hours' => 24, 'max_shift_hours' => 14,
+    ];
 }
-require_once __DIR__ . '/config.php';
 
 require_once dirname(__DIR__, 2) . '/includes/paths.php';
 const STAFF_DATA = NANI_STAFF_DATA;
