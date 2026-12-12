@@ -453,7 +453,7 @@ if ($p === 'rapport') {
        . '<p class="small quiet">Automatisch versturen: zet bij je webhost een cron job op maandag 07:00 naar <span class="mono">' . e(site_host() . BASE . '/staff/cron.php?key=…') . '</span> (de sleutel staat in staff/includes/config.php). Zonder cron job gaat het rapport mee met het eerste bezoek aan het personeelsplatform vanaf maandag 07:00.</p>';
     $log = array_reverse($st['report_log'] ?? []);
     if ($log) { echo '<ul class="log">'; foreach (array_slice($log, 0, 6) as $l) echo '<li><span class="t">' . e(nl_short($l['at']) . ' ' . hhmm($l['at'])) . '</span><span>week van ' . e(nl_short($l['week'])) . ($l['test'] ? ' · test' : '') . '</span>' . ($l['ok'] ? '<span class="status st-ok">verstuurd</span>' : '<span class="status st-nee">mislukt</span>') . '</li>'; echo '</ul>'; }
-    require_once dirname(__DIR__) . '/includes/mail-config.php';
+    require_once dirname(__DIR__) . '/includes/order-lib.php'; mail_config_load();
     $chk = [
         ['PHP-extensie curl', function_exists('curl_init'), 'Lokaal: start de site met start-local.bat (zet curl aan). Op de hosting: vraag de host om curl.'],
         ['PHP-extensie openssl', extension_loaded('openssl'), 'Nodig voor https. Lokaal: start-local.bat zet dit aan.'],

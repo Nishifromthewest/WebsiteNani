@@ -10,6 +10,10 @@
  *   users.json, shifts.json, requests.json, notes.json, settings.json, attempts.json
  */
 require_once dirname(__DIR__, 2) . '/includes/site.php';   // timezone, e(), BRAND, mon(), icon()
+if (!is_file(__DIR__ . '/config.php')) {
+    http_response_code(503); header('Content-Type: text/html; charset=utf-8');
+    exit('<!doctype html><meta name="viewport" content="width=device-width"><body style="font-family:sans-serif;max-width:34rem;margin:3rem auto;padding:0 1rem;line-height:1.5"><h1>Personeelsplatform nog niet ingesteld</h1><p>Het bestand <code>staff/includes/config.php</code> ontbreekt op de server. Upload het opnieuw via Hostinger → File Manager (het staat in nani-site-upload.zip). Wachtwoorden en gegevens in <code>nani-data</code> blijven bewaard.</p></body>');
+}
 require_once __DIR__ . '/config.php';
 
 require_once dirname(__DIR__, 2) . '/includes/paths.php';
