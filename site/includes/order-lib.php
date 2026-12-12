@@ -106,10 +106,18 @@ function mail_log_append($json)
     nani_unlock($lk);
 }
 
+/** Load includes/mail-config.php; when it is missing (e.g. after a fresh Git deploy) use the example file,
+ *  which has no keys: orders are still saved, only the e-mails fail until the real file is uploaded. */
+function mail_config_load()
+{
+    if (defined('MAIL')) return;
+    require_once is_file(__DIR__ . '/mail-config.php') ? __DIR__ . '/mail-config.php' : __DIR__ . '/mail-config.example.php';
+}
+
 /** Send one e-mail through Postmark. Returns true on success. */
 function postmark_send($to, $subject, $text, $html, $replyTo = null)
 {
-    require_once __DIR__ . '/mail-config.php';
+    mail_config_load();
     $GLOBALS['postmark_error'] = '';
     $fail = function ($why) use ($to) {
         $GLOBALS['postmark_error'] = $why; error_log("Postmark send to $to failed: $why");
@@ -423,7 +431,7 @@ function order_place($post)
     $stored = !empty(ORDER['kitchen_screen']) && orders_save_new($o);
 
     // 2) E-mail the restaurant. Without the kitchen screen this e-mail is the only copy, so then it must arrive.
-    require_once __DIR__ . '/mail-config.php';
+    mail_config_load();
     [$sSub, $sText, $sHtml] = order_staff_email($o);
     $delivered = false;
     foreach (MAIL['order_notify'] as $to) $delivered = postmark_send($to, $sSub, $sText, $sHtml, $o['email']) || $delivered;
