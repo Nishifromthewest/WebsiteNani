@@ -41,7 +41,7 @@ $hoursShort = ($openDays && $slotsSame)
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <meta name="keywords" content="<?= e(SEO['keywords']) ?>">
-<meta name="robots" content="<?= !empty($PAGE_NOINDEX) ? 'noindex, follow' : 'index, follow' ?>">
+<meta name="robots" content="<?= is_test_host() ? 'noindex, nofollow' : (!empty($PAGE_NOINDEX) ? 'noindex, follow' : 'index, follow') ?>">
 <?php if (empty($PAGE_NOINDEX)): ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
 <?php foreach (LANGUAGES as $code => $_): ?>
@@ -84,12 +84,14 @@ $hoursShort = ($openDays && $slotsSame)
 </head>
 <body class="page-<?= e($pageKey) ?> theme-<?= e($theme) ?>">
 <a class="skip" href="#main">Skip to content</a>
+<?php if (is_test_host() && $_SERVER['HTTP_HOST'] !== '127.0.0.1:8099'): ?><div class="test-bar" role="note">Testversie · niet de echte site · <?= e($_SERVER['HTTP_HOST']) ?></div><?php endif; ?>
 
 <!-- TOP BAR -->
 <div class="topbar" role="region" aria-label="<?= e(t('contact_us')) ?>">
   <div class="container">
     <div class="tb-info">
-      <?php if ($hoursShort): ?><span><?= e($hoursShort) ?></span><span class="tb-sep" aria-hidden="true">·</span><?php endif; ?>
+      <?php $tbOs = open_status(); ?><span class="tb-status"><span class="os-dot<?= $tbOs['open'] ? ' is-open' : '' ?>" aria-hidden="true"></span><?= e($tbOs['text']) ?></span><span class="tb-sep" aria-hidden="true">·</span>
+      <?php if ($hoursShort): ?><span class="tb-hours"><?= e($hoursShort) ?></span><span class="tb-sep tb-hours" aria-hidden="true">·</span><?php endif; ?>
       <a href="<?= e(SITE['map_link']) ?>" target="_blank" rel="noopener" class="tb-addr"><?= e(SITE['address']) ?></a>
       <span class="tb-sep tb-addr" aria-hidden="true">·</span>
       <a href="<?= tel(SITE['phone1']) ?>"><?= e(SITE['phone1']) ?></a>

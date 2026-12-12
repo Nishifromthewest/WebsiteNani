@@ -613,3 +613,23 @@ h1,h2,h3{margin:0;font-weight:600}
 
 /* Touch targets at least 24 px high (WCAG 2.2, 2.5.8) for the small top-bar and footer links */
 .topbar a,.footbar a,.langs a{display:inline-block;min-height:24px;line-height:24px}
+
+/* Open-now status (open_status() in site.php) */
+.os-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#B8A68C;margin-right:7px;vertical-align:1px}
+.os-dot.is-open{background:#D9A55B;box-shadow:0 0 0 3px rgba(217,165,91,.18)}
+@media (max-width:640px){.tb-hours{display:none}}
+
+/* Allergen filter on the menu (menu-list.php) */
+.al-filter{margin:0 0 28px;padding:16px 18px;border:1px solid rgba(94,53,32,.25)}
+.al-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.al-chip{font:inherit;font-size:.88rem;min-height:36px;padding:4px 12px;border:1px solid rgba(94,53,32,.4);background:transparent;color:#141210;cursor:pointer}
+.al-chip[aria-pressed="true"]{background:#5E3520;color:#EDE4D3;border-color:#5E3520;text-decoration:line-through}
+.al-chip.al-clear{border-style:dashed}
+.al-chip[hidden]{display:none}
+.dish.al-hide{display:none}
+.dish.al-unk{border-left:2px dashed rgba(94,53,32,.5);padding-left:10px}
+.al-filter .al-note{color:#5E3520;opacity:1}
+.al-ask{color:#5E3520;margin:4px 0 0;font-style:italic}
+
+/* Test copy bar (is_test_host() in site.php) */
+.test-bar{background:#B0352B;color:#EDE4D3;text-align:center;font-size:.8rem;letter-spacing:.08em;padding:4px 8px}

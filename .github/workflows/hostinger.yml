@@ -1,0 +1,22 @@
+# Publishes only the website files (the site/ folder) to the `hostinger` branch.
+# Hostinger (hPanel -> Advanced -> Git) pulls that branch into public_html.
+# Secrets (config.php, smtp-config.php, mail-config.php) are git-ignored and stay on the server.
+name: Publish site to hostinger branch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: hostinger
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Split site/ into the hostinger branch
+        run: |
+          git subtree split --prefix=site -b hostinger
+          git push --force origin hostinger

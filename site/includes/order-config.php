@@ -4,10 +4,26 @@
  * Which dishes can be ordered: every dish in menu-data.php, unless its id is listed in ORDER_HIDDEN_ITEMS.
  * Ordering is only possible during the opening hours in site.php (HOURS).
  */
-const ORDER = [
-    // OFF at launch: EU rules need allergen info before online sales. Set to true once the chef has
-    // checked every dish in Admin → Menu ("nagekeken").
-    'enabled'        => false,                      // false = Order Online page shows the closed message, nav link hidden
+require_once __DIR__ . '/paths.php';
+
+/** Is this a test copy of the site (test.naniantwerp.be, localhost)? Ordering is always on there, at any hour. */
+function order_test_host()
+{
+    if (PHP_SAPI === 'cli') return false;
+    $h = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+    return $h !== '' && !in_array($h, ['naniantwerp.be', 'www.naniantwerp.be'], true);
+}
+/** Online ordering on? Live site: switch in Admin → Bestellingen, which only turns on once every orderable
+ *  dish has checked allergens (EU 1169/2011). Test sites: always on, so the whole flow can be tried. */
+function order_online_enabled()
+{
+    if (order_test_host()) return true;
+    $st = json_decode((string)@file_get_contents(NANI_STAFF_DATA . '/settings.json'), true) ?: [];
+    return !empty($st['online_ordering']);
+}
+
+define('ORDER', [
+    'enabled'        => order_online_enabled(),     // false = Order Online page shows the closed message, nav link hidden
     'closed_message' => 'Online ordering is paused for now. Call us on +32 3 345 00 45 and we’ll take your order.',
     'intro_title'    => 'Order online',
     'intro_text'     => 'Pick your dishes, check out in a minute, collect at Gentplaats or eat in.',
@@ -52,7 +68,7 @@ const ORDER = [
     'rate_limit'     => 4,      // orders per visitor (IP) per 10 minutes
     'per_email_day'  => 3,      // orders per e-mail address per 24 h (stops using the form to mail strangers)
     'all_per_hour'   => 40,     // all orders together per hour; above this guests are asked to call
-];
+]);
 
 // Dish ids (from menu-data.php) that are NOT orderable online.
 const ORDER_HIDDEN_ITEMS = [];

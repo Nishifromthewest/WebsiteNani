@@ -7,6 +7,8 @@ AddType font/woff2 .woff2
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Pass the Authorization header to PHP (TableFlow API uses Bearer tokens)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
 # Force HTTPS and the bare domain (www -> naniantwerp.be).
 # Remove the # from the 4 lines below ONLY after https://naniantwerp.be opens with a padlock,

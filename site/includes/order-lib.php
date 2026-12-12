@@ -44,6 +44,7 @@ function ordering_open()
         $last = (int)date('Hi', strtotime($s[1]) - 60 * (int)(ORDER['last_order_minutes'] ?? 0));
         if ($now >= (int)str_replace(':', '', $s[0]) && $now <= $last) { $open = true; break; }
     }
+    if (order_test_host()) $open = true;   // test site: try ordering at any hour
     return ['enabled' => ORDER['enabled'], 'open_now' => $open, 'can_order' => ORDER['enabled'] && $open];
 }
 

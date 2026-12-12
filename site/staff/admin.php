@@ -7,7 +7,7 @@
 require __DIR__ . '/includes/core.php';
 foreach (['menu', 'kitchen', 'haccp', 'stock', 'dash', 'events', 'app'] as $__m) require __DIR__ . '/includes/mod-' . $__m . '.php';
 staff_session();
-try { require_once __DIR__ . '/includes/report.php'; report_maybe_send(); } catch (Throwable $__e) { error_log('weekrapport: ' . $__e->getMessage()); }
+try { require_once __DIR__ . '/includes/report.php'; report_maybe_send(); stock_mail_maybe_send(); } catch (Throwable $__e) { error_log('weekrapport: ' . $__e->getMessage()); }
 try { require_once dirname(__DIR__) . '/includes/events-store.php'; require_once dirname(__DIR__) . '/includes/retention.php'; retention_maybe_run(); } catch (Throwable $__e) { error_log('retention: ' . $__e->getMessage()); }
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
@@ -246,6 +246,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($rev !== '' && !preg_match('#^https://#', $rev)) { flash('De reviewlink moet beginnen met https://', 'err'); go($back); }
         sd_update('settings.json', function ($x) use ($mail, $rev) { $x['report_email'] = $mail; $x['google_review'] = $rev; $x['report_off'] = empty($_POST['report_on']); return $x; });
         flash('Instellingen bewaard.'); go($back);
+    }
+    if ($act === 'ordering') {
+        $on = !empty($_POST['on']);
+        if ($on) {
+            $todo = ordering_unchecked_dishes();
+            if ($todo) { flash('Online bestellen kan nog niet aan: ' . count($todo) . ' gerechten hebben nog geen nagekeken allergenen (wettelijk verplicht). Vink ze af in Menu.', 'err'); go($back); }
+        }
+        sd_update('settings.json', function ($x) use ($on) { $x['online_ordering'] = $on; $x['online_ordering_log'][] = ['at' => date('c'), 'on' => $on, 'by' => current_user()['id'] ?? '?']; $x['online_ordering_log'] = array_slice($x['online_ordering_log'], -30); return $x; });
+        flash($on ? 'Online bestellen staat aan op naniantwerp.be.' : 'Online bestellen staat uit. Gasten zien de melding om te bellen.', 'ok'); go($back);
     }
     if ($act === 'report_test') { $r = report_send(true); flash('Testrapport: ' . $r . '.', str_starts_with($r, 'verstuurd') ? 'ok' : 'err'); go($back); }
     if ($act === 'mail_test') {
