@@ -630,3 +630,6 @@ h1,h2,h3{margin:0;font-weight:600}
 .dish.al-unk{border-left:2px dashed rgba(94,53,32,.5);padding-left:10px}
 .al-filter .al-note{color:#5E3520;opacity:1}
 .al-ask{color:#5E3520;margin:4px 0 0;font-style:italic}
+
+/* Test copy bar (is_test_host() in site.php) */
+.test-bar{background:#B0352B;color:#EDE4D3;text-align:center;font-size:.8rem;letter-spacing:.08em;padding:4px 8px}

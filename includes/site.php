@@ -233,6 +233,14 @@ function site_host()
     return ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost');
 }
 
+/**
+ * Test copy: on any address other than the real domain (e.g. test.naniantwerp.be or a Hostinger
+ * preview address) the whole site tells search engines to stay away and shows a small "testversie" bar.
+ */
+const LIVE_HOSTS = ['naniantwerp.be', 'www.naniantwerp.be'];
+function is_test_host() { return !in_array(strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? '')), LIVE_HOSTS, true) && PHP_SAPI !== 'cli'; }
+if (is_test_host() && !headers_sent()) header('X-Robots-Tag: noindex, nofollow');
+
 function tel($n) { return 'tel:' . preg_replace('/\s/', '', $n); }
 
 function whatsapp_url() { return 'https://wa.me/' . SITE['whatsapp'] . '?text=' . rawurlencode(SITE['whatsapp_message']); }

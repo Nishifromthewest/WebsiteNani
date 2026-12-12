@@ -41,7 +41,7 @@ $hoursShort = ($openDays && $slotsSame)
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <meta name="keywords" content="<?= e(SEO['keywords']) ?>">
-<meta name="robots" content="<?= !empty($PAGE_NOINDEX) ? 'noindex, follow' : 'index, follow' ?>">
+<meta name="robots" content="<?= is_test_host() ? 'noindex, nofollow' : (!empty($PAGE_NOINDEX) ? 'noindex, follow' : 'index, follow') ?>">
 <?php if (empty($PAGE_NOINDEX)): ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
 <?php foreach (LANGUAGES as $code => $_): ?>
@@ -84,6 +84,7 @@ $hoursShort = ($openDays && $slotsSame)
 </head>
 <body class="page-<?= e($pageKey) ?> theme-<?= e($theme) ?>">
 <a class="skip" href="#main">Skip to content</a>
+<?php if (is_test_host() && $_SERVER['HTTP_HOST'] !== '127.0.0.1:8099'): ?><div class="test-bar" role="note">Testversie · niet de echte site · <?= e($_SERVER['HTTP_HOST']) ?></div><?php endif; ?>
 
 <!-- TOP BAR -->
 <div class="topbar" role="region" aria-label="<?= e(t('contact_us')) ?>">
