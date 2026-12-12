@@ -113,3 +113,16 @@ router, so it **pulls** web orders and **pushes** status back; nothing at the re
 
 The website kitchen screen keeps working next to TableFlow as the fallback. Phone, e-mail and address
 never leave the website (data minimisation).
+
+## 8. Test first on test.naniantwerp.be (current site stays live)
+
+1. Hostinger hPanel → Websites → Add website → **test.naniantwerp.be** (as its own site, so it gets its own
+   folder). Note the IP address hPanel shows for it (Hosting → Details / DNS).
+2. GoDaddy → naniantwerp.be → DNS → Add record: type **A**, name **test**, value = that Hostinger IP, TTL 1 hour.
+   Change nothing else: the main site, `www` and all e-mail records (MX, SPF, autodiscover) stay as they are.
+3. Upload the zip into the test site's `public_html`, create `nani-data` next to it, install the free SSL
+   (can take up to an hour after the DNS record), then run the checks of section 3 with D=https://test.naniantwerp.be.
+4. On any address other than naniantwerp.be the site shows a red "Testversie" bar and tells search engines
+   not to index it. Optionally also password-protect the folder (hPanel → Advanced → Password protect directories).
+5. Going live later = upload the same files to the real site's hosting and point the main domain there.
+   Delete the `test` DNS record afterwards (or keep it for future tests).
