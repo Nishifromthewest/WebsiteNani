@@ -126,3 +126,24 @@ never leave the website (data minimisation).
    not to index it. Optionally also password-protect the folder (hPanel → Advanced → Password protect directories).
 5. Going live later = upload the same files to the real site's hosting and point the main domain there.
    Delete the `test` DNS record afterwards (or keep it for future tests).
+
+## 9. Automatic updates from GitHub (no more zips)
+
+Every merge into `main` makes GitHub publish the `site/` folder to the branch **`hostinger`**
+(workflow `.github/workflows/hostinger.yml`). Hostinger pulls that branch into `public_html`.
+
+One-time setup per website (do the test site first):
+1. File Manager → download these three files from `public_html` to your computer (they hold passwords and are
+   not in GitHub): `staff/includes/config.php`, `includes/smtp-config.php`, `includes/mail-config.php`.
+2. Empty `public_html` (Hostinger needs an empty folder for Git). Leave `nani-data` (one level up) alone.
+3. hPanel → Advanced → **Git** → Create a new repository:
+   repository `https://github.com/Nishifromthewest/WebsiteNani.git`, branch **`hostinger`**, directory empty
+   (= `public_html`) → Create → Deploy.
+4. Upload the three files from step 1 back to the same places.
+5. Same Git page → **Auto deployment** → copy the webhook URL. GitHub → repo → Settings → Webhooks → Add webhook →
+   paste it as Payload URL, content type `application/json`, "Just the push event" → Add.
+6. Check the site, then check that `/staff/admin.php` still accepts your admin password.
+
+If the repo is made private later: hPanel Git shows an SSH key → add it in GitHub → Settings → Deploy keys
+(read-only), and change the repository address to `git@github.com:Nishifromthewest/WebsiteNani.git`.
+Undo: delete the repository in hPanel → Git and upload the zip as before.
