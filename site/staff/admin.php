@@ -5,7 +5,7 @@
  * aanvragen, prikbord, wifi-slot.
  */
 require __DIR__ . '/includes/core.php';
-foreach (['menu', 'kitchen', 'haccp', 'stock', 'dash', 'events', 'app'] as $__m) require __DIR__ . '/includes/mod-' . $__m . '.php';
+foreach (['menu', 'kitchen', 'haccp', 'stock', 'course', 'dash', 'events', 'app'] as $__m) require __DIR__ . '/includes/mod-' . $__m . '.php';
 staff_session();
 try { require_once __DIR__ . '/includes/report.php'; report_maybe_send(); stock_mail_maybe_send(); } catch (Throwable $__e) { error_log('weekrapport: ' . $__e->getMessage()); }
 try { require_once dirname(__DIR__) . '/includes/events-store.php'; require_once dirname(__DIR__) . '/includes/retention.php'; retention_maybe_run(); } catch (Throwable $__e) { error_log('retention: ' . $__e->getMessage()); }
@@ -13,7 +13,7 @@ header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
 
 $p = $_GET['p'] ?? 'overzicht';
-$TABS = ['overzicht' => 'Overzicht', 'dashboard' => 'Dashboard', 'menu' => 'Menu', 'bestellingen' => 'Bestellingen', 'events' => 'Events', 'klok' => 'Prikklok', 'uren' => 'Uren', 'rooster' => 'Rooster', 'haccp' => 'HACCP', 'voorraad' => 'Voorraad', 'personeel' => 'Personeel', 'aanvragen' => 'Aanvragen', 'prikbord' => 'Prikbord', 'rapport' => 'Weekrapport', 'instellingen' => 'Wifi & instellingen'];
+$TABS = ['overzicht' => 'Overzicht', 'dashboard' => 'Dashboard', 'menu' => 'Menu', 'bestellingen' => 'Bestellingen', 'events' => 'Events', 'klok' => 'Prikklok', 'uren' => 'Uren', 'rooster' => 'Rooster', 'haccp' => 'HACCP', 'voorraad' => 'Voorraad', 'personeel' => 'Personeel', 'cursus' => 'Cursus', 'aanvragen' => 'Aanvragen', 'prikbord' => 'Prikbord', 'rapport' => 'Weekrapport', 'instellingen' => 'Wifi & instellingen'];
 $me = current_user();
 if ($me && $me['role'] !== 'admin') go(self_url('index.php'));
 if (!network_ok('admin')) blocked_page('admin');
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $act = $_POST['act'] ?? ''; $back = self_url('admin.php', $p, array_intersect_key($_GET, ['user' => 1, 'from' => 1, 'to' => 1, 'week' => 1, 'q' => 1]));
     // modules
     if (menu_handle($act)) go($act === 'menu_al_confirm' ? self_url('admin.php', 'menu', ['al' => '1']) : (isset($_GET['edit']) && $act === 'menu_add' ? self_url('admin.php', 'menu', ['edit' => $_GET['edit']]) . '#e-' . rawurlencode($_GET['edit']) : $back));
-    if (kitchen_handle($act, true) || haccp_handle($act, true) || stock_handle($act, true) || dash_handle($act) || events_handle($act)) go($back . (isset($_GET['st']) ? (strpos($back, '?') ? '&' : '?') . 'st=' . rawurlencode($_GET['st']) : ''));
+    if (kitchen_handle($act, true) || haccp_handle($act, true) || stock_handle($act, true) || course_handle($act, true) || dash_handle($act) || events_handle($act)) go($back . (isset($_GET['st']) ? (strpos($back, '?') ? '&' : '?') . 'st=' . rawurlencode($_GET['st']) : ''));
 
     // --- prikklok: remove (void) or add a correction. Nothing is erased; both are appended to the log.
     if ($act === 'void') {
@@ -164,6 +164,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!isset(staff_users(false)[$u])) flash('Onbekende medewerker.', 'err');
         elseif (strlen($pw) < 8) flash('Een wachtwoord moet minstens 8 tekens hebben.', 'err');
         else { set_password($u, $pw); flash('Wachtwoord ingesteld voor ' . user_name($u) . '. Geef het persoonlijk door; ' . user_name($u) . ' kan het daarna zelf wijzigen.'); }
+        go($back);
+    }
+    if ($act === 'staff_team') {
+        $u = (string)($_POST['user'] ?? ''); $t = (string)($_POST['team'] ?? '');
+        if (!isset(staff_users(false)[$u]) || !isset(TEAMS[$t])) flash('Kies een medewerker en een team.', 'err');
+        else { sd_update('users.json', function ($d) use ($u, $t) { $d[$u]['team'] = $t; return $d; }); flash(user_name($u) . ' zit nu in ' . TEAMS[$t] . '.'); }
         go($back);
     }
     if ($act === 'staff_pin') {
@@ -399,9 +405,11 @@ if ($p === 'rooster') {
 }
 
 if ($p === 'personeel') {
-    echo '<h1 class="h">Personeel</h1><section class="card scroll"><table class="tbl"><thead><tr><th>Naam</th><th>Login</th><th>Wachtwoord</th><th>Status</th><th></th></tr></thead><tbody>';
+    echo '<h1 class="h">Personeel</h1><section class="card scroll"><table class="tbl"><thead><tr><th>Naam</th><th>Login</th><th>Team</th><th>Wachtwoord</th><th>Status</th><th></th></tr></thead><tbody>';
     foreach ($people as $id => $u) {
-        echo '<tr><td><strong>' . e($u['name']) . '</strong></td><td class="small">' . e($id) . '</td><td>' . (empty($u['hash']) ? '<span class="status st-nee">Nog niet ingesteld</span>' : '<span class="small quiet">ingesteld ' . e(isset($u['pw_changed']) ? nl_short($u['pw_changed']) : '') . '</span>') . '</td>'
+        $tm = user_team($u); $tOpts = ''; foreach (TEAMS as $tk => $tl) $tOpts .= '<option value="' . $tk . '"' . ($tk === $tm ? ' selected' : '') . '>' . e($tl) . '</option>';
+        echo '<tr><td><strong>' . e($u['name']) . '</strong></td><td class="small">' . e($id) . '</td>'
+           . '<td><form method="post" class="row-actions" action="' . e(self_url('admin.php', 'personeel')) . '">' . csrf_field() . '<input type="hidden" name="act" value="staff_team"><input type="hidden" name="user" value="' . e($id) . '"><select class="in in-sm" name="team" aria-label="Team van ' . e($u['name']) . '" onchange="this.form.submit()">' . $tOpts . '</select><noscript><button class="btn btn-sm btn-line">OK</button></noscript></form></td><td>' . (empty($u['hash']) ? '<span class="status st-nee">Nog niet ingesteld</span>' : '<span class="small quiet">ingesteld ' . e(isset($u['pw_changed']) ? nl_short($u['pw_changed']) : '') . '</span>') . '</td>'
            . '<td>' . ($u['active'] ? '<span class="status st-ok">Actief</span>' : '<span class="status">Inactief</span>') . '</td><td><div class="row-actions">'
            . '<details class="void-form"><summary class="btn btn-sm btn-line">Wachtwoord</summary><form method="post" action="' . e(self_url('admin.php', 'personeel')) . '">' . csrf_field() . '<input type="hidden" name="act" value="staff_pw"><input type="hidden" name="user" value="' . e($id) . '"><label class="lbl" for="pw_' . e($id) . '">Nieuw wachtwoord voor ' . e($u['name']) . '</label><input class="in" id="pw_' . e($id) . '" name="password" type="text" minlength="8" required autocomplete="off"><button class="btn btn-sm btn-brass">Opslaan</button></form></details>'
            . '<details class="void-form"><summary class="btn btn-sm btn-line">Pincode' . (!empty($u['pin']) ? ' ✓' : '') . '</summary><form method="post" action="' . e(self_url('admin.php', 'personeel')) . '">' . csrf_field() . '<input type="hidden" name="act" value="staff_pin"><input type="hidden" name="user" value="' . e($id) . '"><label class="lbl" for="pin_' . e($id) . '">Pincode voor de toog-tablet (4–6 cijfers, leeg = wissen)</label><input class="in" id="pin_' . e($id) . '" name="pin" inputmode="numeric" maxlength="6" autocomplete="off"><button class="btn btn-sm btn-brass">Opslaan</button></form></details>'
@@ -435,6 +443,7 @@ if ($p === 'prikbord') {
 if ($p === 'menu') menu_page();
 if ($p === 'bestellingen') kitchen_admin_page();
 if ($p === 'haccp') haccp_admin_page();
+if ($p === 'cursus') course_admin_page();
 if ($p === 'voorraad') stock_admin_page();
 if ($p === 'dashboard') dash_page();
 if ($p === 'events') events_page();

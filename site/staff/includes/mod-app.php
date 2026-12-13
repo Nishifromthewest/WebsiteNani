@@ -127,9 +127,11 @@ function today_todo($isAdmin)
 
     // HACCP: checklists and temperatures
     if (function_exists('haccp_day')) {
-        $cfg = haccp_cfg(); $rows = haccp_day($today);
+        $cfg = haccp_cfg(); $rows = haccp_day($today); $team = $isAdmin ? 'all' : user_team();
+        $cfg['lists'] = array_filter($cfg['lists'], fn($l) => team_sees($l['team'] ?? 'boh', $team));
+        $cfg['points'] = array_filter($cfg['points'], fn($pt) => team_sees($pt['team'] ?? 'boh', $team));
         foreach ($cfg['lists'] as $key => $list) {
-            if ($key === 'sluiten' && $hour < 21) continue;           // closing list only matters at the end of service
+            if (in_array($key, ['sluiten', 'zaal_sluiten', 'kassa'], true) && $hour < 21) continue;   // closing lists only matter at the end of service
             $done = array_filter($rows, fn($r) => $r['kind'] === 'checklist' && $r['list'] === $key);
             $out[] = $done ? ['ok' => true, 'text' => 'Checklist ' . strtolower($list['name']) . ' ingevuld', 'tab' => 'haccp']
                            : ['ok' => false, 'text' => 'Checklist ' . strtolower($list['name']) . ' nog niet ingevuld', 'tab' => 'haccp'];
@@ -137,9 +139,23 @@ function today_todo($isAdmin)
         $temps = array_filter($rows, fn($r) => $r['kind'] === 'temp');
         $measured = array_unique(array_column($temps, 'point'));
         $total = count($cfg['points']); $m = count(array_intersect(array_column($cfg['points'], 'name'), $measured));
-        $out[] = ['ok' => $m >= $total, 'text' => 'Temperaturen gemeten: ' . $m . ' van ' . $total, 'tab' => 'haccp'];
+        if ($total) $out[] = ['ok' => $m >= $total, 'text' => 'Temperaturen gemeten: ' . $m . ' van ' . $total, 'tab' => 'haccp'];
         $bad = array_filter($temps, fn($r) => !$r['ok']);
         if ($bad) $out[] = ['ok' => false, 'text' => count($bad) . ' temperatuur buiten de norm vandaag (' . implode(', ', array_unique(array_column($bad, 'point'))) . ')', 'tab' => 'haccp'];
+    }
+
+    // Weekly stock count: Sunday after service, per team
+    if (function_exists('stock_counts_log') && date('N') == 7 && $hour >= 21) {
+        foreach ($isAdmin ? array_keys(TEAMS) : [user_team()] as $tm) {
+            $doneToday = array_filter(stock_counts_log(), fn($c) => substr($c['at'], 0, 10) === $today && ($c['team'] ?? '') === $tm);
+            $out[] = ['ok' => (bool)$doneToday, 'text' => 'Zondagtelling ' . strtolower(TEAMS[$tm]) . ($doneToday ? ' gedaan' : ' nog te doen'), 'tab' => 'voorraad'];
+        }
+    }
+    // Course lessons still open (staff only)
+    if (!$isAdmin && function_exists('course_lessons')) {
+        $me = current_user()['id'] ?? ''; $mine = course_progress()[$me] ?? [];
+        $todo = array_filter(course_lessons(), fn($l) => team_sees($l['team'] ?? 'all') && !course_done($mine[$l['id']] ?? []));
+        if ($todo) $out[] = ['ok' => false, 'text' => count($todo) . ' les' . (count($todo) > 1 ? 'sen' : '') . ' in de cursus nog te doen', 'tab' => 'cursus'];
     }
 
     // Stock running low
@@ -190,8 +206,8 @@ function today_todo_card($isAdmin)
 /** Big tap targets on the staff home screen. */
 function app_tiles()
 {
-    $tiles = ['keuken' => ['Keuken', 'Bestellingen en tickets'], 'haccp' => ['HACCP', 'Checklists en temperaturen'], 'kaart' => ['Kaart', 'Allergenen en uitverkocht'],
-              'voorraad' => ['Voorraad', 'Iets bijna op?'], 'rooster' => ['Rooster', 'Mijn en open shifts'], 'uren' => ['Uren', 'Wat ik gewerkt heb']];
+    $tiles = ['keuken' => ['Keuken', 'Bestellingen en tickets'], 'haccp' => ['Checklists', 'Openen, sluiten, kassa'], 'kaart' => ['Kaart', 'Allergenen en uitverkocht'],
+              'voorraad' => ['Voorraad', 'Iets bijna op?'], 'rooster' => ['Rooster', 'Mijn en open shifts'], 'uren' => ['Uren', 'Wat ik gewerkt heb'], 'cursus' => ['Cursus', 'Lessen en quiz']];
     $h = '<nav class="tiles" aria-label="Snel naar">';
     foreach ($tiles as $k => [$t, $s]) $h .= '<a class="tile" href="' . e(self_url('index.php', $k)) . '"><strong>' . e($t) . '</strong><span>' . e($s) . '</span></a>';
     return $h . '</nav>';

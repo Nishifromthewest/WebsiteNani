@@ -1,0 +1,144 @@
+{
+ "version": 1,
+ "note": "Voorlopige lessen op basis van de werkinstructies (ontwerp 5/12/2026) en het omakase-tafelscript. Vervang of vul aan met de cursus van Nish.",
+ "lessons": [
+  {
+   "id": "welkom",
+   "title": "Welkom bij NANI",
+   "team": "all",
+   "body": "NANI is een sushi- en izakaya-zaak op de Gentplaats 3 in Antwerpen-Zuid. Open dinsdag tot zondag, 17:00 tot 22:00. Maandag gesloten.\n\n## Hoe wij klinken\n- Rustig, warm en precies. Geen haast, geen overdreven beloftes.\n- Geen uitroeptekens in berichten, geen kortingspraat.\n- Zeg nooit dat we \"de beste van Antwerpen\" zijn. Laat de gast dat zelf vinden.\n\n## Wat een izakaya is\nEen Japanse kroeg waar het eten even belangrijk is als de drank. Een paar bordjes, een rondje sake, en dan nog een vraag aan de chef. NANI (なに) betekent \"wat?\": het eerste woord dat je aan de toog hoort.\n\n## Het personeelsplatform\n- **Vandaag**: in- en uitklokken, je shift van vandaag.\n- **Checklists**: openen en sluiten, elke dag.\n- **Voorraad**: aanduiden wat bijna op is, en de telling op zondag.\n- **Cursus**: deze lessen. Lees ze allemaal in je eerste week.",
+   "quiz": [
+    {
+     "q": "Op welke dag is NANI gesloten?",
+     "options": [
+      "Maandag",
+      "Zondag",
+      "Dinsdag"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Welke zin past bij hoe NANI klinkt?",
+     "options": [
+      "Rustig, warm en precies",
+      "Snel en luid",
+      "Altijd met korting"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "hygiene",
+   "title": "Hygiëne tijdens de service",
+   "team": "all",
+   "body": "Deze regels gelden voor iedereen, zaal en keuken. De FAVV kan elk moment binnenkomen.\n\n- De **handwasbak is alleen voor handen**. Vaat gaat naar de afwas.\n- Handen wassen na het toilet, afval, geld, rauwe vis en bij elke wissel van taak.\n- Niets op de vloer: geen dozen, flessen of voeding.\n- Schoonmaakmiddelen blijven in hun kast, nooit naast voeding.\n- Geen gsm, koffietas of persoonlijke spullen op werkbanken.\n- Vaatdoek nat en vuil: vervangen.\n- Elk bakje dat terug in de frigo gaat, heeft een etiket.\n- Vuilbak vol: nu leegmaken, deksel dicht.",
+   "quiz": [
+    {
+     "q": "Waarvoor dient de handwasbak?",
+     "options": [
+      "Alleen voor handen",
+      "Voor glazen",
+      "Voor alles wat snel moet"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Je hebt cash aangeraakt en gaat een bord uitserveren. Wat doe je eerst?",
+     "options": [
+      "Handen wassen",
+      "Niets, het is maar even",
+      "Handschoenen aan over vuile handen"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "allergenen",
+   "title": "Allergenen aan tafel",
+   "team": "foh",
+   "body": "Bij elke tafel vraag je: **\"Any allergies, or anything you don't eat?\"** / **\"Allergieën, of iets wat je niet eet?\"**\n\n- Geef een allergie meteen door aan de keuken, op de bon én mondeling.\n- Kijk in de allergenenmatrix of op de kaart in het platform (tab **Kaart**).\n- Twijfel? Zeg: \"Ik vraag het even aan de chef.\" **Nooit gokken.**\n- Er zijn 14 wettelijke allergenen. Bij sushi komen vooral voor: vis, schaaldieren, soja, sesam, gluten (sojasaus, tempura), ei (mayonaise) en weekdieren.\n- Sojasaus bevat gluten. Glutenvrije tamari is een vraag voor de chef.",
+   "quiz": [
+    {
+     "q": "Een gast vraagt of een gerecht sesam bevat en je weet het niet zeker. Wat zeg je?",
+     "options": [
+      "Ik vraag het even aan de chef",
+      "Nee, normaal niet",
+      "Ik denk het niet"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Bevat gewone sojasaus gluten?",
+     "options": [
+      "Ja",
+      "Nee"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "omakase",
+   "title": "Omakase aan tafel",
+   "team": "foh",
+   "body": "Uit het tafelscript voor studenten. Leer de zinnen, en zeg ze dan in je eigen woorden. Gasten moeten een gastheer horen, geen opname.\n\n## Welkom\n\"Welcome to NANI. Tonight is omakase, which means I'll leave it to you. Our chef has been doing this for 26 years, and he cooks side by side with his son. You don't choose anything: they do. Five courses and a dessert, about two hours.\"\n\nStel dan de twee vragen die ertoe doen:\n- \"Any allergies, or anything you don't eat?\" Meteen aan de keuken doorgeven.\n- \"Would you like the sake flight or the tea pairing with it?\"\n- Voor de hoofdgang: \"Beef or salmon from the grill?\"\n\n## Per gang\n- **1 · Drunken shrimp**: scampi gemarineerd en krokant gebakken, met granaatappel en masago op een garnalenkroepoek. \"Eat it in one bite, before the cracker softens.\"\n- **2 · Sashimi**: zalm, tonijn en rode snapper. Begin met de snapper, eindig met de zalm. Wasabi op de vis, de vis (niet de wasabi) licht in de soja. Gember is om te neutraliseren.\n- **3 · The chef's eight**: acht stukken sushi naar keuze van de chef. Soja op de viskant, nooit op de rijst.\n- **4 · Van de grill**: rund met yakinikusaus of zalm met teriyaki.\n- **5 · Unagi ochazuke**: zet de kom eerst droog neer, giet dan de hete genmaicha-dashi aan tafel.\n- **Dessert**: panna cotta van hojicha met kuromitsu, een recept van ISSHIN.\n\n## Tips\n- Spreek wanneer het bord landt, niet midden in een gesprek.\n- Leg elk Japans woord de eerste keer uit.\n- Noem de sake nooit \"shots\". Het is een sake flight.\n- Weet je iets niet: \"Let me ask the chef.\"",
+   "quiz": [
+    {
+     "q": "Wat betekent omakase?",
+     "options": [
+      "Ik laat het aan jou over",
+      "Rauwe vis",
+      "Vijf gangen"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Hoe serveer je de unagi ochazuke?",
+     "options": [
+      "Kom eerst droog neerzetten, dan de bouillon aan tafel gieten",
+      "Met de bouillon er al in",
+      "Zonder bouillon"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Hoe noem je de sake bij het menu?",
+     "options": [
+      "Sake flight",
+      "Shots",
+      "Proevertjes"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "zaal-dag",
+   "title": "Openen en sluiten van de zaal",
+   "team": "foh",
+   "body": "Openen en sluiten vink je af in **Checklists**. Elke vink wordt bewaard met je naam en het uur.\n\n## Openen (vóór 17:00)\n- Reservaties nakijken, tafels dekken, kaarsen en lampjes aan.\n- Menukaarten nakijken, sojaflesjes bijvullen en afvegen.\n- Toestellen opgeladen: kassa, Bancontact, iPad, Uber Eats, Deliveroo.\n- Muziek aan, verwarming of terras volgens het weer.\n\n## Sluiten\n- Glazen, koffiemachine en toog proper.\n- Leeggoed naar de kelder, op het rek. Drank bijvullen.\n- In **Voorraad** aanduiden wat bijna op is.\n- Kassa afsluiten (Dag X, cash tellen, Dag Z, Bancontact-rapport).\n- Tafels dekken voor morgen.\n\n## Telling op zondag\nNa sluiten tel je drank en zaalproducten in **Voorraad → Start telling**. Wat onder het minimum zit, komt vanzelf op de bestellijst.",
+   "quiz": [
+    {
+     "q": "Waar duid je aan dat iets bijna op is?",
+     "options": [
+      "In Voorraad in het platform",
+      "Op een briefje aan de kassa",
+      "Nergens, de chef ziet het wel"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Wanneer doe je de telling van drank en zaalproducten?",
+     "options": [
+      "Zondag na sluiten",
+      "Elke ochtend",
+      "Eén keer per maand"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}
