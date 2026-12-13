@@ -47,6 +47,7 @@ function stock_merge_master(array $d)
     foreach (stock_master() as $m) {
         $row = ['id' => (string)$m['id'], 'name' => (string)$m['name'], 'unit' => (string)($m['unit'] ?? ''), 'supplier' => (string)($m['supplier'] ?? ''),
                 'min' => (string)($m['min'] ?? ''), 'group' => (string)($m['group'] ?? '')];
+        if (!empty($m['team'])) $row['team'] = (string)$m['team'];
         if ($row['supplier'] === 'Leverancier invullen') $row['supplier'] = '';
         if (isset($m['last_price'])) { $row['last_price'] = (float)$m['last_price']; $row['last_date'] = (string)($m['last_date'] ?? ''); }
         $k = $byId[$row['id']] ?? $byName[mb_strtolower(trim($row['name']))] ?? null;
@@ -56,6 +57,19 @@ function stock_merge_master(array $d)
     }
     return [$d, $added, $updated];
 }
+/* Teams: front of house counts drinks and FOH supplies, the kitchen (BOH) the rest. Set per product with 'team'
+   in the master list; otherwise by group. */
+const STOCK_GROUP_TEAM = ['Drank' => 'foh', 'Verpakking' => 'foh', 'Onderhoud' => 'all'];
+const STOCK_ITEM_TEAM = ['Bamboespiesen (yakitori)' => 'boh', 'Baran (sushigras)' => 'boh', 'Keukenrol' => 'boh', 'Vershoudfolie 30 cm' => 'boh'];
+function stock_team($it)
+{
+    if (!empty($it['team']) && in_array($it['team'], ['foh', 'boh', 'all'], true)) return $it['team'];
+    if (isset(STOCK_ITEM_TEAM[$it['name']])) return STOCK_ITEM_TEAM[$it['name']];
+    if (empty($it['group'])) return 'all';   // old lists without groups: everyone sees everything
+    return STOCK_GROUP_TEAM[$it['group']] ?? 'boh';
+}
+function stock_counts_log() { $f = sd_path('stock-counts.jsonl'); return is_file($f) ? array_values(array_filter(array_map(fn($l) => json_decode($l, true), file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)))) : []; }
+
 function stock_update(callable $fn) { stock_data(); return sd_update('stock.json', $fn); }
 const STOCK_ST = ['ok' => 'Genoeg', 'low' => 'Bijna op', 'out' => 'Op'];
 
@@ -71,6 +85,32 @@ function stock_handle($act, $isAdmin)
             unset($it); return $d;
         });
         if ($name !== '') flash($name . ': ' . strtolower(STOCK_ST[$st]) . '.');
+        return true;
+    }
+    if ($act === 'stock_count') {
+        $in = (array)($_POST['c'] ?? []); $counts = []; $team = user_team(); $bad = '';
+        foreach ($in as $id => $raw) {
+            $raw = str_replace(',', '.', trim((string)$raw)); if ($raw === '') continue;
+            if (!is_numeric($raw) || (float)$raw < 0) { $bad = (string)$id; break; }
+            $counts[(string)$id] = round((float)$raw, 2);
+        }
+        if ($bad !== '') { flash('Een telling is geen geldig getal. Gebruik bv. 3 of 1,5.', 'err'); return true; }
+        if (!$counts) { flash('Vul minstens één product in.', 'err'); return true; }
+        $low = [];
+        stock_update(function ($d) use ($counts, $uid, $team, &$low) {
+            foreach ($d['items'] as &$it) {
+                if (!isset($counts[$it['id']]) || !team_sees(stock_team($it), $team)) continue;
+                $n = $counts[$it['id']]; $min = (float)($it['min'] ?? 0);
+                $it['count'] = $n; $it['counted_at'] = date('c'); $it['counted_by'] = $uid;
+                $st = $n <= 0 ? 'out' : ($min > 0 && $n <= $min ? 'low' : 'ok');
+                if ($st !== 'ok') { $it['status'] = $st; $it['qty'] = 'nog ' . rtrim(rtrim(number_format($n, 2, ',', ''), '0'), ',') . ' ' . ($it['unit'] ?? ''); $it['marked_by'] = $uid; $it['marked_at'] = date('c'); $low[] = $it['name']; }
+                elseif ($it['status'] !== 'ok') { $it['status'] = 'ok'; $it['qty'] = ''; $it['marked_by'] = $uid; $it['marked_at'] = date('c'); }
+            }
+            unset($it); return $d;
+        });
+        sd_ensure_dir();
+        file_put_contents(sd_path('stock-counts.jsonl'), json_encode(['at' => date('c'), 'by' => $uid, 'team' => $team, 'counts' => $counts], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+        flash('Telling bewaard: ' . count($counts) . ' producten.' . ($low ? ' Op de bestellijst: ' . implode(', ', array_slice($low, 0, 8)) . (count($low) > 8 ? ' en ' . (count($low) - 8) . ' meer' : '') . '.' : ''), $low ? 'warn' : 'ok');
         return true;
     }
     if (!$isAdmin) return false;
@@ -135,8 +175,13 @@ function stock_handle($act, $isAdmin)
 
 function stock_staff_page()
 {
-    $d = stock_data(); $url = self_url('index.php', 'voorraad');
-    echo '<h1 class="h">Voorraad</h1><p class="quiet">Zie je iets opraken? Zet het op <strong>bijna op</strong> of <strong>op</strong>. De zaakvoerder bestelt het.</p>';
+    $d = stock_data(); $url = self_url('index.php', 'voorraad'); $team = user_team();
+    $d['items'] = array_values(array_filter($d['items'], fn($it) => team_sees(stock_team($it), $team)));
+    if (!empty($_GET['tel'])) { stock_count_page($d['items']); return; }
+    echo '<h1 class="h">Voorraad</h1><p class="quiet">Zie je iets opraken? Zet het op <strong>bijna op</strong> of <strong>op</strong>. De zaakvoerder bestelt het.' . ($team === 'foh' ? ' Je ziet de drank en de zaalproducten; de keuken telt de rest.' : '') . '</p>';
+    $last = array_values(array_filter(stock_counts_log(), fn($c) => team_sees($c['team'] ?? 'all', $team))); $lc = end($last);
+    echo '<section class="card"><h2 class="h2">Telling</h2><p class="quiet">' . ($lc ? 'Laatste telling: ' . e(nl_short($lc['at']) . ' ' . hhmm($lc['at'])) . ' door ' . e(user_name($lc['by'])) . ' (' . count($lc['counts']) . ' producten).' : 'Nog geen telling gedaan.') . ' Tel elke zondag na sluiten. Wat onder het minimum zit, komt vanzelf op de bestellijst.</p>'
+       . '<a class="btn btn-brass" href="' . e(self_url('index.php', 'voorraad', ['tel' => 1])) . '">Start telling</a></section>';
     $useGroup = (bool)array_filter($d['items'], fn($x) => !empty($x['group']));
     $by = []; foreach ($d['items'] as $it) $by[($useGroup ? ($it['group'] ?? '') : $it['supplier']) ?: 'Overig'][] = $it; ksort($by);
     if (count($d['items']) > 25) echo '<label class="lbl" for="stq">Zoek product</label><input class="in" id="stq" type="search" placeholder="bv. zalm, nori, Asahi" autocomplete="off" style="margin-bottom:14px">'
@@ -155,12 +200,36 @@ function stock_staff_page()
     }
 }
 
+/** Weekly count: one form with every product of the user's team, grouped, in the fixed count unit. */
+function stock_count_page(array $items)
+{
+    $by = []; foreach ($items as $it) $by[($it['group'] ?? '') ?: 'Overig'][] = $it; ksort($by);
+    echo '<h1 class="h">Telling</h1><p class="quiet">Tel wat er staat, in de eenheid die erbij staat (fles, bak, doos …). Laat leeg wat je niet geteld hebt. 0 = op.</p>'
+       . '<form method="post" class="form" action="' . e(self_url('index.php', 'voorraad')) . '">' . csrf_field() . '<input type="hidden" name="act" value="stock_count">';
+    foreach ($by as $g => $list) {
+        echo '<section class="card"><h2 class="h2">' . e($g) . '</h2><ul class="shifts stock">';
+        foreach ($list as $it) {
+            $hint = trim(($it['unit'] ?? '') . ((float)($it['min'] ?? 0) > 0 ? ' · min. ' . $it['min'] : '') . (isset($it['count']) ? ' · vorige: ' . rtrim(rtrim(number_format((float)$it['count'], 2, ',', ''), '0'), ',') . ' (' . nl_short($it['counted_at']) . ')' : ''), ' ·');
+            echo '<li class="st-row"><div><label for="c_' . e($it['id']) . '"><strong>' . e($it['name']) . '</strong></label><span>' . e($hint) . '</span></div>'
+               . '<input class="in in-sm qty" id="c_' . e($it['id']) . '" name="c[' . e($it['id']) . ']" inputmode="decimal" placeholder="aantal" autocomplete="off"></li>';
+        }
+        echo '</ul></section>';
+    }
+    echo '<div class="row-actions"><button class="btn btn-brass">Bewaar telling</button><a class="btn btn-line" href="' . e(self_url('index.php', 'voorraad')) . '">Annuleer</a></div></form>';
+}
+
 function stock_admin_page()
 {
     $d = stock_data(); $url = self_url('admin.php', 'voorraad');
     $sups = []; foreach ($d['suppliers'] as $s) $sups[$s['name']] = $s;
     echo '<h1 class="h">Voorraad &amp; bestellen</h1>';
     echo stock_mail_card();
+    $log = stock_counts_log(); $teamLast = [];
+    foreach ($log as $c) $teamLast[$c['team'] ?? 'all'] = $c;
+    $nPer = ['foh' => 0, 'boh' => 0]; foreach ($d['items'] as $it) { $t = stock_team($it); if ($t === 'all') { $nPer['foh']++; $nPer['boh']++; } else $nPer[$t]++; }
+    echo '<section class="card"><h2 class="h2">Tellingen</h2><ul class="log">';
+    foreach (TEAMS as $tk => $tl) { $c = $teamLast[$tk] ?? null; echo '<li><span class="t">' . e($tl) . '</span><span>' . $nPer[$tk] . ' producten · ' . ($c ? 'laatst geteld ' . e(nl_short($c['at']) . ' ' . hhmm($c['at'])) . ' door ' . e(user_name($c['by'])) . ' (' . count($c['counts']) . ' geteld)' : 'nog nooit geteld') . '</span></li>'; }
+    echo '</ul><p class="small quiet">De zaal telt drank en zaalproducten, de keuken de rest. Wat bij een telling onder het minimum zit, staat hieronder op de bestellijst.</p></section>';
     if ($nm = count(stock_master())) echo '<section class="card"><h2 class="h2">Gedeelde stocklijst</h2><p class="quiet">' . $nm . ' producten in de stocklijst die ook Noren OS gebruikt (opgemaakt uit de leveranciersfacturen). Nieuwe producten worden toegevoegd, bestaande bijgewerkt; wat op “bijna op” of “op” staat, blijft staan.</p>'
         . '<form method="post" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="stock_import"><button class="btn btn-line btn-sm">Productlijst bijwerken</button></form></section>';
     $need = array_filter($d['items'], fn($x) => $x['status'] !== 'ok');

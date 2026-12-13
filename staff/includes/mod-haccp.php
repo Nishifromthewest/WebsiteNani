@@ -7,7 +7,7 @@
 
 const HACCP_DEFAULTS = [
     'lists' => [
-        'openen' => ['name' => 'Openen', 'items' => [
+        'openen' => ['name' => 'Keuken openen', 'team' => 'boh', 'items' => [
             'Handen gewassen, schone werkkledij, haar bedekt',
             'Werkbanken, snijplanken en messen gereinigd en ontsmet',
             'Vis gecontroleerd op geur, kleur en stevigheid',
@@ -15,7 +15,7 @@ const HACCP_DEFAULTS = [
             'Sushirijst vers gemaakt, tijd op het etiket',
             'Zeep, papier en ontsmetting aan elke wasbak',
         ]],
-        'sluiten' => ['name' => 'Sluiten', 'items' => [
+        'sluiten' => ['name' => 'Keuken sluiten', 'team' => 'boh', 'items' => [
             'Restanten afgedekt, gelabeld met datum en gekoeld, of weggegooid',
             'Sushirijst van vandaag weggegooid',
             'Werkbanken, snijplanken, messen en sushitoog gereinigd en ontsmet',
@@ -23,17 +23,55 @@ const HACCP_DEFAULTS = [
             'Afval en glas buiten gezet, vuilbakken gereinigd',
             'Koelingen gesloten, temperaturen gemeten',
         ]],
+        // Front of house: from Werkinstructies keuken en zaal (ontwerp 5/12/2026), section 1 and 3.
+        'zaal_openen' => ['name' => 'Zaal openen', 'team' => 'foh', 'items' => [
+            'Reservaties nagekeken',
+            'Tafels gedekt; kaarsen en tafellampjes aan',
+            'Menukaarten nagekeken (juiste versie), sojaflesjes bijgevuld en afgeveegd',
+            'Emmertje met 2 schone doekjes klaargezet',
+            'Toestellen opgeladen op de toog: kassa, Bancontact, iPad, Uber Eats, Deliveroo',
+            'Muziek aan via Spotify (Back en Dining Room)',
+            'Winter: verwarming aan. Mooi weer: terras open, parasols open',
+            'Frigo\'s aan de toog bijgevuld (drank)',
+        ]],
+        'zaal_sluiten' => ['name' => 'Zaal en toog sluiten', 'team' => 'foh', 'items' => [
+            'Glazen afgewassen, afgedroogd en op het rek',
+            'Koffiemachine gereinigd en uit',
+            'Toog gereinigd',
+            'Leeggoed naar de kelder, op het rek; drank bijgevuld',
+            'Wat bijna op of op is aangeduid in Voorraad',
+            'Tafellampjes en alle toestellen aan de lader; Deliveroo- en Uber Eats-app gesloten',
+            'Muziek uit; winter: verwarming uit',
+            'Mooi weer: terrastafels vast, parasols dicht en vast',
+            'Tafels gedekt voor morgen',
+        ]],
+        'kassa' => ['name' => 'Kassa afsluiten', 'team' => 'foh', 'items' => [
+            'Kassa: Dag X genomen (tafel → ESC → Functietoetsen → Rapporten → Dag X)',
+            'Cash geteld, in de envelop met datum en bedrag',
+            'Dag Z afgedrukt',
+            'Bancontact-dagrapport genomen',
+            'Rapporten bij de envelop; afwijking genoteerd voor Nish',
+        ]],
     ],
     // Limits are common guidelines (chilled ≤ 4 °C, fish 0–2 °C, frozen ≤ −18 °C). Check them with your own HACCP plan.
     'points' => [
-        ['name' => 'Koelcel', 'min' => 0, 'max' => 4],
-        ['name' => 'Frigo sushitoog', 'min' => 0, 'max' => 4],
-        ['name' => 'Visfrigo', 'min' => 0, 'max' => 2],
-        ['name' => 'Diepvries', 'min' => -30, 'max' => -18],
+        ['name' => 'Koelcel', 'min' => 0, 'max' => 4, 'team' => 'boh'],
+        ['name' => 'Frigo sushitoog', 'min' => 0, 'max' => 4, 'team' => 'boh'],
+        ['name' => 'Visfrigo', 'min' => 0, 'max' => 2, 'team' => 'boh'],
+        ['name' => 'Diepvries', 'min' => -30, 'max' => -18, 'team' => 'boh'],
     ],
 ];
 
-function haccp_cfg() { $c = sd_read('haccp-settings.json', []); return $c ?: HACCP_DEFAULTS; }
+function haccp_cfg()
+{
+    $c = sd_read('haccp-settings.json', []) ?: HACCP_DEFAULTS;
+    // Lists added in a later version show up even when the admin already saved their own lists.
+    foreach (HACCP_DEFAULTS['lists'] as $k => $l) if (!isset($c['lists'][$k]) && !in_array($k, $c['removed'] ?? [], true)) $c['lists'][$k] = $l;
+    foreach ($c['lists'] as $k => &$l) { $l['team'] = $l['team'] ?? (HACCP_DEFAULTS['lists'][$k]['team'] ?? 'boh'); if ($k === 'openen' && $l['name'] === 'Openen') $l['name'] = 'Keuken openen'; if ($k === 'sluiten' && $l['name'] === 'Sluiten') $l['name'] = 'Keuken sluiten'; }
+    unset($l);
+    foreach ($c['points'] as &$pt) $pt['team'] = $pt['team'] ?? 'boh'; unset($pt);
+    return $c;
+}
 
 function haccp_append(array $r) { sd_ensure_dir(); $r = ['id' => sd_id('h'), 'at' => date('c'), 'by' => current_user()['id'] ?? '?', 'ip' => client_ip()] + $r;
     file_put_contents(sd_path('haccp.jsonl'), json_encode($r, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX); return $r; }
@@ -96,16 +134,17 @@ function haccp_handle($act, $isAdmin)
         haccp_append(['kind' => 'void', 'target' => $id, 'reason' => $reason]); flash('Registratie doorgestreept. Ze blijft zichtbaar met jouw reden.'); return true;
     }
     if ($act === 'haccp_settings') {
-        $new = ['lists' => [], 'points' => []];
-        foreach (['openen' => 'Openen', 'sluiten' => 'Sluiten'] as $k => $n) {
+        $new = ['lists' => [], 'points' => [], 'removed' => []];
+        foreach ($cfg['lists'] as $k => $l) {
             $lines = array_values(array_filter(array_map('trim', preg_split('/\R/', (string)($_POST['list_' . $k] ?? '')))));
-            $new['lists'][$k] = ['name' => $n, 'items' => array_map(fn($x) => mb_substr($x, 0, 160), array_slice($lines, 0, 30))];
+            if (!$lines) { $new['removed'][] = $k; continue; }   // empty list = removed
+            $new['lists'][$k] = ['name' => $l['name'], 'team' => $l['team'], 'items' => array_map(fn($x) => mb_substr($x, 0, 160), array_slice($lines, 0, 30))];
         }
         foreach ((array)($_POST['pt_name'] ?? []) as $i => $name) {
             $name = trim((string)$name); if ($name === '') continue;
             $min = str_replace(',', '.', (string)($_POST['pt_min'][$i] ?? '')); $max = str_replace(',', '.', (string)($_POST['pt_max'][$i] ?? ''));
             if (!is_numeric($min) || !is_numeric($max) || $min > $max) { flash('Controleer min en max voor ' . $name . '.', 'err'); return true; }
-            $new['points'][] = ['name' => mb_substr($name, 0, 40), 'min' => (float)$min, 'max' => (float)$max];
+            $new['points'][] = ['name' => mb_substr($name, 0, 40), 'min' => (float)$min, 'max' => (float)$max, 'team' => 'boh'];
         }
         sd_update('haccp-settings.json', fn() => $new); flash('HACCP-lijsten bewaard.'); return true;
     }
@@ -115,15 +154,18 @@ function haccp_handle($act, $isAdmin)
 function haccp_staff_page()
 {
     $cfg = haccp_cfg(); $today = date('Y-m-d'); $rows = haccp_day($today); $url = self_url('index.php', 'haccp');
-    echo '<h1 class="h">HACCP vandaag</h1><p class="quiet">Elke registratie wordt bewaard met je naam en het uur, en kan niet gewist worden. Iets fout ingegeven? Laat het de zaakvoerder weten.</p>';
+    $cfg['lists'] = array_filter($cfg['lists'], fn($l) => team_sees($l['team']));
+    $cfg['points'] = array_filter($cfg['points'], fn($pt) => team_sees($pt['team']));
+    echo '<h1 class="h">Checklists vandaag</h1><p class="quiet">Elke registratie wordt bewaard met je naam en het uur, en kan niet gewist worden. Iets fout ingegeven? Laat het de zaakvoerder weten.</p>';
     foreach ($cfg['lists'] as $key => $list) {
         $done = array_values(array_filter($rows, fn($r) => $r['kind'] === 'checklist' && $r['list'] === $key));
-        echo '<section class="card"><h2 class="h2">Checklist ' . e(strtolower($list['name'])) . '</h2>';
+        echo '<section class="card"><h2 class="h2">' . e($list['name']) . '</h2>';
         if ($done) { $d = end($done); echo '<p class="flash flash-ok">Gedaan door ' . e(user_name($d['by'])) . ' om ' . e(hhmm($d['at'])) . ($d['note'] ? ' · “' . e($d['note']) . '”' : '') . '</p><details><summary class="btn-text">Opnieuw invullen</summary>'; }
         echo '<form method="post" class="form" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="haccp_list"><input type="hidden" name="list" value="' . e($key) . '"><ul class="checks">';
         foreach ($list['items'] as $i => $txt) echo '<li><label class="check"><input type="checkbox" name="done[]" value="' . $i . '"><span>' . e($txt) . '</span></label></li>';
         echo '</ul><label class="lbl" for="hn_' . e($key) . '">Opmerking (verplicht als iets niet in orde is)</label><input class="in" id="hn_' . e($key) . '" name="note" maxlength="400"><button class="btn btn-brass">Bewaar checklist</button></form>' . ($done ? '</details>' : '') . '</section>';
     }
+    if ($cfg['points']) {
     echo '<section class="card"><h2 class="h2">Temperaturen</h2><form method="post" class="form" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="haccp_temp"><div class="temps">';
     foreach ($cfg['points'] as $i => $pt) {
         $last = array_values(array_filter($rows, fn($r) => $r['kind'] === 'temp' && $r['point'] === $pt['name'])); $l = end($last);
@@ -133,6 +175,7 @@ function haccp_staff_page()
            . ($l ? '<p class="small ' . ($l['ok'] ? 'quiet' : 'bad') . '">Laatst: ' . e($l['value']) . ' °C om ' . e(hhmm($l['at'])) . ' (' . e(user_name($l['by'])) . ')</p>' : '<p class="small quiet">Vandaag nog niet gemeten.</p>') . '</div>';
     }
     echo '</div><button class="btn btn-brass">Bewaar temperaturen</button></form></section>';
+    }
     echo '<script>document.querySelectorAll(".temp input[data-min]").forEach(function(i){i.addEventListener("input",function(){var v=parseFloat(i.value.replace(",",".")),a=i.closest(".temp").querySelector(".act-in"),bad=!isNaN(v)&&(v<+i.dataset.min||v>+i.dataset.max);a.hidden=!bad;a.required=bad;i.classList.toggle("in-bad",bad);});});</script>';
     echo '<section class="card"><h2 class="h2">Ontvangst van goederen</h2><form method="post" class="form grid-form" action="' . e($url) . '">' . csrf_field() . '<input type="hidden" name="act" value="haccp_goods">'
        . '<label><span class="lbl">Leverancier</span><input class="in" name="supplier" required maxlength="80"></label>'
@@ -191,8 +234,8 @@ function haccp_admin_page()
     }
     echo '</tbody></table></section>';
     // settings
-    echo '<section class="card"><h2 class="h2">Lijsten en normen aanpassen</h2><p class="small quiet">Startversie op basis van gangbare richtlijnen. Leg ze naast jullie eigen HACCP-plan (autocontrolegids horeca) en pas aan. Eén punt per lijn.</p><form method="post" class="form" action="' . e(self_url('admin.php', 'haccp')) . '">' . csrf_field() . '<input type="hidden" name="act" value="haccp_settings"><div class="row2">';
-    foreach (['openen', 'sluiten'] as $k) echo '<div><label class="lbl" for="l_' . $k . '">Checklist ' . $k . '</label><textarea class="in" id="l_' . $k . '" name="list_' . $k . '" rows="8">' . e(implode("\n", $cfg['lists'][$k]['items'] ?? [])) . '</textarea></div>';
+    echo '<section class="card"><h2 class="h2">Lijsten en normen aanpassen</h2><p class="small quiet">Startversie op basis van gangbare richtlijnen. Leg ze naast jullie eigen HACCP-plan (autocontrolegids horeca) en pas aan. Eén punt per lijn. Een lijst helemaal leegmaken = lijst verwijderen.</p><form method="post" class="form" action="' . e(self_url('admin.php', 'haccp')) . '">' . csrf_field() . '<input type="hidden" name="act" value="haccp_settings"><div class="row2">';
+    foreach ($cfg['lists'] as $k => $l) echo '<div><label class="lbl" for="l_' . e($k) . '">' . e($l['name']) . ' <span class="quiet">· ' . e(TEAMS[$l['team']] ?? $l['team']) . '</span></label><textarea class="in" id="l_' . e($k) . '" name="list_' . e($k) . '" rows="8">' . e(implode("\n", $l['items'] ?? [])) . '</textarea></div>';
     echo '</div><p class="lbl">Meetpunten (naam, min °C, max °C). Laat een naam leeg om het punt te verwijderen.</p>';
     $pts = $cfg['points']; $pts[] = ['name' => '', 'min' => 0, 'max' => 4];
     foreach ($pts as $i => $pt) echo '<div class="grid-form pts"><label><span class="lbl">Naam</span><input class="in" name="pt_name[]" value="' . e($pt['name']) . '"></label><label><span class="lbl">Min</span><input class="in" name="pt_min[]" value="' . e($pt['min']) . '" inputmode="decimal"></label><label><span class="lbl">Max</span><input class="in" name="pt_max[]" value="' . e($pt['max']) . '" inputmode="decimal"></label></div>';
