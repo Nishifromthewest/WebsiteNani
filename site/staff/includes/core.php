@@ -380,6 +380,20 @@ function shift_starts($s) { return strtotime($s['date'] . ' ' . $s['start']); }
 function area_name($k) { return STAFF['areas'][$k] ?? $k; }
 function requests_all() { $r = sd_read('requests.json', []); usort($r, fn($a, $b) => strcmp($b['created'], $a['created'])); return $r; }
 function notes_all() { $n = sd_read('notes.json', []); usort($n, fn($a, $b) => strcmp($b['created'], $a['created'])); return $n; }
+/* ------------------------------------------------------------------ teams (FOH / BOH) */
+// Every staff member belongs to a team. It decides which checklists, stock items and course lessons they see.
+// Default is FOH: at the start only the front of house works with the platform. Set per person in Admin → Personeel.
+const TEAMS = ['foh' => 'Zaal (FOH)', 'boh' => 'Keuken (BOH)'];
+function user_team($u = null)
+{
+    $u = $u ?? current_user();
+    if (!$u) return 'foh';
+    if (($u['role'] ?? '') === 'admin') return 'all';
+    return isset(TEAMS[$u['team'] ?? '']) ? $u['team'] : 'foh';
+}
+/** Does a thing meant for $forTeam ('foh', 'boh' or 'all') show for someone in $team? */
+function team_sees($forTeam, $team = null) { $team = $team ?? user_team(); return $team === 'all' || $forTeam === 'all' || $forTeam === $team; }
+
 const REQ_TYPES = ['verlof' => 'Verlof / vrije dag', 'ruil' => 'Shift ruilen', 'beschikbaar' => 'Beschikbaarheid', 'ander' => 'Iets anders'];
 const REQ_STATUS = ['open' => 'In behandeling', 'ok' => 'Goedgekeurd', 'nee' => 'Afgewezen'];
 

@@ -4,7 +4,7 @@
  * Inklokken/uitklokken, rooster, uren, aanvragen, account. Only works on the restaurant wifi.
  */
 require __DIR__ . '/includes/core.php';
-foreach (['menu', 'kitchen', 'haccp', 'stock', 'app'] as $__m) require __DIR__ . '/includes/mod-' . $__m . '.php';
+foreach (['menu', 'kitchen', 'haccp', 'stock', 'course', 'app'] as $__m) require __DIR__ . '/includes/mod-' . $__m . '.php';
 staff_session();
 try { require_once __DIR__ . '/includes/report.php'; report_maybe_send(); stock_mail_maybe_send(); } catch (Throwable $__e) { error_log('weekrapport: ' . $__e->getMessage()); }
 try { require_once dirname(__DIR__) . '/includes/events-store.php'; require_once dirname(__DIR__) . '/includes/retention.php'; retention_maybe_run(); } catch (Throwable $__e) { error_log('retention: ' . $__e->getMessage()); }
@@ -16,7 +16,7 @@ if ($me && $me['role'] === 'admin') go(self_url('admin.php'));
 if (!on_restaurant_network()) blocked_page('staff');
 
 $p = $_GET['p'] ?? 'vandaag';
-$TABS = ['vandaag' => 'Vandaag', 'keuken' => 'Keuken', 'haccp' => 'HACCP', 'kaart' => 'Kaart', 'voorraad' => 'Voorraad', 'rooster' => 'Rooster', 'uren' => 'Uren', 'aanvragen' => 'Aanvragen', 'account' => 'Account'];
+$TABS = ['vandaag' => 'Vandaag', 'keuken' => 'Keuken', 'haccp' => 'Checklists', 'kaart' => 'Kaart', 'voorraad' => 'Voorraad', 'cursus' => 'Cursus', 'rooster' => 'Rooster', 'uren' => 'Uren', 'aanvragen' => 'Aanvragen', 'account' => 'Account'];
 
 /* ---------------------------------------------------------------- not logged in */
 if (!$me) {
@@ -53,6 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $back = self_url('index.php', $p, array_intersect_key($_GET, ['q' => 1, 'al' => 1]));
     if ($act === 'menu_soldout') { menu_handle($act); go($back); }
+    if (course_handle($act, false)) go(self_url('index.php', 'cursus', isset($_GET['l']) ? ['l' => (string)$_GET['l']] : []));
     if (kitchen_handle($act, false) || haccp_handle($act, false) || stock_handle($act, false)) go($back);
     if ($act === 'clock') {
         [$ok, $msg] = clock_action($uid, (string)($_POST['type'] ?? ''), (string)($_POST['area'] ?? ''), (string)($_POST['note'] ?? ''));
@@ -117,6 +118,7 @@ if ($p === 'keuken') kitchen_staff_page();
 if ($p === 'haccp') haccp_staff_page();
 if ($p === 'kaart') menu_staff_page();
 if ($p === 'voorraad') stock_staff_page();
+if ($p === 'cursus') course_staff_page();
 
 if ($p === 'vandaag') {
     $open = clock_status($uid);
