@@ -11,7 +11,7 @@ const STAFF = [
     'seed_users'   => ['olivier' => 'Olivier', 'nicole' => 'Nicole', 'hajar' => 'Hajar', 'mie' => 'Mie'],
 
     // Where staff can work. Shown when clocking in and on shifts.
-    'areas'        => ['zaal' => 'Zaal', 'keuken' => 'Keuken', 'bar' => 'Bar', 'isshin' => 'ISSHIN'],
+    'areas'        => ['zaal' => 'Zaal', 'keuken' => 'Keuken', 'bar' => 'Bar'],
 
     // Only set this to true if the site sits behind Cloudflare or another proxy that sends the visitor IP
     // in a header. Leave false otherwise: the header can be faked.

@@ -1,11 +1,10 @@
 <?php
 /**
- * brand.php — NANI / ISSHIN marks and the small line icons used on the site.
- * Drawn from the NANI and ISSHIN brandbooks. Inline SVG, so they stay sharp at any size.
+ * brand.php — NANI marks and the small line icons used on the site.
+ * Drawn from the NANI brandbook. Inline SVG, so they stay sharp at any size.
  *
  *   mon(48)                       NANI lantern mon, brass on black (5, 3 or 2 ribs chosen by size)
  *   mon(48, '#141210', '#EDE4D3') black on canvas
- *   isshin_mark(40)               ISSHIN record mark (min. 32 px)
  *   icon('phone')                 line icon, takes the text colour
  *
  * Rules from the brandbook: never fill the ring, never add a centre dot, the tassel is always Shu red,
@@ -69,27 +68,6 @@ function nani_lockup($monSize = 40, $sub = true)
         . '<span class="lockup-text"><span class="wordmark">NANI</span>'
         . ($sub ? '<span class="lockup-sub"><span>SUSHI &amp; IZAKAYA</span><span class="kana">なに</span></span>' : '')
         . '</span></span>';
-}
-
-/** ISSHIN record mark. $onLight = black record for Canvas backgrounds. */
-function isshin_mark($size = 40, $onLight = false)
-{
-    $s = max(32, (int)$size);
-    $disc = $onLight ? BRAND['black'] : '#0B0908';
-    $rim = $onLight ? BRAND['black'] : BRAND['brass'];
-    $groove = $onLight ? '#5A5047' : BRAND['brass'];
-    $gop = $onLight ? '1' : '0.35';
-    $shine = $onLight ? '#9A8C7C' : BRAND['brass'];
-    $hole = $onLight ? BRAND['canvas'] : BRAND['black'];
-    $g = '';
-    foreach ([40, 35, 30, 25] as $r) $g .= '<circle cx="50" cy="50" r="' . $r . '" fill="none" stroke="' . $groove . '" stroke-width="0.8" opacity="' . $gop . '"/>';
-    return '<svg class="record" viewBox="0 0 100 100" width="' . $s . '" height="' . $s . '" role="img" aria-label="ISSHIN">'
-        . '<circle cx="50" cy="50" r="46" fill="' . $disc . '" stroke="' . $rim . '" stroke-width="2.5"/>' . $g
-        . '<path d="M17.09 31 A38 38 0 0 1 37 14.29" fill="none" stroke="' . $shine . '" stroke-width="2" stroke-linecap="round" opacity="0.85"/>'
-        . '<path d="M82.91 69 A38 38 0 0 1 63 85.71" fill="none" stroke="' . $shine . '" stroke-width="2" stroke-linecap="round" opacity="0.85"/>'
-        . '<circle cx="50" cy="50" r="17" fill="' . BRAND['shu'] . '"/>'
-        . '<line x1="43" y1="42" x2="57" y2="42" stroke="' . BRAND['canvas'] . '" stroke-width="2.4" stroke-linecap="round"/>'
-        . '<circle cx="50" cy="50" r="2.4" fill="' . $hole . '"/></svg>';
 }
 
 /** Thin line icons (24 px grid, 1.5 stroke). They take the current text colour. */

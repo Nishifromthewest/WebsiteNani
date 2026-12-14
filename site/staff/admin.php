@@ -214,11 +214,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($txt !== '') { sd_update('notes.json', function ($n) use ($txt) { $n[] = ['id' => sd_id('n'), 'text' => $txt, 'created' => date('c')]; return $n; }); flash('Bericht geplaatst.'); }
         go($back);
     }
-    if ($act === 'isshin_record') {
-        $rec = mb_substr(trim((string)($_POST['record'] ?? '')), 0, 120);
-        sd_update('isshin.json', function ($d) use ($rec) { $d['record'] = $rec; $d['updated'] = date('c'); return $d; });
-        flash($rec === '' ? 'Plaat van de dag gewist.' : 'Plaat van de dag: ' . $rec . '. Staat meteen op de ISSHIN-pagina.'); go($back);
-    }
     if ($act === 'note_del') {
         $nid = (string)($_POST['note'] ?? '');
         sd_update('notes.json', function ($n) use ($nid) { return array_values(array_filter($n, fn($x) => $x['id'] !== $nid)); });
@@ -433,8 +428,7 @@ if ($p === 'aanvragen') {
 }
 
 if ($p === 'prikbord') {
-    $rec = sd_read('isshin.json', [])['record'] ?? '';
-    echo '<h1 class="h">Prikbord</h1><section class="card"><h2 class="h2">ISSHIN · plaat van de dag</h2><form method="post" class="form inline" action="' . e(self_url('admin.php', 'prikbord')) . '">' . csrf_field() . '<input type="hidden" name="act" value="isshin_record"><label class="lbl" for="rec">Artiest · album (staat op de ISSHIN-pagina)</label><input class="in" id="rec" name="record" maxlength="120" value="' . e($rec) . '" placeholder="[artiest · album]"><button class="btn btn-brass">Bewaar</button></form></section>';
+    echo '<h1 class="h">Prikbord</h1>';
     echo '<section class="card"><form method="post" class="form" action="' . e(self_url('admin.php', 'prikbord')) . '">' . csrf_field() . '<input type="hidden" name="act" value="note_add">'
        . '<label class="lbl" for="nt">Nieuw bericht voor het team</label><textarea class="in" id="nt" name="text" rows="3" maxlength="1000" required placeholder="bv. Zaterdag groep van 24 om 19:30. Iedereen om 17:00 binnen."></textarea><button class="btn btn-brass">Plaatsen</button></form></section>';
     foreach (notes_all() as $n) echo '<section class="card note"><p>' . nl2br(e($n['text'])) . '</p><div class="req-head"><span class="small quiet">' . e(nl_short($n['created']) . ' ' . hhmm($n['created'])) . '</span><form method="post" action="' . e(self_url('admin.php', 'prikbord')) . '" data-confirm="Dit bericht verwijderen?">' . csrf_field() . '<input type="hidden" name="act" value="note_del"><input type="hidden" name="note" value="' . e($n['id']) . '"><button class="btn btn-sm btn-line">Verwijder</button></form></div></section>';
@@ -485,7 +479,7 @@ if ($p === 'instellingen') {
     echo '<h3 class="lbl" style="margin-top:24px">Toegelaten netwerken</h3>';
     if (!$s['allowed_ips']) echo '<p class="quiet">Geen. Het slot staat uit.</p>';
     else { echo '<ul class="shifts">'; foreach ($s['allowed_ips'] as $r) echo '<li><div><strong class="mono">' . e($r['ip']) . '</strong><span>' . e($r['label']) . ' · toegevoegd ' . e(nl_short($r['added'])) . '</span></div><form method="post" action="' . e(self_url('admin.php', 'instellingen')) . '" data-confirm="Dit netwerk verwijderen?">' . csrf_field() . '<input type="hidden" name="act" value="ip_del"><input type="hidden" name="ip" value="' . e($r['ip']) . '"><button class="btn btn-sm btn-line">Verwijder</button></form></li>'; echo '</ul>'; }
-    echo '<details><summary class="btn-text">Adres handmatig toevoegen</summary><form method="post" class="form inline" action="' . e(self_url('admin.php', 'instellingen')) . '">' . csrf_field() . '<input type="hidden" name="act" value="ip_add"><label class="lbl" for="mip">IP-adres of bereik (bv. 81.82.83.84 of 2a02:1810::/32)</label><input class="in mono" id="mip" name="ip" required><label class="lbl" for="mlb">Naam</label><input class="in" id="mlb" name="label" placeholder="bv. ISSHIN-wifi"><button class="btn btn-line btn-sm">Toevoegen</button></form></details>'
+    echo '<details><summary class="btn-text">Adres handmatig toevoegen</summary><form method="post" class="form inline" action="' . e(self_url('admin.php', 'instellingen')) . '">' . csrf_field() . '<input type="hidden" name="act" value="ip_add"><label class="lbl" for="mip">IP-adres of bereik (bv. 81.82.83.84 of 2a02:1810::/32)</label><input class="in mono" id="mip" name="ip" required><label class="lbl" for="mlb">Naam</label><input class="in" id="mlb" name="label" placeholder="bv. Zaal-wifi"><button class="btn btn-line btn-sm">Toevoegen</button></form></details>'
        . '<p class="small quiet">Tip: vraag jullie internetprovider om een vast IP-adres. Verandert het adres, dan kan personeel niet meer aanmelden tot je het nieuwe adres hier toevoegt.</p></section>';
     $ks = $s['kiosk'] ?? [];
     echo '<section class="card"><h2 class="h2">Toog-tablet</h2><p>Eén gedeelde tablet aan de toog: personeel tikt hun naam, typt hun pincode en klokt in, neemt pauze of klokt uit. Werkt alleen op een toestel dat je hier registreert, en alleen op de NANI-wifi.</p>'

@@ -139,18 +139,9 @@ const NAV = [
     'order'       => ['nav_order', 'Order online'],     // hidden automatically when ORDER['enabled'] is false
     'events'      => ['nav_events', 'Groups & events'],
     'gallery'     => ['nav_gallery', 'Gallery'],         // footer only (see NAV_FOOTER_ONLY)
-    'isshin'      => ['nav_isshin', 'ISSHIN'],          // isshin.php, the daytime kissaten
     'contact'     => ['nav_contact', 'Visit'],
 ];
 
-// ---------------------------------------------------------------------------
-// ISSHIN — the daytime coffee & kissaten inside NANI (soft launch).
-// Fill these in when they are confirmed. Set a value to '' to hide that line on the site.
-// ---------------------------------------------------------------------------
-const ISSHIN = [
-    'hours'     => '',        // e.g. 'Wed–Sun 08:30–16:00'
-    'instagram' => '',       // e.g. '@isshin.antwerp' (without the URL)
-];
 
 const DAY_LABELS = ['monday' => 'Monday', 'tuesday' => 'Tuesday', 'wednesday' => 'Wednesday', 'thursday' => 'Thursday', 'friday' => 'Friday', 'saturday' => 'Saturday', 'sunday' => 'Sunday'];
 const DAY_SHORT  = ['monday' => 'Mon', 'tuesday' => 'Tue', 'wednesday' => 'Wed', 'thursday' => 'Thu', 'friday' => 'Fri', 'saturday' => 'Sat', 'sunday' => 'Sun'];

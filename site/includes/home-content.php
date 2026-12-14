@@ -4,7 +4,6 @@
  * HARDCODED DATA — edit this file directly. There is no admin panel / database.
  *
  * Voice: NANI talks like the chef leaning over the counter (lively, warm, a bit cheeky).
- * The ISSHIN block talks like ISSHIN: calm, precise, quietly witty.
  * Prices: same as menu-data.php, written without the € sign (brandbook rule for menus).
  * Images and prices are shared by all languages and only set in 'en'; other languages fall back to them.
  */
@@ -15,7 +14,6 @@ $HOME_SECTIONS = [
     'howto'   => true,
     'dishes'  => true,
     'quote'   => true,
-    'isshin'  => true,
     'gallery' => true,
     'cta'     => true,
 ];
@@ -63,19 +61,6 @@ $HOME = [
             'eyebrow' => 'Said at the table',
             'text'    => 'Absolutely delicious fresh sushi in a posh upscale atmosphere. The service was fantastic and very attentive.',
             'author'  => 'Matthew, on Google',
-        ],
-        'isshin' => [
-            'eyebrow' => 'By day · ISSHIN at NANI',
-            'title'   => 'One room, two tempos.',
-            'text'    => 'Before the lanterns come on, the room belongs to ISSHIN (一心, “wholehearted”), our coffee kissaten. A kissaten is the Japanese listening café: coffee poured by hand, a record played start to finish, nobody in a hurry.',
-            'items' => [
-                'Pour-over and nel drip, coffee brewed through a flannel filter',
-                'Hojicha, matcha and kuromitsu, a dark sugar syrup',
-                'Shio pan, our salt bread, best warm',
-                'Jazz on vinyl, and a record of the day',
-            ],
-            'whisper' => 'Kettle on, Side A.',
-            'closing' => 'The record stops, the lanterns come on, the room is NANI’s.',
         ],
         'gallery' => [
             'eyebrow' => 'After dusk',
@@ -129,19 +114,6 @@ $HOME = [
             'eyebrow' => 'Gezegd aan tafel',
             'author'  => 'Matthew, op Google',
         ],
-        'isshin' => [
-            'eyebrow' => 'Overdag · ISSHIN bij NANI',
-            'title'   => 'Eén ruimte, twee tempo’s.',
-            'text'    => 'Voor de lampionnen aangaan, is de ruimte van ISSHIN (一心, “met heel je hart”), onze koffie-kissaten. Een kissaten is het Japanse luistercafé: koffie met de hand gezet, een plaat die van begin tot einde speelt, niemand die haast heeft.',
-            'items' => [
-                'Pour-over en nel drip, koffie gezet door een flanellen filter',
-                'Hojicha, matcha en kuromitsu, een donkere suikersiroop',
-                'Shio pan, ons zoutbrood, het lekkerst nog warm',
-                'Jazz op vinyl, en elke dag een plaat van de dag',
-            ],
-            'whisper' => 'Waterkoker aan, kant A.',
-            'closing' => 'De plaat stopt, de lampionnen gaan aan, de ruimte is van NANI.',
-        ],
         'gallery' => [
             'eyebrow' => 'Na zonsondergang',
             'title'   => 'Op tafel.',
@@ -191,19 +163,6 @@ $HOME = [
         'quote' => [
             'eyebrow' => 'Entendu à table',
             'author'  => 'Matthew, sur Google',
-        ],
-        'isshin' => [
-            'eyebrow' => 'Le jour · ISSHIN chez NANI',
-            'title'   => 'Une salle, deux tempos.',
-            'text'    => 'Avant que les lanternes ne s’allument, la salle appartient à ISSHIN (一心, « de tout cœur »), notre kissaten. Le kissaten, c’est le café d’écoute japonais : un café versé à la main, un disque joué du début à la fin, personne de pressé.',
-            'items' => [
-                'Pour-over et nel drip, un café filtré à travers une flanelle',
-                'Hojicha, matcha et kuromitsu, un sirop de sucre noir',
-                'Shio pan, notre pain au sel, meilleur tiède',
-                'Du jazz sur vinyle, et un disque du jour',
-            ],
-            'whisper' => 'Bouilloire allumée, face A.',
-            'closing' => 'Le disque s’arrête, les lanternes s’allument, la salle est à NANI.',
         ],
         'gallery' => [
             'eyebrow' => 'Après le crépuscule',

@@ -45,7 +45,6 @@ Status 5 Dec 2026. Tick items off as you go (`[x]`).
 - [ ] Check prices against the brandbook menu; nothing marked [€] may go live unconfirmed.
 - [ ] HACCP lists and temperature limits: check against your own HACCP plan / autocontrolegids.
 - [ ] Suppliers for the stock list (names + WhatsApp numbers).
-- [ ] ISSHIN opening hours and Instagram handle in `site/includes/site.php` → `ISSHIN`
       (now `[hours]` / `[handle]`).
 - [x] Food photos: Nish keeps the current photos (5 Dec). Add real night shots from the photo shoot
       alongside them over time (shot list doc); files in `site/assets/images/`.

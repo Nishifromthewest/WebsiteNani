@@ -28,7 +28,7 @@ function staff_default_config()
     return [
         'setup_code' => $sec['setup_code'], 'cron_key' => $sec['cron_key'],
         'seed_users' => ['olivier' => 'Olivier', 'nicole' => 'Nicole', 'hajar' => 'Hajar', 'mie' => 'Mie'],
-        'areas' => ['zaal' => 'Zaal', 'keuken' => 'Keuken', 'bar' => 'Bar', 'isshin' => 'ISSHIN'],
+        'areas' => ['zaal' => 'Zaal', 'keuken' => 'Keuken', 'bar' => 'Bar'],
         'trust_proxy_header' => false, 'session_hours' => 12, 'release_hours' => 24, 'max_shift_hours' => 14,
     ];
 }

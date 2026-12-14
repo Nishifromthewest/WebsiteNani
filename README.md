@@ -1,11 +1,11 @@
-# NANI × ISSHIN — website and staff platform
+# NANI — website and staff platform
 
 Everything for naniantwerp.be in one folder. The website lives in `site/` (that folder is the web root).
 Open items are in **TODO.md**.
 
 ## What's in it
 - **Public website** (EN / NL / FR), in the NANI brandbook style: home, menu, takeaway menu, online ordering,
-  reservation (Zenchef), groups & events page (`/events`), ISSHIN day page (`/isshin`), gallery, contact.
+  reservation (Zenchef), groups & events page (`/events`), gallery, contact.
 - **Staff platform** `/staff` (Dutch): clock in/out with breaks, kitchen screen with live online orders and
   ticket printing, HACCP checklists and temperatures, menu & allergen lookup, stock, roster, hours, requests.
 - **Counter tablet** `/staff/toog.php`: one shared tablet, name + PIN, in / break / out.
@@ -41,7 +41,7 @@ Follow `docs/DEPLOYMENT.md`.
 ## Where to change what
 | What | File |
 |---|---|
-| Phone, e-mail, address, opening hours, social links, ISSHIN hours/handle, Zenchef | `site/includes/site.php` |
+| Phone, e-mail, address, opening hours, social links, Zenchef | `site/includes/site.php` |
 | Homepage texts and images (EN/NL/FR) | `site/includes/home-content.php` |
 | Interface texts, page titles, events page texts | `site/includes/translations.php` |
 | Menu, prices, sold out, allergens | Admin → Menu (stored in `site/data/menu.json`; start menu `site/includes/menu-seed.json`) |
@@ -49,7 +49,7 @@ Follow `docs/DEPLOYMENT.md`.
 | **How e-mails are sent** (Brevo, own mailbox, Gmail) | `site/includes/smtp-config.php` — secret |
 | Who receives orders, old Postmark fallback | `site/includes/mail-config.php` — secret |
 | Staff setup code, cron key, work areas | `site/staff/includes/config.php` |
-| Logo, lantern mon, ISSHIN record mark | `site/includes/brand.php` |
+| Logo, lantern mon | `site/includes/brand.php` |
 | Colours, fonts, layout | `site/assets/style.css` |
 | Photos | `site/assets/images/` + smaller copies in `site/assets/images/w/` (name-640.webp, name-1200.webp). After adding a photo, make both copies (any image editor, WebP, quality ~78); without them the site uses the original |
 

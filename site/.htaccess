@@ -25,6 +25,8 @@ RewriteRule \.(jsonl?|md|bat)$ - [F,L]
 
 # sitemap.xml
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+# ISSHIN is shelved: old links go to the home page
+RewriteRule ^(([a-z]{2})/)?isshin(\.php)?/?$ /$2 [R=301,L]
 
 # Real files and folders as they are
 RewriteCond %{REQUEST_FILENAME} -f [OR]
