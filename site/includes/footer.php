@@ -38,7 +38,6 @@ require_once __DIR__ . '/consent.php';
     <div class="footer-brand">
       <?= nani_lockup(56) ?>
       <p class="quiet"><?= e(t('footer_tagline')) ?></p>
-      <p class="footer-isshin"><?= isshin_mark(32) ?><span><?= e(t('footer_isshin')) ?></span></p>
     </div>
     <div>
       <h2 class="label"><?= e(t('quick_links')) ?></h2>

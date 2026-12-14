@@ -43,7 +43,7 @@ p{margin:0 0 1rem}
 h1,h2,h3{margin:0;font-weight:600}
 ::selection{background:var(--brass);color:var(--black)}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.theme-paper .paper :focus-visible,.isshin :focus-visible{outline-color:var(--teak)}
+.theme-paper .paper :focus-visible{outline-color:var(--teak)}
 
 .skip{position:absolute;left:-9999px;top:8px;z-index:1000;background:var(--brass);color:var(--black);padding:10px 16px}
 .skip:focus{left:8px}
@@ -207,28 +207,6 @@ h1,h2,h3{margin:0;font-weight:600}
 .quote blockquote p{font-family:var(--f-serif);font-weight:500;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.35;color:var(--canvas);margin:0 0 22px}
 .quote footer{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#E4CDB4}
 
-/* ---------- ISSHIN (by day: canvas, black, one red label) ---------- */
-.isshin{background:var(--canvas);color:var(--paper-ink)}
-.isshin-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,88px);align-items:start}
-.isshin-brand{display:flex;flex-direction:column;gap:26px;position:sticky;top:calc(var(--nav-h) + 40px);padding-top:clamp(8px,2vw,40px)}
-.isshin-lockup{display:flex;align-items:center;gap:22px}
-.isshin-word{font-family:var(--f-sans);font-weight:400;font-size:clamp(2.2rem,4vw,3.2rem);line-height:.95;letter-spacing:.16em;color:var(--black)}
-.isshin-sub{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:10px;letter-spacing:.4em;white-space:nowrap}
-.isshin-sub::before{content:"";width:28px;height:1px;background:var(--black)}
-.isshin-sub .kana{font-size:12px;letter-spacing:.1em;color:var(--teak)}
-.isshin-at{display:flex;align-items:center;gap:14px;margin:0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--paper-quiet)}
-.isshin-at .hair{flex:0 0 40px;height:1px;background:var(--paper-line)}
-.isshin-whisper{margin:0;font-family:var(--f-serif);font-weight:500;font-size:1.5rem;line-height:1.3;color:var(--black)}
-.isshin .h1{color:var(--black);font-weight:700}
-.isshin .lead{color:#3B332B}
-.isshin-list{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--paper-line)}
-.isshin-list li{padding:12px 0;border-bottom:1px solid var(--paper-line);color:#3B332B}
-.isshin-facts{display:grid;gap:14px;margin:0}
-.isshin-facts div{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline}
-.isshin-facts dt{margin:0;color:var(--shu)}
-.isshin-facts dd{margin:0;color:var(--black)}
-.isshin-facts a{border-bottom:1px solid var(--paper-line)}
-.isshin-closing{margin:30px 0 0;font-family:var(--f-serif);font-weight:500;font-size:1.25rem;line-height:1.4;color:var(--black)}
 .tag-soft{color:var(--shu);margin-left:10px;vertical-align:1px;letter-spacing:.16em}
 
 /* ---------- photos ---------- */
@@ -277,7 +255,6 @@ h1,h2,h3{margin:0;font-weight:600}
 .footer-brand .wordmark{font-size:32px}
 .footer-brand .lockup-sub{font-size:9.5px}
 .footer-brand > p{max-width:42ch;font-size:15px}
-.footer-isshin{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:14px;color:var(--plaster)}
 .footer .label{color:var(--brass);margin-bottom:16px}
 .footer-links{list-style:none;margin:0;padding:0}
 .footer-links a{display:inline-flex;gap:8px;min-height:36px;align-items:center;color:var(--canvas);font-size:15px}
@@ -479,7 +456,7 @@ h1,h2,h3{margin:0;font-weight:600}
   .photo-grid--all{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:900px){
-  .story-grid,.isshin-grid,.contact-grid{grid-template-columns:1fr}
+  .story-grid,.contact-grid{grid-template-columns:1fr}
   .story-img{aspect-ratio:4/3}
   .steps{grid-template-columns:1fr}
   .step{min-height:0}
@@ -506,9 +483,6 @@ h1,h2,h3{margin:0;font-weight:600}
   .hero .btn-row .btn{flex:1 1 auto}
   .dish-grid{grid-template-columns:1fr}
   .photo-grid,.photo-grid--all{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .isshin-lockup .record{width:64px;height:64px}
-  .isshin-facts div{grid-template-columns:1fr;gap:2px}
-  .isshin-brand{position:static}
   .topbar{font-size:11.5px}
   .langs a{min-width:30px}
   .footer-cols{grid-template-columns:1fr}
@@ -522,54 +496,6 @@ h1,h2,h3{margin:0;font-weight:600}
   .dish-head .price{margin-left:auto}
 }
 
-/* ---------- ISSHIN page (by day: canvas, black, one red label) ---------- */
-.day-hero{background:var(--canvas);color:var(--paper-ink);padding:clamp(56px,8vw,104px) 0}
-.day-hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,80px);align-items:center}
-.day-hero .display{color:var(--black);font-weight:700}
-.day-hero .lead{color:#3B332B;max-width:56ch}
-.day-facts{display:grid;gap:12px;margin:28px 0 0}
-.day-facts div{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:baseline}
-.day-facts dt{margin:0;color:var(--shu)}
-.day-facts dd{margin:0;color:var(--black)}
-.day-facts a{border-bottom:1px solid var(--paper-line)}
-.day-brand{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.day-brand .isshin-sub{justify-content:center;color:var(--black)}
-.day-brand .isshin-at{justify-content:center}
-.record-band{background:var(--black);border-bottom:1px solid var(--line)}
-.record-in{display:flex;align-items:center;gap:20px;padding-top:22px;padding-bottom:22px}
-.record-in .label{margin:0 0 4px}
-.record-t{margin:0;font-family:var(--f-serif);font-weight:500;font-size:clamp(1.15rem,2vw,1.4rem);color:var(--canvas)}
-.day-menu{background:var(--canvas);color:var(--paper-ink)}
-.day-menu .h1{color:var(--black);font-weight:700}
-.day-menu .label{color:var(--paper-quiet)}
-.day-menu .label.shu{color:var(--shu)}
-.day-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px);align-items:start}
-.day-sec{border-top:1.5px solid var(--black);padding-top:14px}
-.day-sec header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.day-sec header .label{margin:0 0 0 auto}
-.day-kanji{font-family:var(--f-serif);font-weight:700;font-size:1.4rem;color:var(--black)}
-.day-sec h3{font-family:var(--f-sans);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--shu);margin:0}
-.day-sec-hero,.day-sec-dark{background:var(--black);color:var(--canvas);padding:24px 26px;border-top:0}
-.day-sec-hero{grid-column:1/-1}
-.day-sec-hero .day-kanji,.day-sec-dark .day-kanji{color:var(--brass)}
-.day-sec-hero h3,.day-sec-dark h3{color:var(--brass)}
-.day-sec-hero h3{font-family:var(--f-serif);font-weight:700;font-size:2rem;letter-spacing:0;text-transform:none;color:var(--canvas)}
-.day-lead{color:#D9CDB6;max-width:62ch}
-.day-items{list-style:none;margin:0;padding:0}
-.day-items li{padding:9px 0;border-bottom:1px dotted var(--paper-line)}
-.day-sec-hero .day-items li,.day-sec-dark .day-items li{border-color:#3A322B}
-.day-sec-hero .day-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
-.day-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.day-name{font-weight:500;font-size:16.5px;color:inherit}
-.day-items p{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--paper-quiet)}
-.day-sec-hero .day-items p,.day-sec-dark .day-items p{color:#C9B89C}
-.day-menu .price{color:var(--teak)}
-.day-sec-hero .price,.day-sec-dark .price{color:var(--brass)}
-.day-note{margin:12px 0 0;font-size:13.5px;color:var(--paper-quiet)}
-.day-sec-hero .day-note,.day-sec-dark .day-note{color:#A8987F}
-.day-foot{margin:40px 0 0;font-family:var(--f-serif);font-weight:500;color:var(--black)}
-@media (max-width:900px){ .day-hero-grid{grid-template-columns:1fr} .day-brand{order:-1} .day-grid,.day-sec-hero .day-items{grid-template-columns:1fr} }
-@media (max-width:640px){ .day-facts div{grid-template-columns:1fr;gap:2px} .day-brand .record{width:110px;height:110px} }
 
 /* ---------- groups & events ---------- */
 .ev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}

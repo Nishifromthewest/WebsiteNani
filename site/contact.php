@@ -13,7 +13,6 @@ echo page_head(t('contact_eyebrow'), t('contact_title'), t('contact_sub'),
   <div class="reveal">
     <p class="label brass"><?= e(t('contact_visit')) ?></p>
     <p class="h2"><?= e(t('contact_book_line')) ?></p>
-    <p class="lead"><?= e(t('footer_isshin')) ?> <a href="<?= e(url('isshin')) ?>">ISSHIN →</a></p>
   </div>
 </div></section>
 <?php require __DIR__ . '/includes/footer.php'; ?>
